@@ -1,0 +1,12 @@
+node_modules/
+dist/
+_site/
+coverage/
+.env
+.env.*
+!.env.example
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+*.log

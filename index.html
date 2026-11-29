@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Mockups · Codecorex</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f5bea'/%3E%3Crect x='7' y='8' width='8' height='16' rx='2' fill='white'/%3E%3Crect x='17' y='8' width='8' height='16' rx='2' fill='white' opacity='.6'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./gallery/gallery.css" />
+    <script src="./gallery/gallery.js" defer></script>
+  </head>
+  <body>
+    <header class="cabecera">
+      <div class="cabecera-texto">
+        <p class="marca">Codecorex</p>
+        <h1>Mockups para las empresas del análisis de mercado</h1>
+        <p class="bajada">
+          Cada socio propone su versión. Filtra por socio o por empresa y compara las versiones de una misma empresa
+          lado a lado.
+        </p>
+      </div>
+      <div class="cabecera-lateral">
+        <p class="resumen" id="resumen" aria-live="polite"></p>
+        <a class="enlace-panel" href="./admin/">Panel de administración</a>
+      </div>
+    </header>
+
+    <form class="filtros" id="filtros" role="search" aria-label="Filtrar mockups">
+      <fieldset class="agrupar">
+        <legend>Agrupar por</legend>
+        <div class="segmentos">
+          <label><input type="radio" name="agrupar" value="socio" checked /><span>Socio</span></label>
+          <label><input type="radio" name="agrupar" value="empresa" /><span>Empresa</span></label>
+        </div>
+      </fieldset>
+
+      <label class="campo">
+        <span>Socio</span>
+        <select name="socio"><option value="">Todos</option></select>
+      </label>
+      <label class="campo">
+        <span>Empresa</span>
+        <select name="empresa"><option value="">Todas</option></select>
+      </label>
+      <label class="campo">
+        <span>Estado</span>
+        <select name="estado">
+          <option value="">Todos</option>
+          <option value="listo">Listo</option>
+          <option value="en progreso">En progreso</option>
+        </select>
+      </label>
+      <label class="campo campo-buscar">
+        <span>Buscar</span>
+        <input type="search" name="q" placeholder="Rubro, título o empresa" autocomplete="off" />
+      </label>
+      <button type="reset" class="boton-texto" id="limpiar">Limpiar filtros</button>
+    </form>
+
+    <main id="galeria" class="galeria" aria-live="polite"></main>
+
+    <dialog class="comparar" id="comparar" aria-labelledby="comparar-titulo">
+      <header class="comparar-cabecera">
+        <div>
+          <h2 id="comparar-titulo"></h2>
+          <p id="comparar-detalle"></p>
+        </div>
+        <fieldset class="agrupar" id="comparar-vista">
+          <legend>Ancho de pantalla</legend>
+          <div class="segmentos">
+            <label><input type="radio" name="vista" value="escritorio" checked /><span>Escritorio</span></label>
+            <label><input type="radio" name="vista" value="movil" /><span>Móvil</span></label>
+          </div>
+        </fieldset>
+        <button type="button" class="boton" id="comparar-cerrar">Cerrar</button>
+      </header>
+      <div class="comparar-columnas" id="comparar-columnas"></div>
+    </dialog>
+
+    <template id="tpl-grupo">
+      <section class="grupo">
+        <header class="grupo-cabecera">
+          <h2 class="grupo-titulo"></h2>
+          <p class="grupo-detalle"></p>
+          <button type="button" class="boton boton-comparar" hidden>Comparar versiones</button>
+        </header>
+        <ul class="tarjetas" role="list"></ul>
+      </section>
+    </template>
+
+    <template id="tpl-tarjeta">
+      <li class="tarjeta">
+        <div class="tarjeta-vista" aria-hidden="true">
+          <div class="vista" inert>
+            <iframe loading="lazy" tabindex="-1" scrolling="no"></iframe>
+          </div>
+        </div>
+        <div class="tarjeta-cuerpo">
+          <p class="tarjeta-meta">
+            <span class="socio"></span>
+            <span class="estado"></span>
+          </p>
+          <h3 class="tarjeta-titulo"><a target="_blank" rel="noopener"></a></h3>
+          <p class="tarjeta-rubro"></p>
+          <button type="button" class="boton-texto tarjeta-comparar" hidden></button>
+        </div>
+      </li>
+    </template>
+
+    <template id="tpl-columna">
+      <section class="columna">
+        <header class="columna-cabecera">
+          <span class="socio"></span>
+          <span class="estado"></span>
+          <a class="columna-abrir" target="_blank" rel="noopener">Abrir en pestaña nueva</a>
+        </header>
+        <div class="columna-marco"><iframe></iframe></div>
+      </section>
+    </template>
+  </body>
+</html>

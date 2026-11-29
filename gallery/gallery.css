@@ -1,0 +1,590 @@
+/* Galería de mockups Codecorex: hoja de contactos con vistas previas en vivo. */
+:root {
+  --papel: #eef1f4;
+  --superficie: #ffffff;
+  --tinta: #1b2430;
+  --gris: #5b6675;
+  --linea: #cdd4dc;
+  --acento: #2f5bea;
+  --listo: #1f7a4d;
+  --listo-fondo: #e3f2ea;
+  --progreso: #8a5a00;
+  --progreso-fondo: #fbefd9;
+
+  --fuente: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+  --radio: 10px;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--tinta);
+  background: var(--papel);
+}
+
+:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.2;
+}
+
+a {
+  color: inherit;
+}
+
+code {
+  font-size: 0.9em;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--papel);
+}
+
+/* ── Cabecera ─────────────────────────────────────────────────────────── */
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 1.5rem;
+}
+
+.cabecera-texto {
+  max-width: 44rem;
+}
+
+.marca {
+  margin: 0 0 0.75rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--acento);
+}
+
+.cabecera h1 {
+  font-size: clamp(1.75rem, 3.2vw, 2.6rem);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+.bajada {
+  margin: 0.75rem 0 0;
+  color: var(--gris);
+  font-size: 1.1rem;
+  max-width: 38rem;
+}
+
+.cabecera-lateral {
+  display: grid;
+  justify-items: end;
+  gap: 0.35rem;
+}
+
+.enlace-panel {
+  font-size: 0.95rem;
+  color: var(--acento);
+  text-underline-offset: 3px;
+}
+
+.resumen {
+  margin: 0;
+  color: var(--gris);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Filtros ──────────────────────────────────────────────────────────── */
+.filtros {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem 1rem;
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: 0.9rem 1.5rem;
+  background: rgb(238 241 244 / 0.94);
+  backdrop-filter: blur(6px);
+  border-block: 1px solid var(--linea);
+}
+
+.campo {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--gris);
+}
+
+.campo select,
+.campo input {
+  min-width: 9rem;
+  padding: 0.5rem 0.65rem;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--tinta);
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+}
+
+.campo-buscar {
+  flex: 1 1 14rem;
+}
+
+.campo-buscar input {
+  width: 100%;
+}
+
+/* Control segmentado (radios) */
+.agrupar {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.agrupar legend {
+  padding: 0;
+  margin-bottom: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--gris);
+}
+
+.segmentos {
+  display: flex;
+}
+
+.agrupar label {
+  position: relative;
+}
+
+.agrupar input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.agrupar span {
+  display: block;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.95rem;
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+}
+
+.agrupar label:first-of-type span {
+  border-radius: 8px 0 0 8px;
+}
+
+.agrupar label:last-of-type span {
+  border-radius: 0 8px 8px 0;
+  border-left: 0;
+}
+
+.agrupar input:checked + span {
+  color: #fff;
+  background: var(--tinta);
+  border-color: var(--tinta);
+}
+
+.agrupar input:focus-visible + span {
+  outline: 3px solid var(--acento);
+  outline-offset: 2px;
+}
+
+/* ── Botones ──────────────────────────────────────────────────────────── */
+.boton {
+  padding: 0.5rem 0.95rem;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--acento);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.boton:hover {
+  background: #2449c4;
+}
+
+.boton-texto {
+  padding: 0.5rem 0.25rem;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--acento);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* ── Galería ──────────────────────────────────────────────────────────── */
+.galeria {
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 4rem;
+}
+
+.grupo + .grupo {
+  margin-top: 2.75rem;
+}
+
+.grupo-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.grupo-titulo {
+  font-size: 1.35rem;
+  font-weight: 650;
+}
+
+.grupo-detalle {
+  margin: 0;
+  color: var(--gris);
+}
+
+.grupo-cabecera .boton-comparar {
+  margin-left: auto;
+}
+
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* La franja superior identifica al socio (mismo color en filtros y comparación). */
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-top: 4px solid var(--color-socio, var(--acento));
+  border-radius: var(--radio);
+}
+
+.tarjeta-vista {
+  display: block;
+  border-bottom: 1px solid var(--linea);
+}
+
+.vista {
+  --escala: 0.25;
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--papel);
+}
+
+.vista iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1280px;
+  height: 800px;
+  border: 0;
+  transform: scale(var(--escala));
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.tarjeta-cuerpo {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.9rem 1rem 1rem;
+}
+
+.tarjeta-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0 0 0.2rem;
+}
+
+.tarjeta-titulo {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.tarjeta-titulo a {
+  text-decoration: none;
+}
+
+.tarjeta-titulo a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Toda la tarjeta es clicable a través del título */
+.tarjeta {
+  position: relative;
+}
+
+.tarjeta-titulo a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.tarjeta-rubro {
+  margin: 0;
+  color: var(--gris);
+  font-size: 0.95rem;
+}
+
+.tarjeta-comparar {
+  position: relative;
+  z-index: 1; /* por encima del enlace que cubre la tarjeta */
+  justify-self: start;
+  padding-left: 0;
+}
+
+/* Etiquetas de socio y estado */
+.socio {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.socio::before {
+  content: '';
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--color-socio, var(--acento));
+}
+
+.socio-grande {
+  font-size: 1.35rem;
+}
+
+.socio-grande::before {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.estado {
+  padding: 0.1rem 0.55rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+.estado[data-estado='listo'] {
+  color: var(--listo);
+  background: var(--listo-fondo);
+}
+
+.estado[data-estado='en progreso'] {
+  color: var(--progreso);
+  background: var(--progreso-fondo);
+}
+
+/* Avisos (vacío / error) */
+.aviso {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  max-width: 40rem;
+  padding: 1.5rem;
+  background: var(--superficie);
+  border: 1px dashed var(--linea);
+  border-radius: var(--radio);
+}
+
+.aviso p {
+  margin: 0;
+}
+
+.aviso-error {
+  border: 1px solid #e3b4ae;
+}
+
+.aviso-detalle {
+  color: var(--gris);
+  font-size: 0.9rem;
+}
+
+/* ── Comparación lado a lado ──────────────────────────────────────────── */
+.comparar {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--papel);
+  color: var(--tinta);
+}
+
+.comparar[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.comparar::backdrop {
+  background: rgb(27 36 48 / 0.5);
+}
+
+.comparar-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem 1.5rem;
+  padding: 1rem 1.5rem;
+  background: var(--superficie);
+  border-bottom: 1px solid var(--linea);
+}
+
+.comparar-cabecera > div {
+  margin-right: auto;
+}
+
+.comparar-cabecera h2 {
+  font-size: 1.35rem;
+}
+
+.comparar-cabecera p {
+  margin: 0.15rem 0 0;
+  color: var(--gris);
+}
+
+.comparar-columnas {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(min(100%, 26rem), 1fr);
+  gap: 1rem;
+  padding: 1rem 1.5rem 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.columna {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  scroll-snap-align: start;
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-top: 4px solid var(--color-socio, var(--acento));
+  border-radius: var(--radio);
+  overflow: hidden;
+}
+
+.columna-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--linea);
+}
+
+.columna-abrir {
+  margin-left: auto;
+  font-size: 0.9rem;
+  color: var(--acento);
+  text-underline-offset: 3px;
+}
+
+.columna-marco {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  background: var(--papel);
+}
+
+.columna-marco iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fff;
+}
+
+/* Vista móvil: cada versión se renderiza a 390 px de ancho, centrada. */
+.comparar[data-vista='movil'] .comparar-columnas {
+  grid-auto-columns: minmax(min(100%, 26rem), max-content);
+  justify-content: center;
+}
+
+.comparar[data-vista='movil'] .columna-marco iframe {
+  width: 390px;
+  max-width: 100%;
+  border-inline: 1px solid var(--linea);
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────── */
+@media (max-width: 40rem) {
+  .cabecera {
+    padding-top: 1.75rem;
+  }
+
+  .cabecera-lateral {
+    justify-items: start;
+  }
+
+  .filtros {
+    position: static;
+  }
+
+  .campo {
+    flex: 1 1 8rem;
+  }
+
+  .campo select,
+  .campo input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .grupo-cabecera .boton-comparar {
+    margin-left: 0;
+  }
+
+  .comparar-cabecera,
+  .comparar-columnas {
+    padding-inline: 1rem;
+  }
+
+  .columna-abrir {
+    margin-left: 0;
+  }
+}

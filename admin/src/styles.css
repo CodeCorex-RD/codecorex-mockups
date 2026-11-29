@@ -1,0 +1,116 @@
+@import 'tailwindcss';
+
+/* Modo oscuro por clase (.dark en <html>), controlado por el selector de tema. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Tokens semánticos. Misma familia de color que la galería pública (cobalto + tinta azulada). */
+:root {
+  --fondo: #eef1f4;
+  --superficie: #ffffff;
+  --superficie-2: #f5f7fa;
+  --tinta: #1b2430;
+  --tenue: #566273;
+  --linea: #d3dae2;
+  --acento: #2f5bea;
+  --acento-hover: #2449c4;
+  --sobre-acento: #ffffff;
+  --acento-suave: #e6ecfd;
+  --exito: #1f7a4d;
+  --exito-suave: #e3f2ea;
+  --aviso: #8a5a00;
+  --aviso-suave: #fbefd9;
+  --peligro: #b42318;
+  --peligro-suave: #fdecea;
+  color-scheme: light;
+}
+
+.dark {
+  --fondo: #0f1520;
+  --superficie: #161e2b;
+  --superficie-2: #1c2636;
+  --tinta: #e6ebf2;
+  --tenue: #9aa6b6;
+  --linea: #2b3648;
+  --acento: #7c9cff;
+  --acento-hover: #9bb3ff;
+  --sobre-acento: #0f1520;
+  --acento-suave: #1e2a47;
+  --exito: #5cc58f;
+  --exito-suave: #15352a;
+  --aviso: #e9b45a;
+  --aviso-suave: #3a2c12;
+  --peligro: #ff8a80;
+  --peligro-suave: #3d1d1b;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-fondo: var(--fondo);
+  --color-superficie: var(--superficie);
+  --color-superficie-2: var(--superficie-2);
+  --color-tinta: var(--tinta);
+  --color-tenue: var(--tenue);
+  --color-linea: var(--linea);
+  --color-acento: var(--acento);
+  --color-acento-hover: var(--acento-hover);
+  --color-sobre-acento: var(--sobre-acento);
+  --color-acento-suave: var(--acento-suave);
+  --color-exito: var(--exito);
+  --color-exito-suave: var(--exito-suave);
+  --color-aviso: var(--aviso);
+  --color-aviso-suave: var(--aviso-suave);
+  --color-peligro: var(--peligro);
+  --color-peligro-suave: var(--peligro-suave);
+
+  --font-sans: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--fondo);
+    color: var(--tinta);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--acento);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  [role='button'],
+  summary,
+  label[for],
+  select {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--acento-suave);
+  }
+
+  dialog::backdrop {
+    background: rgb(15 21 32 / 0.55);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Diálogo: deja 1rem de aire en todos los bordes en pantallas pequeñas. */
+  .dialogo {
+    width: calc(100% - 2rem);
+  }
+  .dialogo,
+  .dialogo-cuerpo {
+    max-height: calc(100dvh - 2rem);
+  }
+}

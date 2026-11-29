@@ -1,0 +1,11 @@
+# LF en el repo para todos los archivos de texto: CODEOWNERS y los JSON se comparan byte a byte en CI.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.woff binary
+*.woff2 binary

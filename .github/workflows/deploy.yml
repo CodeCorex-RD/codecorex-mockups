@@ -1,0 +1,62 @@
+name: Deploy a GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Mínimo para todo el workflow; el job deploy pide además lo que necesita para publicar.
+permissions:
+  contents: read
+
+# Un solo despliegue a la vez; no se cancela el que está en curso.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          # Incluye el lockfile de la plantilla para que la caché funcione aunque aún no haya mockups Vite.
+          cache-dependency-path: |
+            plantillas/*/package-lock.json
+            mockups/*/*/package-lock.json
+            admin/package-lock.json
+
+      - name: Validar mockups.json, equipo.json y CODEOWNERS
+        run: |
+          node scripts/validate-manifest.mjs
+          node scripts/validate-equipo.mjs
+
+      # Recorre mockups/*/*/:
+      #   con package.json → npm ci && npm run build -- --base=./ → dist/ a _site/<socio>/<empresa>/
+      #   sin package.json → copia la carpeta tal cual a _site/<socio>/<empresa>/
+      # compila el panel admin/ (si existe) a _site/admin/
+      # y copia index.html, gallery/, mockups.json y equipo.json a _site/.
+      # Si algo falla, el paso termina en error con una anotación que dice qué.
+      - name: Compilar mockups y armar _site/
+        run: node scripts/build-site.mjs --out _site
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

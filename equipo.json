@@ -1,0 +1,6 @@
+[
+  { "usuario": "usuario1", "nombre": "Socio 1", "socio": "socio-1", "rol": "admin", "activo": true },
+  { "usuario": "usuario2", "nombre": "Socio 2", "socio": "socio-2", "rol": "socio", "activo": true },
+  { "usuario": "usuario3", "nombre": "Socio 3", "socio": "socio-3", "rol": "socio", "activo": true },
+  { "usuario": "usuario4", "nombre": "Socio 4", "socio": "socio-4", "rol": "socio", "activo": true }
+]

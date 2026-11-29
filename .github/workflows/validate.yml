@@ -1,0 +1,48 @@
+name: Validar PR
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # historial completo para comparar contra la rama base
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          # Incluye el lockfile de la plantilla para que la caché funcione aunque aún no haya mockups Vite.
+          cache-dependency-path: |
+            plantillas/*/package-lock.json
+            mockups/*/*/package-lock.json
+            admin/package-lock.json
+
+      - name: Cada carpeta de mockups/ tiene registro en mockups.json (y viceversa)
+        run: node scripts/validate-manifest.mjs
+
+      - name: equipo.json válido y CODEOWNERS al día
+        run: node scripts/validate-equipo.mjs
+
+      - name: El autor del PR solo toca lo que su rol permite
+        env:
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          BASE_REF: ${{ github.base_ref }}
+        run: node scripts/check-permissions.mjs --author "$AUTHOR" --base "origin/$BASE_REF"
+
+      # Compila los mockups que cambiaron, el panel si cambió admin/, y prueba las plantillas que cambiaron.
+      - name: Compilar solo lo que cambió
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: node scripts/build-site.mjs --out _site --changed-since "origin/$BASE_REF"
