@@ -1,55 +1,49 @@
 import type { ImageRef } from './types'
-import { Pic, SectionHead, idx } from './ui'
+import { Pic, SectionHead, cn, idx } from './ui'
 
 /**
  * Equipo (sección propia de Dentisalud, no está en el catálogo).
- * La marca se vende con personas: las dos directoras con foto y el resto del equipo
- * en una lista con su especialidad. Sin mayúsculas sostenidas (hallazgo P1 del sitio actual).
+ * La marca se vende con personas: las siete doctoras con foto, nombre y especialidad.
+ * Las dos directoras van primero y llevan su cargo destacado. Sin mayúsculas sostenidas
+ * (hallazgo P1 del sitio actual).
  */
-interface Lead { name: string; role: string; since: string; image: ImageRef }
-interface Member { name: string; role: string }
+interface Member {
+  name: string
+  role: string
+  /** Cargo en la clínica (directoras); se resalta en color de marca. */
+  title?: string
+  since?: string
+  image: ImageRef
+}
 
 interface TeamProps {
   id?: string
   eyebrow?: string
   title?: string
   intro?: string
-  leads: Lead[]
-  others: readonly Member[]
+  members: Member[]
   note?: string
 }
 
-export function Team({ id = 'equipo', eyebrow, title, intro, leads, others, note }: TeamProps) {
+export function Team({ id = 'equipo', eyebrow, title, intro, members, note }: TeamProps) {
   return (
     <section id={id} className="border-y border-border bg-surface py-section">
       <div className="container-page">
         <SectionHead eyebrow={eyebrow} title={title} intro={intro} />
-        <div className="grid gap-12 lg:grid-cols-[3fr_2fr]">
-          <ul className="stagger grid gap-6 sm:grid-cols-2">
-            {leads.map((p, i) => (
-              <li key={p.name} className="reveal overflow-hidden rounded-md border border-border bg-bg" style={idx(i)}>
-                <Pic image={p.image} sizes="220px" className="aspect-4/5 w-full object-cover object-top" />
-                <div className="p-6">
-                  <h3 className="text-xl">{p.name}</h3>
-                  <p className="mt-1 font-semibold text-primary">{p.role}</p>
-                  <p className="mt-2 text-sm text-muted">{p.since}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <div className="reveal">
-            <h3 className="text-xl">Y el resto del equipo</h3>
-            <ul className="mt-4 divide-y divide-border border-y border-border">
-              {others.map((m) => (
-                <li key={m.name} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-4">
-                  <span className="font-semibold">{m.name}</span>
-                  <span className="text-sm text-muted">{m.role}</span>
-                </li>
-              ))}
-            </ul>
-            {note && <p className="mt-4 text-sm text-muted">{note}</p>}
-          </div>
-        </div>
+        <ul className="stagger grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
+          {members.map((p, i) => (
+            <li key={p.name} className={cn('reveal flex flex-col overflow-hidden rounded-md border bg-bg', p.title ? 'border-primary' : 'border-border')} style={idx(i)}>
+              <Pic image={p.image} sizes="(min-width: 1024px) 220px, 45vw" className="aspect-4/5 w-full object-cover object-top" />
+              <div className="flex flex-1 flex-col p-4 sm:p-5">
+                <h3 className="text-lg leading-snug">{p.name}</h3>
+                {p.title && <p className="mt-1 text-sm font-semibold text-primary">{p.title}</p>}
+                <p className="mt-1 text-sm text-muted">{p.role}</p>
+                {p.since && <p className="mt-auto pt-3 text-xs text-muted">{p.since}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+        {note && <p className="mt-6 text-sm text-muted">{note}</p>}
       </div>
     </section>
   )

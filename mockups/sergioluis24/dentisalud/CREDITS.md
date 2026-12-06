@@ -8,6 +8,11 @@ Mockup de rediseño para Dentisalud (propuesta, no publicado como sitio oficial)
 | src/assets/logo-dentisalud.png | Logo del cliente | Dentisalud | Cedida por Dentisalud: pendiente de confirmar (pedir vector) | https://dentisalud.com.do/wp-content/uploads/2020/03/DS-min.png |
 | src/assets/dra-dinarda-vargas.png | Foto del cliente | Dentisalud | Cedida por Dentisalud: pendiente de confirmar | https://dentisalud.com.do/wp-content/uploads/2020/03/dinarda.png |
 | src/assets/dra-nathalie-rodriguez.png | Foto del cliente | Dentisalud | Cedida por Dentisalud: pendiente de confirmar | https://dentisalud.com.do/wp-content/uploads/2020/03/nathalie.png |
+| src/assets/dra-massiel-rodriguez.png | Foto del cliente | Dentisalud | Cedida por Dentisalud: pendiente de confirmar | https://dentisalud.com.do/wp-content/uploads/2020/03/que.png |
+| src/assets/dra-liliana-diaz.png | Foto del cliente | Dentisalud | Cedida por Dentisalud: pendiente de confirmar | https://dentisalud.com.do/wp-content/uploads/2020/03/bueno2.png |
+| src/assets/dra-any-villalona.png | Foto del cliente | Dentisalud | Cedida por Dentisalud: pendiente de confirmar | https://dentisalud.com.do/wp-content/uploads/2021/03/4.png |
+| src/assets/dra-elmis-lopez.png | Foto del cliente | Dentisalud | Cedida por Dentisalud: pendiente de confirmar | https://dentisalud.com.do/wp-content/uploads/2021/03/3-1.png |
+| src/assets/dra-johanna-mendoza.png | Foto del cliente | Dentisalud | Cedida por Dentisalud: pendiente de confirmar | https://dentisalud.com.do/wp-content/uploads/2021/03/2-1.png |
 | src/assets/tratamiento-estetica.png | Foto del cliente | Dentisalud | Cedida por Dentisalud: pendiente de confirmar | https://dentisalud.com.do/wp-content/uploads/2021/03/ADJ-16.png |
 | src/assets/tratamiento-ortodoncia.jpg | Foto del cliente | Dentisalud | Cedida por Dentisalud: pendiente de confirmar | https://dentisalud.com.do/wp-content/uploads/2021/03/ADJ-17-1.jpg |
 | src/assets/tratamiento-protesis.png | Foto del cliente | Dentisalud | Cedida por Dentisalud: pendiente de confirmar | https://dentisalud.com.do/wp-content/uploads/2021/03/ADJ-23.png |

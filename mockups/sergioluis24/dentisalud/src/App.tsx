@@ -23,6 +23,11 @@ import heroImg from './assets/hero-doctoras.png?as=picture'
 import logo from './assets/logo-dentisalud.png'
 import dinarda from './assets/dra-dinarda-vargas.png?w=220&as=picture'
 import nathalie from './assets/dra-nathalie-rodriguez.png?w=220&as=picture'
+import massiel from './assets/dra-massiel-rodriguez.png?w=220&as=picture'
+import liliana from './assets/dra-liliana-diaz.png?w=220&as=picture'
+import any from './assets/dra-any-villalona.png?w=220&as=picture'
+import elmis from './assets/dra-elmis-lopez.png?w=220&as=picture'
+import johanna from './assets/dra-johanna-mendoza.png?w=220&as=picture'
 import estetica from './assets/tratamiento-estetica.png?as=picture'
 import ortodoncia from './assets/tratamiento-ortodoncia.jpg?w=480;720&as=picture'
 import protesis from './assets/tratamiento-protesis.png?as=picture'
@@ -46,7 +51,7 @@ import type { Link } from './sections/types'
 import { site } from './content'
 
 const fotosTratamientos = { estetica, ortodoncia, protesis, ninos, general }
-const fotosEquipo = { dinarda, nathalie }
+const fotosEquipo = { dinarda, nathalie, massiel, liliana, any, elmis, johanna }
 
 export function App() {
   const wa: Link = { label: site.ctaLabel, href: waLink(site.whatsapp, site.waMessage), external: true }
@@ -91,8 +96,13 @@ export function App() {
           eyebrow={site.team.eyebrow}
           title={site.team.title}
           intro={site.team.intro}
-          leads={site.team.leads.map((p) => ({ name: p.name, role: p.role, since: p.since, image: { src: fotosEquipo[p.key], alt: p.alt } }))}
-          others={site.team.others}
+          members={site.team.members.map((p) => ({
+            name: p.name,
+            role: p.role,
+            title: 'title' in p ? p.title : undefined,
+            since: 'since' in p ? p.since : undefined,
+            image: { src: fotosEquipo[p.key], alt: p.alt },
+          }))}
           note={site.team.note}
         />
         <Testimonials variant="quotes" eyebrow={site.testimonials.eyebrow} title={site.testimonials.title} items={[...site.testimonials.items]} cta={wa} />

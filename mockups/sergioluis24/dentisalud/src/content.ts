@@ -87,18 +87,17 @@ export const site = {
     eyebrow: 'Equipo',
     title: 'Siete especialistas, una misma *clínica*',
     intro: 'Encabezadas por la Dra. Dinarda Vargas, odontóloga desde 1994.',
-    leads: [
-      { key: 'dinarda', name: 'Dra. Dinarda Vargas', role: 'Fundadora y directora clínica', since: 'Odontóloga desde 1994', alt: 'Retrato de la Dra. Dinarda Vargas sonriendo, con bata blanca' },
-      { key: 'nathalie', name: 'Dra. Nathalie Rodríguez', role: 'CEO · Prostodoncia e implantología', since: 'Odontóloga desde 2012', alt: 'Retrato de la Dra. Nathalie Rodríguez sonriendo, de brazos cruzados' },
+    // Equipo completo del sitio actual (✅ escritorio-home.png). Fotos del cliente, permiso pendiente.
+    members: [
+      { key: 'dinarda', name: 'Dra. Dinarda Vargas', title: 'Fundadora y directora clínica', role: 'Odontología', since: 'Odontóloga desde 1994', alt: 'Retrato de la Dra. Dinarda Vargas sonriendo, con bata blanca' },
+      { key: 'nathalie', name: 'Dra. Nathalie Rodríguez', title: 'CEO', role: 'Prostodoncia e implantología oral', since: 'Odontóloga desde 2012', alt: 'Retrato de la Dra. Nathalie Rodríguez sonriendo, de brazos cruzados' },
+      { key: 'massiel', name: 'Dra. Massiel Rodríguez Quezada', role: 'Endodoncia', alt: 'Retrato de la Dra. Massiel Rodríguez Quezada sonriendo, con bata de Dentisalud' },
+      { key: 'liliana', name: 'Dra. Liliana Díaz Weber', role: 'Estomatología', alt: 'Retrato de la Dra. Liliana Díaz Weber sonriendo, con bata de Dentisalud' },
+      { key: 'any', name: 'Dra. Any Villalona Rodríguez', role: 'Cirugía bucomaxilofacial', alt: 'Retrato de la Dra. Any Villalona Rodríguez de brazos cruzados, con bata de Dentisalud' },
+      { key: 'elmis', name: 'Dra. Elmis López de Santelises', role: 'Odontología general', alt: 'Retrato de la Dra. Elmis López de Santelises de brazos cruzados, con bata de Dentisalud' },
+      { key: 'johanna', name: 'Dra. Johanna Mendoza Castillo', role: 'Odontología general', alt: 'Retrato de la Dra. Johanna Mendoza Castillo de brazos cruzados, con bata de Dentisalud' },
     ],
-    others: [
-      { name: 'Dra. Massiel Rodríguez Quezada', role: 'Endodoncia' },
-      { name: 'Dra. Liliana Díaz Weber', role: 'Estomatología' },
-      { name: 'Dra. Any Villalona Rodríguez', role: 'Cirugía bucomaxilofacial' },
-      { name: 'Dra. Elmis López de Santelises', role: 'Odontología general' },
-      { name: 'Dra. Johanna Mendoza Castillo', role: 'Odontología general' },
-    ],
-    note: '[validar] Equipo publicado en el sitio actual; fotos de las demás doctoras pendientes.',
+    note: '[validar] Equipo publicado en el sitio actual: confirmar que sigue vigente.',
   },
 
   testimonials: {

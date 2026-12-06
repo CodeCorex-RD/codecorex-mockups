@@ -73,12 +73,12 @@ export function Pricing({ variant = 'cards', id = 'precios', eyebrow, title, int
         )}
         {note && <p className="mt-6 text-sm text-muted">{note}</p>}
         {insurers.length > 0 && (
-          <div id="seguros" className="reveal mt-16">
+          <div id="seguros" className={cn('reveal mt-16', insurersImage && 'text-center')}>
             <h3 className="text-2xl">Aceptamos {insurers.length} seguros ARS</h3>
             {/* Logos oficiales de las aseguradoras (panel publicado por la clínica). La lista en texto
                 queda para lectores de pantalla y para buscar en la página. */}
             {insurersImage ? (
-              <Pic image={insurersImage} sizes="(min-width: 1152px) 72rem, 100vw" className="mt-6 w-full max-w-4xl rounded-md border border-border bg-surface object-contain" />
+              <Pic image={insurersImage} sizes="(min-width: 1152px) 72rem, 100vw" className="mx-auto mt-8 w-full max-w-5xl rounded-md border border-border bg-surface object-contain" />
             ) : null}
             <ul className={cn('mt-6 flex flex-wrap gap-2', insurersImage && 'sr-only')}>
               {insurers.map((s) => (
