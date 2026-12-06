@@ -12,9 +12,10 @@ function Quote({ t, big = false }: { t: Testimonial; big?: boolean }) {
       <blockquote className={cn('flex-1', big ? 'font-display text-3xl leading-snug' : 'text-lg')}>
         <p>“{t.quote}”</p>
       </blockquote>
-      <figcaption className="mt-5 text-sm">
-        <span className="font-semibold">{t.author}</span>
-        {(t.role || t.source) && <span className="text-muted"> · {[t.role, t.source].filter(Boolean).join(' · ')}</span>}
+      {/* Nombre grande en display: da presencia a la persona que recomienda (pedido del equipo) */}
+      <figcaption className="mt-6 border-t border-border pt-4">
+        <span className="block font-display text-xl font-semibold leading-snug">{t.author}</span>
+        {(t.role || t.source) && <span className="mt-1 block text-sm text-muted">{[t.role, t.source].filter(Boolean).join(' · ')}</span>}
       </figcaption>
     </figure>
   )

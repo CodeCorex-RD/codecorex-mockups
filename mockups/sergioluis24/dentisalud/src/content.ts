@@ -88,14 +88,16 @@ export const site = {
     title: 'Siete especialistas, una misma *clínica*',
     intro: 'Encabezadas por la Dra. Dinarda Vargas, odontóloga desde 1994.',
     // Equipo completo del sitio actual (✅ escritorio-home.png). Fotos del cliente, permiso pendiente.
+    // Cargo y frase de cada doctora: texto original de su ficha en el sitio actual, a pedido del equipo
+    // (solo se limpiaron las comillas mal codificadas).
     members: [
-      { key: 'dinarda', name: 'Dra. Dinarda Vargas', title: 'Fundadora y directora clínica', role: 'Odontología', since: 'Odontóloga desde 1994', alt: 'Retrato de la Dra. Dinarda Vargas sonriendo, con bata blanca' },
-      { key: 'nathalie', name: 'Dra. Nathalie Rodríguez', title: 'CEO', role: 'Prostodoncia e implantología oral', since: 'Odontóloga desde 2012', alt: 'Retrato de la Dra. Nathalie Rodríguez sonriendo, de brazos cruzados' },
-      { key: 'massiel', name: 'Dra. Massiel Rodríguez Quezada', role: 'Endodoncia', alt: 'Retrato de la Dra. Massiel Rodríguez Quezada sonriendo, con bata de Dentisalud' },
-      { key: 'liliana', name: 'Dra. Liliana Díaz Weber', role: 'Estomatología', alt: 'Retrato de la Dra. Liliana Díaz Weber sonriendo, con bata de Dentisalud' },
-      { key: 'any', name: 'Dra. Any Villalona Rodríguez', role: 'Cirugía bucomaxilofacial', alt: 'Retrato de la Dra. Any Villalona Rodríguez de brazos cruzados, con bata de Dentisalud' },
-      { key: 'elmis', name: 'Dra. Elmis López de Santelises', role: 'Odontología general', alt: 'Retrato de la Dra. Elmis López de Santelises de brazos cruzados, con bata de Dentisalud' },
-      { key: 'johanna', name: 'Dra. Johanna Mendoza Castillo', role: 'Odontología general', alt: 'Retrato de la Dra. Johanna Mendoza Castillo de brazos cruzados, con bata de Dentisalud' },
+      { key: 'dinarda', name: 'Dra. Dinarda Vargas', title: 'Fundadora y directora clínica', role: 'Odontóloga', since: 'Odontóloga desde 1994', quote: 'Porque una sonrisa saludable es nuestra mayor satisfacción.', alt: 'Retrato de la Dra. Dinarda Vargas sonriendo, con bata blanca' },
+      { key: 'nathalie', name: 'Dra. Nathalie Rodríguez', title: 'CEO', role: 'Odontóloga · Magíster en Prostodoncia e Implantología Oral', since: 'Odontóloga desde 2012', quote: 'Lo que más me gusta de la odontología es devolver sonrisas.', alt: 'Retrato de la Dra. Nathalie Rodríguez sonriendo, de brazos cruzados' },
+      { key: 'massiel', name: 'Dra. Massiel Rodríguez Quezada', role: 'Odontóloga · Especialista en Endodoncia', quote: 'Lo que más me gusta es ver el cambio que se puede lograr en los pacientes, tanto físico como psicológicamente.', alt: 'Retrato de la Dra. Massiel Rodríguez Quezada sonriendo, con bata de Dentisalud' },
+      { key: 'liliana', name: 'Dra. Liliana Díaz Weber', role: 'Estomatóloga', quote: 'Lo que más me gusta de la odontología es la satisfacción de los pacientes luego de ver su sonrisa.', alt: 'Retrato de la Dra. Liliana Díaz Weber sonriendo, con bata de Dentisalud' },
+      { key: 'any', name: 'Dra. Any Villalona Rodríguez', role: 'Odontóloga · Especialista en Cirugía Bucomaxilofacial', quote: 'Lo que más me apasiona es poder contribuir a devolverles a los pacientes su salud y su sonrisa.', alt: 'Retrato de la Dra. Any Villalona Rodríguez de brazos cruzados, con bata de Dentisalud' },
+      { key: 'elmis', name: 'Dra. Elmis López de Santelises', role: 'Odontología general', quote: 'Me apasiona devolver salud en una sonrisa, la confianza que los pacientes me otorgan y la satisfacción ganada en poder ayudar.', alt: 'Retrato de la Dra. Elmis López de Santelises de brazos cruzados, con bata de Dentisalud' },
+      { key: 'johanna', name: 'Dra. Johanna Mendoza Castillo', role: 'Odontología general', quote: 'Lo que más me apasiona de mi profesión es contribuir a brindar sonrisas hermosas.', alt: 'Retrato de la Dra. Johanna Mendoza Castillo de brazos cruzados, con bata de Dentisalud' },
     ],
     note: '[validar] Equipo publicado en el sitio actual: confirmar que sigue vigente.',
   },

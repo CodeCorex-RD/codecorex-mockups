@@ -13,6 +13,8 @@ interface Member {
   /** Cargo en la clínica (directoras); se resalta en color de marca. */
   title?: string
   since?: string
+  /** Frase personal de la doctora (de su ficha en el sitio de la clínica). */
+  quote?: string
   image: ImageRef
 }
 
@@ -38,6 +40,11 @@ export function Team({ id = 'equipo', eyebrow, title, intro, members, note }: Te
                 <h3 className="text-lg leading-snug">{p.name}</h3>
                 {p.title && <p className="mt-1 text-sm font-semibold text-primary">{p.title}</p>}
                 <p className="mt-1 text-sm text-muted">{p.role}</p>
+                {p.quote && (
+                  <blockquote className="mt-3 border-l-2 border-accent pl-3 text-sm leading-snug text-text">
+                    <p>“{p.quote}”</p>
+                  </blockquote>
+                )}
                 {p.since && <p className="mt-auto pt-3 text-xs text-muted">{p.since}</p>}
               </div>
             </li>

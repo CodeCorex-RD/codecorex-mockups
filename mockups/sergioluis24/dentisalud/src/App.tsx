@@ -101,6 +101,7 @@ export function App() {
             role: p.role,
             title: 'title' in p ? p.title : undefined,
             since: 'since' in p ? p.since : undefined,
+            quote: p.quote,
             image: { src: fotosEquipo[p.key], alt: p.alt },
           }))}
           note={site.team.note}
