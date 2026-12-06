@@ -12,11 +12,22 @@ import { A, Icon, cn } from './ui'
 export function Navbar({ variant = 'bar', brand, logoSrc, links, cta }: NavbarProps) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  // Al bajar se esconde (deja ver el contenido); al subir reaparece. Transición con tokens:
+  // con prefers-reduced-motion las duraciones son 0 y el cambio es inmediato.
+  const [hidden, setHidden] = useState(false)
   const btn = useRef<HTMLButtonElement>(null)
   const panel = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
+    let last = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      setScrolled(y > 8)
+      if (Math.abs(y - last) > 6) {
+        setHidden(y > last && y > 160)
+        last = y
+      }
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -54,11 +65,17 @@ export function Navbar({ variant = 'bar', brand, logoSrc, links, cta }: NavbarPr
   )
 
   return (
-    <header className={cn('fixed inset-x-0 top-0 z-50 bg-bg transition-shadow duration-(--dur-base)', scrolled && 'shadow-sm')}>
+    <header
+      className={cn(
+        'fixed inset-x-0 top-0 z-50 transition-[transform,background-color,box-shadow] duration-(--dur-slow) ease-out',
+        scrolled ? 'bg-surface shadow-md' : 'bg-bg',
+        hidden && !open && '-translate-y-full',
+      )}
+    >
       <a href="#main" className="btn btn-primary sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3">
         Saltar al contenido
       </a>
-      <nav aria-label="Principal" className="container-page flex h-16 items-center justify-between gap-6 md:h-20">
+      <nav aria-label="Principal" className={cn('container-page flex h-16 items-center justify-between gap-6 transition-[height] duration-(--dur-base) ease-out', !scrolled && 'md:h-20')}>
         {variant === 'centered' ? (
           <>
             <div className="hidden flex-1 md:block">{desktopLinks}</div>
@@ -90,7 +107,7 @@ export function Navbar({ variant = 'bar', brand, logoSrc, links, cta }: NavbarPr
         id="menu-movil"
         ref={panel}
         hidden={!open}
-        className="fixed inset-x-0 bottom-0 top-16 overflow-y-auto bg-bg md:top-20"
+        className="menu-panel fixed inset-x-0 bottom-0 top-16 overflow-y-auto bg-bg md:top-20"
       >
         <ul className="container-page flex flex-col gap-1 py-8">
           {links.map((l) => (
