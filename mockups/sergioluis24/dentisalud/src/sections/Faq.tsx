@@ -1,5 +1,6 @@
 import type { FaqProps } from './types'
-import { SectionHead, cn } from './ui'
+import { SectionHead, UnsplashPic, cn } from './ui'
+import type { UnsplashPhoto } from './ui'
 
 /**
  * FAQ accesible con <details>/<summary> nativos: teclado, lector de pantalla y
@@ -7,7 +8,7 @@ import { SectionHead, cn } from './ui'
  * - accordion: centrado, ancho de lectura.
  * - twocol: título fijo a la izquierda, preguntas a la derecha.
  */
-export function Faq({ variant = 'accordion', id = 'preguntas', eyebrow, title = 'Preguntas frecuentes', intro, items }: FaqProps) {
+export function Faq({ variant = 'accordion', id = 'preguntas', eyebrow, title = 'Preguntas frecuentes', intro, items, photo }: FaqProps & { photo?: UnsplashPhoto }) {
   const lista = (
     <div className="divide-y divide-border border-y border-border">
       {items.map((f) => (
@@ -30,6 +31,8 @@ export function Faq({ variant = 'accordion', id = 'preguntas', eyebrow, title = 
       <div className={cn('container-page', variant === 'twocol' && 'grid gap-10 lg:grid-cols-[1fr_2fr]')}>
         <div className={cn(variant === 'twocol' && 'lg:sticky lg:top-28 lg:self-start')}>
           <SectionHead eyebrow={eyebrow} title={title} intro={intro} className={variant === 'twocol' ? 'mb-0' : undefined} />
+          {/* Foto libre (Unsplash): un paciente tranquilo responde al miedo al dentista */}
+          {photo && <UnsplashPic photo={photo} sizes="(min-width: 1024px) 24rem, 100vw" figureClassName="reveal mt-8" className="aspect-4/3 w-full rounded-md object-cover" />}
         </div>
         <div className={cn(variant === 'accordion' && 'max-w-narrow')}>{lista}</div>
       </div>

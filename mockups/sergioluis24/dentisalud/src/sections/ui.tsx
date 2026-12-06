@@ -42,6 +42,51 @@ export function Pic({ image, sizes = '100vw', className, priority = false }: Pic
   )
 }
 
+/** Foto de Unsplash: se enlaza directo a images.unsplash.com (lo exigen sus reglas de API; no se rehospeda). */
+export interface UnsplashPhoto {
+  /** URL `raw` de la API (imgix): se le añaden ancho, formato y recorte. */
+  raw: string
+  alt: string
+  /** Dimensiones del original, para reservar el espacio (sin CLS). */
+  width: number
+  height: number
+  photographer: string
+  /** Perfil del fotógrafo con los parámetros utm de la API. */
+  profileUrl: string
+}
+
+const UNSPLASH_HOME = 'https://unsplash.com/?utm_source=claude&utm_medium=referral'
+
+/** Imagen de Unsplash con srcset (auto=format → AVIF/WebP), lazy y el crédito obligatorio debajo. */
+export function UnsplashPic({ photo, sizes = '100vw', className, figureClassName }: { photo: UnsplashPhoto; sizes?: string; className?: string; figureClassName?: string }) {
+  const url = (w: number) => `${photo.raw}&w=${w}&q=70&auto=format&fit=crop`
+  return (
+    <figure className={figureClassName}>
+      <img
+        src={url(960)}
+        srcSet={[480, 960, 1600].map((w) => `${url(w)} ${w}w`).join(', ')}
+        sizes={sizes}
+        width={photo.width}
+        height={photo.height}
+        alt={photo.alt}
+        loading="lazy"
+        decoding="async"
+        className={className}
+      />
+      <figcaption className="mt-2 text-xs text-muted">
+        Foto de{' '}
+        <a href={photo.profileUrl} target="_blank" rel="noopener noreferrer" className="link-underline">
+          {photo.photographer}
+        </a>{' '}
+        en{' '}
+        <a href={UNSPLASH_HOME} target="_blank" rel="noopener noreferrer" className="link-underline">
+          Unsplash
+        </a>
+      </figcaption>
+    </figure>
+  )
+}
+
 export function A({ link, className, children }: { link: Link; className?: string; children?: ReactNode }) {
   return (
     <a href={link.href} className={className} {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>

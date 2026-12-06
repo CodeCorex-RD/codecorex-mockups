@@ -3,6 +3,35 @@
 // en el resumen final para confirmarlo con la clínica.
 // En los títulos, *palabra* lleva el subrayado-sonrisa (rasgo de brand.md).
 
+// Fotos libres de Unsplash (skill fotos-libres): enlazadas directo a images.unsplash.com,
+// descarga registrada con unsplash_track_download y crédito visible bajo cada foto.
+export const fotosLibres = {
+  consulta: {
+    raw: 'https://images.unsplash.com/photo-1777331903190-341a3dd0441b?ixlib=rb-4.1.0',
+    alt: 'Dentista conversando con una paciente sentada en el sillón, en un consultorio luminoso',
+    width: 3648,
+    height: 2736,
+    photographer: 'Harold Hisona',
+    profileUrl: 'https://unsplash.com/@harold_angus?utm_source=claude&utm_medium=referral',
+  },
+  revision: {
+    raw: 'https://images.unsplash.com/photo-1663755489920-5e09f66d011a?ixlib=rb-4.1.0',
+    alt: 'Paciente sonriendo, relajado en el sillón, mientras una odontóloga le revisa los dientes',
+    width: 5455,
+    height: 3637,
+    photographer: 'D Dental Office',
+    profileUrl: 'https://unsplash.com/@ddentalof1?utm_source=claude&utm_medium=referral',
+  },
+  sala: {
+    raw: 'https://images.unsplash.com/photo-1629909614456-6b1c5c94cecc?ixlib=rb-4.1.0',
+    alt: 'Sala de espera de una clínica dental con sofás turquesa, plantas y paneles de madera',
+    width: 5178,
+    height: 3360,
+    photographer: 'Benyamin Bohlouli',
+    profileUrl: 'https://unsplash.com/@benyamin_bohlouli?utm_source=claude&utm_medium=referral',
+  },
+}
+
 const whatsapp = '18492206500' // ⚠️ número del botón flotante del sitio actual: validar que lo atiende recepción
 const waMessage = 'Hola, quisiera agendar una cita en Dentisalud.'
 

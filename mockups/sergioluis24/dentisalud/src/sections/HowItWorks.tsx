@@ -1,16 +1,21 @@
 import type { HowItWorksProps } from './types'
-import { SectionHead, idx } from './ui'
+import { SectionHead, UnsplashPic, idx } from './ui'
+import type { UnsplashPhoto } from './ui'
 
 /**
  * Cómo funciona (3–5 pasos).
  * - steps: fila horizontal en escritorio con línea que une los pasos.
  * - timeline: línea vertical con los pasos a la derecha (mejor con textos largos).
  */
-export function HowItWorks({ variant = 'steps', id = 'como-funciona', eyebrow, title, intro, steps }: HowItWorksProps) {
+export function HowItWorks({ variant = 'steps', id = 'como-funciona', eyebrow, title, intro, steps, photo }: HowItWorksProps & { photo?: UnsplashPhoto }) {
   return (
     <section id={id} className="py-section">
       <div className="container-page">
         <SectionHead eyebrow={eyebrow} title={title} intro={intro} />
+        {/* Foto libre (Unsplash) a todo el ancho: ilustra el paso "Le evaluamos" */}
+        {photo && (
+          <UnsplashPic photo={photo} sizes="(min-width: 1152px) 72rem, 100vw" figureClassName="reveal mb-12" className="aspect-16/9 w-full rounded-md object-cover md:aspect-21/9" />
+        )}
         {variant === 'steps' ? (
           <ol className="stagger grid gap-10 md:grid-cols-[repeat(auto-fit,minmax(12rem,1fr))]">
             {steps.map((s, i) => (

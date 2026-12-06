@@ -19,4 +19,7 @@ Mockup de rediseño para Dentisalud (propuesta, no publicado como sitio oficial)
 | src/assets/tratamiento-ninos.jpg | Foto del cliente | Dentisalud | Cedida por Dentisalud: pendiente de confirmar | https://dentisalud.com.do/wp-content/uploads/2021/03/ADJ-19-1.jpg |
 | src/assets/tratamiento-general.jpg | Foto del cliente | Dentisalud | Cedida por Dentisalud: pendiente de confirmar | https://dentisalud.com.do/wp-content/uploads/2021/03/ADJ-15-1.jpg |
 | src/assets/seguros-ars.png | Panel del cliente con logos de aseguradoras | Dentisalud (logos propiedad de cada ARS) | Uso nominativo para indicar seguros aceptados; pedido por el equipo. Confirmar con la clínica que la lista y el uso siguen vigentes | https://dentisalud.com.do/wp-content/uploads/2021/03/ADJ-5.png |
+| Remota · Cómo funciona | Unsplash (enlazada, no rehospedada) | Harold Hisona | Unsplash License | https://unsplash.com/photos/dentist-talking-to-patient-in-a-modern-dental-office-Bg81yWKZlMg |
+| Remota · Preguntas frecuentes | Unsplash (enlazada, no rehospedada) | D Dental Office | Unsplash License | https://unsplash.com/photos/dentist-examining-teeth-in-dental-office-BiknMFl7iOw |
+| Remota · Contacto | Unsplash (enlazada, no rehospedada) | Benyamin Bohlouli | Unsplash License | https://unsplash.com/photos/blue-couch-beside-green-potted-plant-B_sK_xgzwVA |
 | public/favicon.svg | Propio | Codecorex | Propio (monograma, no es el logo) | — |

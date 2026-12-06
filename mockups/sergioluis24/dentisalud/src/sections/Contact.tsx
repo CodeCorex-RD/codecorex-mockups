@@ -1,7 +1,8 @@
 import { useId, useState } from 'react'
 import type { FormEvent } from 'react'
 import type { ContactProps } from './types'
-import { Icon, SectionHead, cn, waLink } from './ui'
+import { Icon, SectionHead, UnsplashPic, cn, waLink } from './ui'
+import type { UnsplashPhoto } from './ui'
 
 /**
  * Contacto: formulario con validación en cliente + WhatsApp y llamada.
@@ -26,8 +27,8 @@ function validar(campo: Campo, v: string): string | null {
 export function Contact({
   variant = 'split', id = 'contacto', eyebrow, title = 'Hablemos', intro,
   whatsapp, whatsappMessage = 'Hola, quiero información.', phone, email, address, hours, mapsUrl,
-  fields = ['name', 'phone', 'message'], services = [],
-}: ContactProps) {
+  fields = ['name', 'phone', 'message'], services = [], photo,
+}: ContactProps & { photo?: UnsplashPhoto }) {
   const uid = useId()
   const [errores, setErrores] = useState<Partial<Record<Campo, string>>>({})
   const [estado, setEstado] = useState<'idle' | 'ok'>('idle')
@@ -159,6 +160,8 @@ export function Contact({
           <SectionHead eyebrow={eyebrow} title={title} intro={intro} className="mb-8" />
           {acciones}
           {datosContacto}
+          {/* Foto libre (Unsplash): una sala de espera cálida invita a "venir a vernos" */}
+          {photo && <UnsplashPic photo={photo} sizes="(min-width: 1024px) 36rem, 100vw" figureClassName="reveal mt-10" className="aspect-3/2 w-full rounded-md object-cover" />}
         </div>
         <div className={cn(variant === 'stacked' && 'mt-12 max-w-narrow')}>{form}</div>
       </div>

@@ -48,7 +48,7 @@ import { Contact } from './sections/Contact'
 import { Footer } from './sections/Footer'
 import { Icon, waLink } from './sections/ui'
 import type { Link } from './sections/types'
-import { site } from './content'
+import { fotosLibres, site } from './content'
 
 const fotosTratamientos = { estetica, ortodoncia, protesis, ninos, general }
 const fotosEquipo = { dinarda, nathalie, massiel, liliana, any, elmis, johanna }
@@ -91,7 +91,7 @@ export function App() {
           insurersImage={{ src: seguros, alt: `Logos de las ${site.pricing.insurers.length} aseguradoras aceptadas: ${site.pricing.insurers.join(', ')}` }}
           insurersNote={site.pricing.insurersNote}
         />
-        <HowItWorks eyebrow={site.steps.eyebrow} title={site.steps.title} steps={[...site.steps.items]} />
+        <HowItWorks eyebrow={site.steps.eyebrow} title={site.steps.title} steps={[...site.steps.items]} photo={fotosLibres.consulta} />
         <Team
           eyebrow={site.team.eyebrow}
           title={site.team.title}
@@ -107,7 +107,7 @@ export function App() {
           note={site.team.note}
         />
         <Testimonials variant="quotes" eyebrow={site.testimonials.eyebrow} title={site.testimonials.title} items={[...site.testimonials.items]} cta={wa} />
-        <Faq variant="twocol" title={site.faq.title} items={[...site.faq.items]} />
+        <Faq variant="twocol" title={site.faq.title} items={[...site.faq.items]} photo={fotosLibres.revision} />
         <CtaFinal variant="band" title={site.cta.title} intro={site.cta.intro} primaryCta={wa} secondaryCta={llamar} />
         <Contact
           variant="split"
@@ -123,6 +123,7 @@ export function App() {
           mapsUrl={site.mapsUrl}
           fields={['name', 'phone', 'service', 'message']}
           services={[...site.contact.services]}
+          photo={fotosLibres.sala}
         />
       </main>
       <Footer
