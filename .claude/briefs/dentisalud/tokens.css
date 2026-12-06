@@ -1,0 +1,125 @@
+/* ==========================================================================
+   tokens.css — Dentisalud · generado por design-tokens a partir de brand.md
+   Dirección A · Consulta de familia (2026-12-06).
+   Fuente de verdad de diseño. Los componentes NO usan valores sueltos: solo
+   estas variables, a través de las utilidades de Tailwind definidas en theme.css.
+   Validar: node ~/.claude/skills/design-tokens/scripts/contrast.mjs tokens.css
+   ========================================================================== */
+
+:root {
+  /* ---- 1. Escalas (primitivas). Generadas con scripts/scale.mjs ---- */
+  /* brand: semilla #0E6E6D = oklch(48.9% 0.080 193.7) — turquesa de marca oscurecido para AA */
+  --c-brand-50: oklch(97.5% 0.019 193.7);
+  --c-brand-100: oklch(94.0% 0.027 193.7);
+  --c-brand-200: oklch(88.0% 0.041 193.7);
+  --c-brand-300: oklch(80.0% 0.060 193.7);
+  --c-brand-400: oklch(71.0% 0.081 193.7);
+  --c-brand-500: oklch(62.0% 0.102 193.7);
+  --c-brand-600: oklch(53.0% 0.090 193.7);
+  --c-brand-700: oklch(45.0% 0.071 193.7);
+  --c-brand-800: oklch(37.0% 0.052 193.7);
+  --c-brand-900: oklch(29.0% 0.034 193.7);
+  --c-brand-950: oklch(21.0% 0.016 193.7);
+  /* Turquesa original del cliente (#1FB8B8): solo decorativo, nunca con texto encima (2.44:1 con blanco) */
+  --c-brand-original: #1fb8b8;
+  /* accent: semilla #E8704A = oklch(68.0% 0.158 38.1) — coral, solo CTA de WhatsApp y subrayado-sonrisa */
+  --c-accent-300: oklch(80.0% 0.108 38.1);
+  --c-accent-400: oklch(71.0% 0.146 38.1);
+  --c-accent-500: oklch(62.0% 0.184 38.1);
+  --c-accent-700: oklch(45.0% 0.129 38.1);
+  /* neutral: crema cálido de brand.md (tono ~75), no teñido de turquesa: la calidez es la dirección */
+  --c-neutral-0: oklch(100% 0 0);
+  --c-neutral-50: #fbf7f1;
+  --c-neutral-100: oklch(95.0% 0.012 75);
+  --c-neutral-200: #e8dfd2;
+  --c-neutral-300: oklch(82.0% 0.016 75);
+  --c-neutral-600: #56605f;
+  --c-neutral-900: #1e2a2b;
+  --c-neutral-950: oklch(19.0% 0.014 193.7);
+  --c-ink-accent: #1e1410;
+
+  /* ---- 2. Roles semánticos (lo único que usan los componentes) ---- */
+  --bg: var(--c-neutral-50);
+  --surface: var(--c-neutral-0);
+  --surface-2: var(--c-neutral-100);
+  --text: var(--c-neutral-900);
+  --muted: var(--c-neutral-600);
+  --primary: #0e6e6d; /* valor exacto de brand.md */
+  --primary-hover: var(--c-brand-800);
+  --on-primary: var(--c-neutral-0);
+  --accent: #e8704a; /* valor exacto de brand.md */
+  --accent-hover: var(--c-accent-400);
+  --on-accent: var(--c-ink-accent);
+  --border: var(--c-neutral-200);
+  --ring: var(--c-brand-600);
+  --bg-inverse: var(--c-brand-900);
+  --text-inverse: var(--c-neutral-50);
+  --success: oklch(52% 0.13 150);
+  --danger: oklch(52% 0.19 27);
+  /* @contrast --danger --surface 4.5 */
+  /* @contrast --success --surface 4.5 */
+  /* @contrast --on-accent --accent-hover 4.5 */
+  /* @contrast --on-primary --primary-hover 4.5 */
+  /* @contrast --primary --bg 4.5 */
+  /* @contrast --muted --surface-2 4.5 */
+  /* @contrast --text-inverse --bg-inverse 4.5 */
+
+  /* ---- 3. Tipografía ---- */
+  --ff-display: "Fraunces Variable", "Fraunces", ui-serif, Georgia, serif;
+  --ff-body: "Figtree Variable", "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --fv-display: "SOFT" 100; /* brand.md: Fraunces con SOFT 100; opsz automático por tamaño */
+  /* Escala fluida 360px → 1440px (ratio ~1.2 en móvil, ~1.333 en escritorio) */
+  --fs-xs: clamp(0.78rem, 0.76rem + 0.08vw, 0.83rem);
+  --fs-sm: clamp(0.875rem, 0.85rem + 0.1vw, 0.94rem);
+  --fs-base: clamp(1rem, 0.96rem + 0.19vw, 1.0625rem); /* 16 → 17px (brand.md) */
+  --fs-lg: clamp(1.2rem, 1.12rem + 0.37vw, 1.5rem);
+  --fs-xl: clamp(1.44rem, 1.3rem + 0.65vw, 2rem);
+  --fs-2xl: clamp(1.73rem, 1.48rem + 1.1vw, 2.66rem);
+  --fs-3xl: clamp(2.07rem, 1.67rem + 1.78vw, 3.55rem);
+  --fs-4xl: clamp(2.49rem, 1.85rem + 2.82vw, 4.74rem);
+  --fs-5xl: clamp(2.99rem, 2.01rem + 4.33vw, 6.31rem);
+  --lh-tight: 1.08;
+  --lh-snug: 1.25;
+  --lh-normal: 1.6;
+  --track-display: -0.02em;
+
+  /* ---- 4. Espaciado ---- */
+  --space-unit: 0.25rem; /* base de las utilidades p-4, gap-6… */
+  --space-section: clamp(4rem, 2.5rem + 6.67vw, 8rem); /* landing con aire */
+  --space-gutter: clamp(1rem, 0.6rem + 2vw, 2.5rem); /* 16px mínimo en móvil */
+  --container: 72rem;
+  --container-narrow: 46rem;
+
+  /* ---- 5. Forma (brand.md: 12px en tarjetas y fotos, botones en píldora) ---- */
+  --r-sm: 8px; /* inputs y chips */
+  --r-md: 12px; /* tarjetas y fotos */
+  --r-lg: 20px; /* bloques destacados (CTA final) */
+  --r-pill: 999px; /* botones */
+  --border-width: 1px;
+
+  /* ---- 6. Sombras (solo menú móvil y barra fija de WhatsApp) ---- */
+  --sh-sm: 0 1px 2px oklch(25% 0.03 193.7 / 0.08);
+  --sh-md: 0 4px 12px -2px oklch(25% 0.03 193.7 / 0.12);
+  --sh-lg: 0 16px 40px -8px oklch(25% 0.03 193.7 / 0.2);
+
+  /* ---- 7. Motion ---- */
+  --dur-instant: 100ms;
+  --dur-fast: 150ms; /* brand.md: microinteracciones 150ms */
+  --dur-base: 250ms; /* brand.md: entradas de titulares 250ms */
+  --dur-slow: 420ms; /* menú móvil */
+  --dur-draw: 600ms; /* subrayado-sonrisa */
+  --e-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --e-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --e-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --reveal-distance: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+    --dur-draw: 0ms;
+    --reveal-distance: 0px;
+  }
+}
