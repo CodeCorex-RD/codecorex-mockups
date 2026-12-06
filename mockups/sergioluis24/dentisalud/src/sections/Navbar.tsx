@@ -14,7 +14,6 @@ export function Navbar({ variant = 'bar', brand, logoSrc, links, cta }: NavbarPr
   const [scrolled, setScrolled] = useState(false)
   // Al bajar se esconde (deja ver el contenido); al subir reaparece. Transición con tokens:
   // con prefers-reduced-motion las duraciones son 0 y el cambio es inmediato.
-  const [hidden, setHidden] = useState(false)
   const btn = useRef<HTMLButtonElement>(null)
   const panel = useRef<HTMLDivElement>(null)
 
@@ -24,7 +23,6 @@ export function Navbar({ variant = 'bar', brand, logoSrc, links, cta }: NavbarPr
       const y = window.scrollY
       setScrolled(y > 8)
       if (Math.abs(y - last) > 6) {
-        setHidden(y > last && y > 160)
         last = y
       }
     }
@@ -69,7 +67,6 @@ export function Navbar({ variant = 'bar', brand, logoSrc, links, cta }: NavbarPr
       className={cn(
         'fixed inset-x-0 top-0 z-50 transition-[transform,background-color,box-shadow] duration-(--dur-slow) ease-out',
         scrolled ? 'bg-surface shadow-md' : 'bg-bg',
-        hidden && !open && '-translate-y-full',
       )}
     >
       <a href="#main" className="btn btn-primary sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3">

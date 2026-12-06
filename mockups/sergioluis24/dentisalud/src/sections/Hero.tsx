@@ -79,7 +79,7 @@ export function Hero({ variant = 'split', id = 'top', eyebrow, title, subtitle, 
         {image && (
           <div className="relative">
             {/* Foto real del equipo con fondo transparente: se integra con el crema de la página */}
-            <Pic image={image} priority sizes="(min-width: 1024px) 40vw, 100vw" className="aspect-square w-full object-contain [mask-image:linear-gradient(to_bottom,black_65%,transparent)]" />
+            <Pic image={image} priority sizes="(min-width: 1024px) 40vw, 100vw" className="aspect-square w-full object-contain" />
           </div>
         )}
       </div>
