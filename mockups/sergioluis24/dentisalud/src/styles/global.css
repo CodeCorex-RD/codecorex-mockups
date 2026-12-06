@@ -1,0 +1,71 @@
+/* ==========================================================================
+   global.css — Dentisalud. Orden: theme (Tailwind + tokens) → secciones → marca.
+   ========================================================================== */
+@import "./theme.css";
+@import "./sections.css";
+
+/* ---- Rasgo distintivo: subrayado en forma de sonrisa (brand.md) ----
+   Arco SVG bajo la palabra clave de cada titular (ver <Smile> en sections/ui.tsx).
+   Se dibuja una vez al entrar en pantalla con una animación ligada al scroll.
+   Sin soporte de scroll-driven animations o con reduced motion: aparece ya dibujado. */
+.smile {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+.smile > svg {
+  position: absolute;
+  inset-inline: -0.04em;
+  bottom: -0.22em;
+  width: calc(100% + 0.08em);
+  height: 0.32em;
+  overflow: visible;
+  color: var(--accent);
+  pointer-events: none;
+}
+.smile path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  /* Grosor constante aunque el SVG se estire con la palabra. Por eso el "dibujo" no usa
+     stroke-dasharray (con non-scaling-stroke se mide en píxeles y parte la curva): se
+     revela con clip-path de izquierda a derecha. */
+  vector-effect: non-scaling-stroke;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .smile > svg {
+      animation: smile-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 35%;
+    }
+  }
+}
+@keyframes smile-draw {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* Separador con la misma curva, más ancha y fina */
+.smile-divider {
+  display: block;
+  width: min(14rem, 60%);
+  height: 1.25rem;
+  color: var(--accent);
+}
+.smile-divider path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* ---- Barra fija de contacto en móvil (patrón hero-testimonials-cta: CTA siempre a mano) ---- */
+.sticky-cta {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+@media (max-width: 767.98px) {
+  body { padding-bottom: 5.5rem; } /* reserva el alto de la barra: el pie no queda tapado */
+}

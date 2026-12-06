@@ -24,7 +24,7 @@
 | Email | info@dentisalud.com.do | ✅ | Sitio |
 | Redes | Instagram @dentisaludsantiago · Facebook /dentisaludrd · YouTube | ✅ | Enlaces del sitio |
 | Reseñas (nota · n.º) | 4.8 ★ · 182 reseñas en Google | ✅ | Dominican Dental Guide (nota registrada en julio 2026) |
-| Seguros | 18 ARS: Primera, Humano, MetaSalud, Yunen, Reservas, Semunased, SIMAG, ASEMAP, Universal, APS, Renacer, Asistanet, La Monumental, CMD, Plan Salud Banco Central, Mapfre Salud, GMA | ✅ | `escritorio-sobre-nosotros.png` |
+| Seguros | 17 ARS: Primera, Humano, MetaSalud, Yunen, Reservas, Semunased, SIMAG, ASEMAP, Universal, APS, Renacer, Asistanet, La Monumental, CMD, Plan Salud Banco Central, Mapfre Salud, GMA | ✅ | `escritorio-sobre-nosotros.png` |
 | Equipo | 7 odontólogas. Dra. Dinarda Vargas (fundadora y directora clínica, odontóloga desde 1994) y Dra. Nathalie Rodríguez (CEO, prostodoncia e implantología, desde 2012) | ✅ | `escritorio-home.png`, `escritorio-sobre-nosotros.png` |
 | Trayectoria | El sitio dice 16 años, 26 años y "más de 20 años" en sitios distintos; 50,000 pacientes | ⚠️ | Contradictorio. Con la fundadora ejerciendo desde 1994, cualquiera es posible: ❓ año de fundación |
 | Sitio actual | WordPress 5.3 (tema Etalon + WPBakery + Revolution Slider), © 2021 | ✅ | HTML del sitio |
@@ -76,18 +76,18 @@ No se puede juzgar con capturas: velocidad de carga, SEO, uso con teclado y si l
 
 ## 2. Público
 
-- **Quién compra:** adultos de Santiago y alrededores (25–60) que buscan una clínica de confianza para ellos y su familia, y pacientes con seguro ARS que quieren saber qué les cubre ⚠️ (por las 18 ARS y el énfasis en "odontología familiar").
+- **Quién compra:** adultos de Santiago y alrededores (25–60) que buscan una clínica de confianza para ellos y su familia, y pacientes con seguro ARS que quieren saber qué les cubre ⚠️ (por las 17 ARS y el énfasis en "odontología familiar").
 - **En qué momento llega:** 1) un dolor o una muela rota (urgencia); 2) una decisión estética que lleva tiempo pensando (blanqueamiento, ortodoncia, carillas); 3) un plan grande y caro (implantes, prótesis) en el que compara precios ⚠️.
 - **Qué teme:** el precio sorpresa, el dolor y que el seguro no cubra. Las propias FAQ del sitio giran en torno al precio y al seguro (`escritorio-promociones.png`) ✅.
 - **Qué valora:** el trato cálido y especialistas con experiencia. Es lo que repiten los 3 testimonios del sitio y la descripción del directorio ⚠️. No hay acceso a los textos de las 182 reseñas de Google: ❓ leerlas antes de escribir los testimonios.
 
 ## 3. Problema que resuelve el sitio
 
-Dentisalud tiene lo difícil: 4.8 ★ con 182 reseñas, siete especialistas, 18 seguros y precios competitivos. Su sitio lo esconde: el primer pantallazo no dice nada, el mapa está roto y las promociones de 2021 hacen pensar que la clínica no se ocupa de él. Un paciente que compara clínicas en el móvil no llega a ver los precios ni los seguros, y no tiene un botón claro para escribir por WhatsApp.
+Dentisalud tiene lo difícil: 4.8 ★ con 182 reseñas, siete especialistas, 17 seguros y precios competitivos. Su sitio lo esconde: el primer pantallazo no dice nada, el mapa está roto y las promociones de 2021 hacen pensar que la clínica no se ocupa de él. Un paciente que compara clínicas en el móvil no llega a ver los precios ni los seguros, y no tiene un botón claro para escribir por WhatsApp.
 
 ## 4. Propuesta de valor
 
-*Para familias y pacientes de Santiago que quieren resolver su salud dental sin sorpresas, Dentisalud reúne siete especialistas, acepta 18 seguros y publica sus precios, a diferencia de las clínicas donde hay que llamar para saber cuánto cuesta.*
+*Para familias y pacientes de Santiago que quieren resolver su salud dental sin sorpresas, Dentisalud reúne siete especialistas, acepta 17 seguros y publica sus precios, a diferencia de las clínicas donde hay que llamar para saber cuánto cuesta.*
 
 ## 5. Competidores locales
 
@@ -102,14 +102,14 @@ Datos de directorios (WhatClinic, Bookimed); no se revisaron sus sitios a fondo 
 
 ## 6. Secciones recomendadas (en orden)
 
-1. **Navbar + hero** (variante split: texto a la izquierda, foto real de las doctoras a la derecha). Titular, subtítulo con zona y seguros, CTA WhatsApp y llamada, y chips de prueba: 4.8 ★ Google · 18 seguros ARS · Sábados abierto. *Responde a: hero sin titular ni CTA (P1), CTA débil (P1), contraste de botones (P0).*
+1. **Navbar + hero** (variante split: texto a la izquierda, foto real de las doctoras a la derecha). Titular, subtítulo con zona y seguros, CTA WhatsApp y llamada, y chips de prueba: 4.8 ★ Google · 17 seguros ARS · Sábados abierto. *Responde a: hero sin titular ni CTA (P1), CTA débil (P1), contraste de botones (P0).*
 2. **Prueba social** en barra: nota de Google y n.º de reseñas, años de experiencia [validar] y pacientes atendidos [validar]. *Responde a: cifras contradictorias (P2), 4.8 no visible.*
 3. **Tratamientos** agrupados por necesidad (Estética · Ortodoncia · Implantes y prótesis · Familia y niños · Dolor y urgencias), con filtro. *Responde a: oferta poco clara en la home.*
 4. **Precios orientativos** de los tratamientos más buscados, con nota "con y sin seguro" y fecha de vigencia. *Responde a: precios escondidos (P2) y promociones de 2021 (P0).*
 5. **Cómo funciona**: 3 pasos (escríbenos → evaluación → plan con su seguro).
 6. **Equipo**: las 7 doctoras con especialidad, en tarjetas sin mayúsculas sostenidas. *Responde a: legibilidad (P1).*
 7. **Testimonios**: 3 reseñas de Google adaptadas.
-8. **Seguros aceptados**: lista de las 18 ARS en texto (logos solo con permiso).
+8. **Seguros aceptados**: lista de las 17 ARS en texto (logos solo con permiso).
 9. **FAQ**: precio, seguro, ortodoncia por cuotas, niños, horario.
 10. **CTA final + contacto**: WhatsApp, teléfono, horario en español y enlace a Google Maps (imagen estática + botón "Cómo llegar"; sin mapa incrustado). *Responde a: mapa roto (P0), textos en inglés (P1), teléfono contradictorio (P2).*
 11. **Footer** con año actual.
@@ -128,9 +128,9 @@ Tratamiento de **usted**, como hace hoy la clínica y es habitual en salud en Re
 
 ### Hero
 - **Titular:** Su dentista de confianza en Santiago, para toda la familia
-- **Subtítulo:** Siete especialistas en Calle Sánchez, aceptamos 18 seguros ARS y atendemos también los sábados.
+- **Subtítulo:** Siete especialistas en Calle Sánchez, aceptamos 17 seguros ARS y atendemos también los sábados.
 - **CTA:** Escríbanos por WhatsApp · **CTA secundario:** Llamar al (809) 226-3494
-- **Chips:** 4.8 ★ en Google (182 reseñas) · 18 seguros ARS · Sábados de 8:00 a 12:00
+- **Chips:** 4.8 ★ en Google (182 reseñas) · 17 seguros ARS · Sábados de 8:00 a 12:00
 
 ### Prueba social
 - `[+X años]` cuidando sonrisas en Santiago · `[N.º]` pacientes atendidos · 4.8 ★ en Google
@@ -163,7 +163,7 @@ Tratamiento de **usted**, como hace hoy la clínica y es habitual en salud en Re
 - 3 reseñas de Google resumidas, con nombre abreviado: `[reseña pública de Google adaptada, validar con el cliente]`
 
 ### FAQ
-- **¿Mi seguro cubre el tratamiento?** Trabajamos con 18 ARS. La cobertura depende de su plan y del tratamiento: las revisiones y limpiezas suelen estar cubiertas y los tratamientos estéticos, como el blanqueamiento, no. Envíenos su carnet por WhatsApp y le decimos qué le cubre antes de la cita.
+- **¿Mi seguro cubre el tratamiento?** Trabajamos con 17 ARS. La cobertura depende de su plan y del tratamiento: las revisiones y limpiezas suelen estar cubiertas y los tratamientos estéticos, como el blanqueamiento, no. Envíenos su carnet por WhatsApp y le decimos qué le cubre antes de la cita.
 - **¿Cuánto cuesta un implante?** Desde RD$25,000 con seguro y RD$30,000 sin seguro `[validar]`. Primero hacemos una evaluación y una tomografía para saber si su hueso permite colocarlo; si hace falta regenerarlo, se lo decimos antes de empezar.
 - **¿Puedo pagar la ortodoncia por meses?** Sí. Tras la consulta y la colocación de los brackets, se paga una cuota en cada cita mensual de control `[validar montos]`.
 - **¿Atienden a niños?** Sí, tenemos odontopediatría. La primera visita es una revisión tranquila para que el niño se familiarice con la consulta.
@@ -191,7 +191,7 @@ Tratamiento de **usted**, como hace hoy la clínica y es habitual en salud en Re
 2. ¿En qué año se fundó la clínica? El sitio dice 16, 26 y "más de 20" años.
 3. ¿Cuántos pacientes han atendido y cuántos especialistas hay hoy en el equipo?
 4. ¿Los precios de 2021 (implante, blanqueamiento, ortodoncia) siguen vigentes? ¿Qué precios quieren publicar?
-5. ¿La lista de 18 ARS está al día? ¿Podemos usar sus logos?
+5. ¿La lista de 17 ARS está al día? ¿Podemos usar sus logos?
 6. ¿Nos autorizan a usar las fotos del equipo y de la clínica? ¿Tienen versiones en alta resolución y el logo en vector?
 7. ¿Quieren conservar el turquesa y el logo actual, o están abiertos a refrescar la marca?
 8. ¿Siguen ofreciendo neuromasticación y cosmética facial (botox, ácido hialurónico)?
