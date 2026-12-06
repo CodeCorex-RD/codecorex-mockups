@@ -78,8 +78,8 @@ export function Hero({ variant = 'split', id = 'top', eyebrow, title, subtitle, 
         </div>
         {image && (
           <div className="relative">
-            {/* Foto real del equipo sobre fondo blanco: se muestra entera (contain) sobre una superficie con borde */}
-            <Pic image={image} priority sizes="(min-width: 1024px) 40vw, 100vw" className="aspect-square w-full rounded-md border border-border bg-surface object-contain" />
+            {/* Foto real del equipo con fondo transparente: se integra con el crema de la página */}
+            <Pic image={image} priority sizes="(min-width: 1024px) 40vw, 100vw" className="aspect-square w-full object-contain" />
           </div>
         )}
       </div>

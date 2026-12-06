@@ -1,4 +1,5 @@
 // Piezas base compartidas por las secciones de Vite + React.
+import { useEffect, useRef } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import type { ImageRef, Link } from './types'
 
@@ -55,9 +56,12 @@ export interface UnsplashPhoto {
   profileUrl: string
 }
 
-const UNSPLASH_HOME = 'https://unsplash.com/?utm_source=claude&utm_medium=referral'
-
-/** Imagen de Unsplash con srcset (auto=format → AVIF/WebP), lazy y el crédito obligatorio debajo. */
+/**
+ * Imagen de Unsplash con srcset (auto=format → AVIF/WebP) y lazy.
+ * Sin pie de foto visible (decisión del equipo): el crédito al fotógrafo queda en CREDITS.md,
+ * enlazado desde "Créditos de imágenes" del footer. La API de Unsplash pide atribución al mostrar
+ * la foto: si el sitio se publica de verdad, recuperar el crédito visible o descargar con licencia.
+ */
 export function UnsplashPic({ photo, sizes = '100vw', className, figureClassName }: { photo: UnsplashPhoto; sizes?: string; className?: string; figureClassName?: string }) {
   const url = (w: number) => `${photo.raw}&w=${w}&q=70&auto=format&fit=crop`
   return (
@@ -72,19 +76,37 @@ export function UnsplashPic({ photo, sizes = '100vw', className, figureClassName
         loading="lazy"
         decoding="async"
         className={className}
+        title={`Foto de ${photo.photographer} en Unsplash`}
       />
-      <figcaption className="mt-2 text-xs text-muted">
-        Foto de{' '}
-        <a href={photo.profileUrl} target="_blank" rel="noopener noreferrer" className="link-underline">
-          {photo.photographer}
-        </a>{' '}
-        en{' '}
-        <a href={UNSPLASH_HOME} target="_blank" rel="noopener noreferrer" className="link-underline">
-          Unsplash
-        </a>
-      </figcaption>
     </figure>
   )
+}
+
+/**
+ * Vídeo de fondo decorativo (Pixabay, rehospedado como piden sus términos).
+ * - Sin sonido, en bucle, playsInline; aria-hidden porque no aporta información.
+ * - No descarga nada hasta que la sección está cerca de la pantalla (IntersectionObserver),
+ *   y se pausa al salir de ella.
+ * - Con prefers-reduced-motion no se reproduce: queda la imagen fija (poster).
+ */
+export function BgVideo({ src, poster, className }: { src: string; poster: string; className?: string }) {
+  const ref = useRef<HTMLVideoElement>(null)
+  useEffect(() => {
+    const v = ref.current
+    if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          if (!v.src) v.src = src
+          v.play().catch(() => {})
+        } else v.pause()
+      },
+      { rootMargin: '200px 0px' },
+    )
+    io.observe(v)
+    return () => io.disconnect()
+  }, [src])
+  return <video ref={ref} poster={poster} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} className={className} />
 }
 
 export function A({ link, className, children }: { link: Link; className?: string; children?: ReactNode }) {

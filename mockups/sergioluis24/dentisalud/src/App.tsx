@@ -19,7 +19,7 @@
  *     incrustado: el del sitio actual está roto, P0).
  * Ritmo de fondos: bg → surface → bg → surface → bg → surface → bg → surface → primary → bg → surface.
  */
-import heroImg from './assets/hero-doctoras.png?as=picture'
+import heroImg from './assets/hero-doctoras.png?format=avif;webp;png&as=picture'
 import logo from './assets/logo-dentisalud.png'
 import dinarda from './assets/dra-dinarda-vargas.png?w=220&as=picture'
 import nathalie from './assets/dra-nathalie-rodriguez.png?w=220&as=picture'
@@ -33,6 +33,8 @@ import ortodoncia from './assets/tratamiento-ortodoncia.jpg?w=480;720&as=picture
 import protesis from './assets/tratamiento-protesis.png?as=picture'
 import ninos from './assets/tratamiento-ninos.jpg?as=picture'
 import general from './assets/tratamiento-general.jpg?as=picture'
+import ctaVideo from './assets/cta-familia.mp4'
+import ctaPoster from './assets/cta-familia-poster.jpg'
 import seguros from './assets/seguros-ars.png?w=480;960;1350&as=picture'
 import { Navbar } from './sections/Navbar'
 import { Hero } from './sections/Hero'
@@ -108,7 +110,7 @@ export function App() {
         />
         <Testimonials variant="quotes" eyebrow={site.testimonials.eyebrow} title={site.testimonials.title} items={[...site.testimonials.items]} cta={wa} />
         <Faq variant="twocol" title={site.faq.title} items={[...site.faq.items]} photo={fotosLibres.revision} />
-        <CtaFinal variant="band" title={site.cta.title} intro={site.cta.intro} primaryCta={wa} secondaryCta={llamar} />
+        <CtaFinal variant="band" title={site.cta.title} intro={site.cta.intro} primaryCta={wa} secondaryCta={llamar} video={{ src: ctaVideo, poster: ctaPoster }} />
         <Contact
           variant="split"
           eyebrow={site.contact.eyebrow}

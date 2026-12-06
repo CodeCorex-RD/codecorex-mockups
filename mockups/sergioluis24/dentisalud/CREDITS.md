@@ -22,4 +22,6 @@ Mockup de rediseño para Dentisalud (propuesta, no publicado como sitio oficial)
 | Remota · Cómo funciona | Unsplash (enlazada, no rehospedada) | Harold Hisona | Unsplash License | https://unsplash.com/photos/dentist-talking-to-patient-in-a-modern-dental-office-Bg81yWKZlMg |
 | Remota · Preguntas frecuentes | Unsplash (enlazada, no rehospedada) | D Dental Office | Unsplash License | https://unsplash.com/photos/dentist-examining-teeth-in-dental-office-BiknMFl7iOw |
 | Remota · Contacto | Unsplash (enlazada, no rehospedada) | Benyamin Bohlouli | Unsplash License | https://unsplash.com/photos/blue-couch-beside-green-potted-plant-B_sK_xgzwVA |
+| src/assets/cta-familia.mp4 | Pixabay (rehospedado: recorte de 8 s, 960×540, sin audio) | FnBTV | Pixabay Content License | https://pixabay.com/videos/id-76889/ |
+| src/assets/cta-familia-poster.jpg | Pixabay (fotograma del mismo vídeo) | FnBTV | Pixabay Content License | https://pixabay.com/videos/id-76889/ |
 | public/favicon.svg | Propio | Codecorex | Propio (monograma, no es el logo) | — |

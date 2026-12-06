@@ -12,10 +12,12 @@ export default defineConfig({
     tailwindcss(),
     imagetools({
       // Toda imagen importada con ?as=picture sale en AVIF + WebP + JPG. Si la URL ya fija
-      // anchos (w=…), se respetan: los retratos originales miden 220px y no se agrandan.
+      // anchos (w=…) o formato (format=…), se respetan: los retratos miden 220px y no se agrandan,
+      // y las imágenes con transparencia (hero) piden PNG como respaldo en lugar de JPG.
       defaultDirectives: (url) => {
         if (!url.searchParams.has('as')) return new URLSearchParams()
-        const d = new URLSearchParams({ format: 'avif;webp;jpg', quality: '72' })
+        const d = new URLSearchParams({ quality: '72' })
+        if (!url.searchParams.has('format')) d.set('format', 'avif;webp;jpg')
         if (!url.searchParams.has('w')) d.set('w', '480;960;1600')
         return d
       },
