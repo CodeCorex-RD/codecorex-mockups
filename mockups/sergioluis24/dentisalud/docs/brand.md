@@ -60,3 +60,12 @@ Notas de UX de ui-ux-pro-max para la implementación:
 
 ## Por qué esta dirección
 El logo de Dentisalud ya es un diente simpático con el pulgar arriba y el brief habla de odontología familiar, trato cálido y usted: la marca es cercana y el sitio debe parecerlo. Los competidores se venden con infraestructura; Dentisalud tiene siete doctoras con nombre y 4.8 ★, así que el protagonismo es de las personas. El coral reservado al WhatsApp separa el CTA de todo lo turquesa y lo hace imposible de perder.
+
+## Ajuste del 2026-12-09 (pedido del equipo)
+
+Más turquesa característico de la clínica y menos naranja:
+- `accent` pasa de coral `#E8704A` al turquesa original `#1FB8B8`, con texto oscuro encima (`on-accent`, 7.03:1). El blanco sobre ese turquesa da 2.44:1 y no se usa.
+- Neutros: de crema cálido a blanco frío teñido de turquesa (`bg` oklch(97.8% 0.010 195)).
+- El subrayado-sonrisa, las estrellas y los botones de WhatsApp quedan en turquesa.
+- Hero: panel con degradado turquesa → `primary` detrás de la foto (fondo transparente) y degradado de transparente a negro abajo, que funde el corte inferior con la ropa negra de las doctoras.
+- Todos los pares de `tokens.css` siguen en AA (`contrast.mjs`).

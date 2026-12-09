@@ -77,9 +77,12 @@ export function Hero({ variant = 'split', id = 'top', eyebrow, title, subtitle, 
           {highlight && <p className="mt-6 text-sm text-muted">{highlight}</p>}
         </div>
         {image && (
-          <div className="relative">
-            {/* Foto real del equipo con fondo transparente: se integra con el crema de la página */}
-            <Pic image={image} priority sizes="(min-width: 1024px) 40vw, 100vw" className="aspect-square w-full object-contain" />
+          // Panel con el turquesa de la clínica detrás de la foto (que tiene fondo transparente) y un
+          // degradado de transparente a negro abajo: funde el corte inferior de la foto con la ropa
+          // negra de las doctoras. Es decorativo (aria-hidden) y no tapa caras.
+          <div className="relative isolate overflow-hidden rounded-lg bg-linear-to-br from-accent to-primary">
+            <Pic image={image} priority sizes="(min-width: 1024px) 40vw, 100vw" className="aspect-square w-full object-contain object-bottom pt-6" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-black/75 via-black/30 to-transparent" aria-hidden="true" />
           </div>
         )}
       </div>

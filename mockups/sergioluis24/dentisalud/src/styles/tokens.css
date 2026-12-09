@@ -20,23 +20,25 @@
   --c-brand-800: oklch(37.0% 0.052 193.7);
   --c-brand-900: oklch(29.0% 0.034 193.7);
   --c-brand-950: oklch(21.0% 0.016 193.7);
-  /* Turquesa original del cliente (#1FB8B8): solo decorativo, nunca con texto encima (2.44:1 con blanco) */
+  /* Turquesa original del cliente (#1FB8B8). Con texto BLANCO da 2.44:1 (no cumple), por eso los
+     botones turquesa llevan texto oscuro (--on-accent). Ajuste 2026-12-09: el equipo pidió más turquesa
+     de marca y menos naranja → el turquesa original sustituye al coral como acento. */
   --c-brand-original: #1fb8b8;
-  /* accent: semilla #E8704A = oklch(68.0% 0.158 38.1) — coral, solo CTA de WhatsApp y subrayado-sonrisa */
-  --c-accent-300: oklch(80.0% 0.108 38.1);
-  --c-accent-400: oklch(71.0% 0.146 38.1);
-  --c-accent-500: oklch(62.0% 0.184 38.1);
-  --c-accent-700: oklch(45.0% 0.129 38.1);
-  /* neutral: crema cálido de brand.md (tono ~75), no teñido de turquesa: la calidez es la dirección */
+  /* accent: semilla #1FB8B8 = oklch(71.1% 0.116 194.9) — CTA principal y subrayado-sonrisa */
+  --c-accent-300: oklch(80.0% 0.086 194.9);
+  --c-accent-400: oklch(71.0% 0.117 194.9);
+  --c-accent-500: oklch(62.0% 0.147 194.9);
+  --c-accent-700: oklch(45.0% 0.103 194.9);
+  /* neutral: blanco frío teñido de turquesa (antes crema): toda la página respira la marca */
   --c-neutral-0: oklch(100% 0 0);
-  --c-neutral-50: #fbf7f1;
-  --c-neutral-100: oklch(95.0% 0.012 75);
-  --c-neutral-200: #e8dfd2;
-  --c-neutral-300: oklch(82.0% 0.016 75);
-  --c-neutral-600: #56605f;
-  --c-neutral-900: #1e2a2b;
+  --c-neutral-50: oklch(97.8% 0.010 195);
+  --c-neutral-100: oklch(95.0% 0.016 195);
+  --c-neutral-200: oklch(89.0% 0.022 195);
+  --c-neutral-300: oklch(82.0% 0.022 195);
+  --c-neutral-600: oklch(46.0% 0.022 195);
+  --c-neutral-900: oklch(25.0% 0.022 195);
   --c-neutral-950: oklch(19.0% 0.014 193.7);
-  --c-ink-accent: #1e1410;
+  --c-ink-accent: oklch(22.0% 0.035 195);
 
   /* ---- 2. Roles semánticos (lo único que usan los componentes) ---- */
   --bg: var(--c-neutral-50);
@@ -47,8 +49,8 @@
   --primary: #0e6e6d; /* valor exacto de brand.md */
   --primary-hover: var(--c-brand-800);
   --on-primary: var(--c-neutral-0);
-  --accent: #e8704a; /* valor exacto de brand.md */
-  --accent-hover: var(--c-accent-400);
+  --accent: var(--c-brand-original); /* turquesa exacto de la clínica */
+  --accent-hover: var(--c-accent-300); /* hover más claro: el texto oscuro gana contraste */
   --on-accent: var(--c-ink-accent);
   --border: var(--c-neutral-200);
   --ring: var(--c-brand-600);
@@ -62,6 +64,7 @@
   /* @contrast --on-primary --primary-hover 4.5 */
   /* @contrast --primary --bg 4.5 */
   /* @contrast --muted --surface-2 4.5 */
+  /* @contrast --on-accent --surface-2 4.5 */
   /* @contrast --text-inverse --bg-inverse 4.5 */
 
   /* ---- 3. Tipografía ---- */
