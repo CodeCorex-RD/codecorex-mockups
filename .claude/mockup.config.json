@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "stack": "vite-react",
+  "allowedStacks": [
+    "vite-react"
+  ],
+  "packageManager": "npm",
+  "node": ">=20",
+  "basePath": "./",
+  "mockupsRoot": "mockups",
+  "pathPattern": "mockups/{socio}/{empresa}",
+  "productionUrlPattern": "https://codecorex-rd.github.io/codecorex-mockups/{socio}/{empresa}/",
+  "template": "plantillas/vite-react-ts",
+  "router": "hash",
+  "manifest": {
+    "file": "mockups.json",
+    "createdBy": "npm run nuevo"
+  },
+  "branchPattern": "mockup/{socio}/{empresa}",
+  "decidedAt": "2026-12-06",
+  "signalsHash": "2f6f312e2ef440fc",
+  "buildCommand": "npm run build -- --base=./"
+}

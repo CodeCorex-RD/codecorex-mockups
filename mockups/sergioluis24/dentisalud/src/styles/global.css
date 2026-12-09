@@ -1,0 +1,107 @@
+/* ==========================================================================
+   global.css — Dentisalud. Orden: theme (Tailwind + tokens) → secciones → marca.
+   ========================================================================== */
+@import "./theme.css";
+@import "./sections.css";
+
+/* ---- Rasgo distintivo: subrayado en forma de sonrisa (brand.md) ----
+   Arco SVG bajo la palabra clave de cada titular (ver <Smile> en sections/ui.tsx).
+   Se dibuja una vez al entrar en pantalla con una animación ligada al scroll.
+   Sin soporte de scroll-driven animations o con reduced motion: aparece ya dibujado. */
+.smile {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+.smile > svg {
+  position: absolute;
+  inset-inline: -0.04em;
+  bottom: -0.22em;
+  width: calc(100% + 0.08em);
+  height: 0.32em;
+  overflow: visible;
+  color: var(--accent);
+  pointer-events: none;
+}
+.smile path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  /* Grosor constante aunque el SVG se estire con la palabra. Por eso el "dibujo" no usa
+     stroke-dasharray (con non-scaling-stroke se mide en píxeles y parte la curva): se
+     revela con clip-path de izquierda a derecha. */
+  vector-effect: non-scaling-stroke;
+}
+/* El dibujo va ligado al mismo IntersectionObserver del revelado (una transición por titular).
+   La animación ligada al scroll era no compuesta y cargaba el hilo principal (Lighthouse).
+   El titular del hero no está en un .reveal: aparece ya dibujado (no se anima lo que pinta el LCP). */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal .smile > svg { transition: clip-path var(--dur-draw) var(--e-out) 150ms; }
+  .js .reveal:not(.is-visible) .smile > svg { clip-path: inset(0 100% 0 0); }
+}
+
+/* Separador con la misma curva, más ancha y fina */
+.smile-divider {
+  display: block;
+  width: min(14rem, 60%);
+  height: 1.25rem;
+  color: var(--accent);
+}
+.smile-divider path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* ---- Barra fija de contacto en móvil (patrón hero-testimonials-cta: CTA siempre a mano) ---- */
+.sticky-cta {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+@media (max-width: 767.98px) {
+  body { padding-bottom: 5.5rem; } /* reserva el alto de la barra: el pie no queda tapado */
+}
+
+/* ---- Menú móvil: se despliega deslizando hacia abajo (dur. por tokens: 0 con reduced motion) ---- */
+.menu-panel:not([hidden]) {
+  animation: menu-in var(--dur-slow) var(--e-out) both;
+}
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---- Menú: hover y foco con animación (pedido del equipo) ----
+   Subrayado turquesa que crece desde la izquierda; con reduced motion aparece sin animar (dur. 0). */
+.nav-link {
+  position: relative;
+  display: inline-block;
+  padding-block: 0.5rem; /* área táctil/clic cómoda */
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0.25rem;
+  height: 2px;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-base) var(--e-out);
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+/* Botón del menú: leve elevación al pasar el ratón */
+.btn-lift {
+  transition: transform var(--dur-fast) var(--e-out), box-shadow var(--dur-fast) var(--e-out), background-color var(--dur-instant) var(--e-out);
+}
+.btn-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sh-md);
+}
+.btn-lift:active { transform: translateY(0); }

@@ -1,15 +1,15 @@
 # Generado desde equipo.json con `npm run codeowners`. No lo edites a mano.
 # Cada socio es dueño de su carpeta; la infraestructura es de los admins.
 
-/.github/ @usuario1
-/scripts/ @usuario1
-/gallery/ @usuario1
-/plantillas/ @usuario1
-/admin/ @usuario1
-/index.html @usuario1
-/equipo.json @usuario1
+/.github/ @sergioluis24
+/scripts/ @sergioluis24
+/gallery/ @sergioluis24
+/plantillas/ @sergioluis24
+/admin/ @sergioluis24
+/index.html @sergioluis24
+/equipo.json @sergioluis24
 
-/mockups/socio-1/ @usuario1
+/mockups/sergioluis24/ @sergioluis24
 /mockups/socio-2/ @usuario2
 /mockups/socio-3/ @usuario3
 /mockups/socio-4/ @usuario4

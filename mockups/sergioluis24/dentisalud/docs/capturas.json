@@ -1,0 +1,64 @@
+{
+  "sitio": "https://dentisalud.com.do/",
+  "fecha": "2026-12-06",
+  "capturas": [
+    { "archivo": "capturas/escritorio-home.png", "vista": "escritorio", "seccion": "home completa" },
+    { "archivo": "capturas/escritorio-sobre-nosotros.png", "vista": "escritorio", "seccion": "sobre nosotros" },
+    { "archivo": "capturas/escritorio-tratamientos.png", "vista": "escritorio", "seccion": "tratamientos" },
+    { "archivo": "capturas/escritorio-promociones.png", "vista": "escritorio", "seccion": "promociones" },
+    { "archivo": "capturas/escritorio-contacto.png", "vista": "escritorio", "seccion": "contacto y mapa" },
+    { "archivo": "capturas/escritorio-modal-cita.png", "vista": "escritorio", "seccion": "modal Reserve su cita" }
+  ],
+  "categorias": {
+    "jerarquia-cta": {
+      "nota": 1,
+      "evidencia": "El hero de la home (escritorio-home.png) es una foto lavada de un equipo dental sin titular, subtítulo ni botón. La acción principal, 'Reserve su cita', es un botón de contorno negro pequeño en la barra de navegación; debajo compiten 'Leer más', 'Contacta con nosotros' y el formulario lateral con el mismo peso visual."
+    },
+    "legibilidad": {
+      "nota": 1,
+      "evidencia": "El cuerpo de texto es gris claro, fino y pequeño (~13–14px a juzgar por las tarjetas de equipo y de 'Por qué deberías visitarnos'). Casi todos los titulares, menús, tarjetas y botones van en MAYÚSCULAS (ESPECIALISTAS CALIFICADOS, ODONTOLOGÍA GENERAL, RESERVE SU CITA), lo que cansa en bloques largos."
+    },
+    "contraste": {
+      "nota": 1,
+      "evidencia": "Se mide con los colores reales del CSS (ver colores)."
+    },
+    "movil": {
+      "nota": null,
+      "motivo": "Todas las capturas son de escritorio. Pedir capturas a 390px o revisar el sitio en vivo en móvil."
+    },
+    "confianza": {
+      "nota": 2,
+      "evidencia": "Hay pruebas reales: fotos del equipo con nombre y especialidad (7 odontólogas), logos de 18 aseguradoras ARS en sobre-nosotros, 3 testimonios con nombre y cifras (10 expertos, 50000 pacientes). Pero las cifras se contradicen (16 años en el texto, 26 en el contador, 'más de 20' en los iconos; '60 reviews' frente a las 182 de Google) y la nota 4.8 de Google no aparece."
+    },
+    "consistencia": {
+      "nota": 1,
+      "evidencia": "Mezcla de idiomas: 'OPENING HOURS', 'Monday-Friday', 'Closed', 'READ MORE', 'Comments Off', 'March 5, 2021' junto a textos en español. Tres estilos de botón (contorno negro, turquesa sólido, contorno turquesa). En escritorio-modal-cita.png el modal 'Reserve su cita' aparece repetido tres veces superpuesto."
+    },
+    "contenido": {
+      "nota": 2,
+      "evidencia": "Tratamientos tiene 11 servicios con foto y una línea de descripción, y Promociones incluye precios reales (implante RD$25,000/30,000, blanqueamiento 12,000). Pero la home no dice qué ni dónde en el primer pantallazo, y la información clave (precios, seguros, horario) está repartida en páginas distintas."
+    },
+    "modernidad": {
+      "nota": 0,
+      "evidencia": "Señales de abandono visibles: el mapa de Google muestra 'Esta página no puede cargar Google Maps correctamente' y la marca de agua 'For development purposes only' (escritorio-contacto.png y pie de la home); las promociones están fechadas el 5 de marzo de 2021; el modal de cita se duplica."
+    }
+  },
+  "colores": [
+    { "texto": "#828282", "fondo": "#ffffff", "donde": "cuerpo de texto (regla body del tema)", "captura": "capturas/escritorio-tratamientos.png" },
+    { "texto": "#ffffff", "fondo": "#1fb8b8", "donde": "botones turquesa (RESERVE SU CITA, ENVIAR, LEER MÁS)", "captura": "capturas/escritorio-contacto.png" },
+    { "texto": "#1fb8b8", "fondo": "#ffffff", "donde": "enlaces y cargos en turquesa (menú activo, 'Directora Clínica')", "captura": "capturas/escritorio-sobre-nosotros.png" },
+    { "texto": "#2f2f2f", "fondo": "#ffffff", "donde": "titulares", "captura": "capturas/escritorio-home.png" }
+  ],
+  "hallazgos": [
+    { "categoria": "modernidad", "texto": "Mapa de Google roto con 'For development purposes only' en contacto y en el pie de la home", "captura": "capturas/escritorio-contacto.png" },
+    { "categoria": "modernidad", "texto": "Promociones fechadas el 5 de marzo de 2021: el sitio parece sin actualizar", "captura": "capturas/escritorio-promociones.png" },
+    { "categoria": "jerarquia-cta", "texto": "Hero sin titular ni CTA: el primer pantallazo no dice qué ofrece la clínica ni invita a reservar", "captura": "capturas/escritorio-home.png" },
+    { "categoria": "jerarquia-cta", "texto": "'Reserve su cita' es un botón de contorno pequeño; no hay WhatsApp como CTA principal aunque existe el botón flotante", "captura": "capturas/escritorio-home.png" },
+    { "categoria": "consistencia", "texto": "El modal 'Reserve su cita' se abre duplicado (tres veces superpuesto)", "captura": "capturas/escritorio-modal-cita.png" },
+    { "categoria": "consistencia", "texto": "Textos en inglés mezclados: OPENING HOURS, Monday-Friday, Closed, READ MORE, Comments Off", "captura": "capturas/escritorio-contacto.png" },
+    { "categoria": "legibilidad", "texto": "Titulares, menús y botones en mayúsculas y cuerpo gris fino de ~13–14px", "captura": "capturas/escritorio-home.png" },
+    { "categoria": "confianza", "texto": "Cifras contradictorias: 16, 26 y 'más de 20' años; '60 reviews' frente a 4.8 con 182 reseñas en Google, que no se muestra", "captura": "capturas/escritorio-sobre-nosotros.png" },
+    { "categoria": "confianza", "texto": "Teléfono distinto en el bloque del mapa: (809) 226-3493 frente a (809) 226-3494 en el resto del sitio", "captura": "capturas/escritorio-contacto.png" },
+    { "categoria": "contenido", "texto": "Precios y seguros (lo que más pregunta un paciente) escondidos en Promociones y Sobre nosotros", "captura": "capturas/escritorio-promociones.png" }
+  ]
+}

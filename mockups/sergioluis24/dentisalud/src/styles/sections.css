@@ -1,0 +1,92 @@
+/* ==========================================================================
+   sections.css: utilidades compartidas por las secciones (Astro y Vite).
+   Importar después de theme.css. Solo usa tokens.
+   ========================================================================== */
+
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--space-gutter));
+  padding-inline: var(--space-gutter);
+}
+
+/* Eyebrow sin mayúsculas sostenidas: el sitio actual abusa de ellas (hallazgo P1) */
+@utility eyebrow {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--primary);
+}
+
+/* Botones: dos variantes y un tamaño táctil mínimo de 44px */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--r-pill); /* brand.md: botones en píldora */
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color var(--dur-instant) var(--e-out), color var(--dur-instant) var(--e-out),
+    transform var(--dur-fast) var(--e-out), box-shadow var(--dur-fast) var(--e-out);
+  &:active { transform: translateY(1px); }
+}
+@utility btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  &:hover { background: var(--primary-hover); }
+}
+@utility btn-accent {
+  background: var(--accent);
+  color: var(--on-accent);
+  &:hover { background: var(--accent-hover); }
+}
+@utility btn-ghost {
+  background: transparent;
+  color: var(--text);
+  box-shadow: inset 0 0 0 1.5px var(--border);
+  &:hover { box-shadow: inset 0 0 0 1.5px var(--text); }
+}
+
+/* ---- Reveal al hacer scroll ----
+   1) Con soporte de scroll-driven animations: CSS puro, sin JS.
+   2) Sin soporte: reveal.ts añade .is-visible con IntersectionObserver.
+   3) Con reduced motion: --reveal-distance y las duraciones valen 0. */
+.reveal {
+  --_d: var(--reveal-distance);
+}
+/* Dentisalud: siempre con IntersectionObserver (reveal.ts añade .is-visible una vez). Las animaciones
+   ligadas al scroll (animation-timeline: view()) en ~60 elementos disparaban el recálculo de estilos
+   (3,8 s de "Style & Layout" en Lighthouse móvil): una transición por elemento es mucho más barata. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal:not(.is-visible) { opacity: 0; transform: translateY(var(--_d)); }
+}
+.js .reveal { transition: opacity var(--dur-slow) var(--e-out), transform var(--dur-slow) var(--e-out); }
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(var(--_d)); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Escalonado: style="--i: 2" en los hijos */
+.stagger > * { animation-delay: calc(var(--i, 0) * 60ms); transition-delay: calc(var(--i, 0) * 60ms); }
+
+/* Subrayado animado para enlaces de texto */
+@utility link-underline {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-thickness var(--dur-fast) var(--e-out);
+  &:hover { text-decoration-thickness: 2px; }
+}
+
+/* Bloqueo de scroll mientras el menú móvil está abierto */
+html:has(body[data-menu-open]) { overflow: hidden; }
+
+/* Transición entre páginas (multipágina en Astro, o HashRouter con startViewTransition) */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
