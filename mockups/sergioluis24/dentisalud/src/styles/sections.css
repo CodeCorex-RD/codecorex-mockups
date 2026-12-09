@@ -58,19 +58,13 @@
 .reveal {
   --_d: var(--reveal-distance);
 }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal {
-      animation: reveal-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 60%;
-    }
-  }
-}
-@supports not (animation-timeline: view()) {
+/* Dentisalud: siempre con IntersectionObserver (reveal.ts añade .is-visible una vez). Las animaciones
+   ligadas al scroll (animation-timeline: view()) en ~60 elementos disparaban el recálculo de estilos
+   (3,8 s de "Style & Layout" en Lighthouse móvil): una transición por elemento es mucho más barata. */
+@media (prefers-reduced-motion: no-preference) {
   .js .reveal:not(.is-visible) { opacity: 0; transform: translateY(var(--_d)); }
-  .js .reveal { transition: opacity var(--dur-slow) var(--e-out), transform var(--dur-slow) var(--e-out); }
 }
+.js .reveal { transition: opacity var(--dur-slow) var(--e-out), transform var(--dur-slow) var(--e-out); }
 @keyframes reveal-in {
   from { opacity: 0; transform: translateY(var(--_d)); }
   to { opacity: 1; transform: none; }

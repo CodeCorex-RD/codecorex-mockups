@@ -19,6 +19,8 @@
  *     incrustado: el del sitio actual está roto, P0).
  * Ritmo de fondos: bg → surface → bg → surface → bg → surface → bg → surface → primary → bg → surface.
  */
+import { useEffect } from 'react'
+import { initReveal } from './lib/reveal'
 import heroImg from './assets/hero-doctoras.png?format=avif;webp;png&as=picture'
 import logo from './assets/logo-dentisalud.png'
 import dinarda from './assets/dra-dinarda-vargas.png?w=220&as=picture'
@@ -56,6 +58,8 @@ const fotosTratamientos = { estetica, ortodoncia, protesis, ninos, general }
 const fotosEquipo = { dinarda, nathalie, massiel, liliana, any, elmis, johanna }
 
 export function App() {
+  // El revelado se inicia cuando React ya pintó todas las secciones (antes podía no encontrarlas).
+  useEffect(() => initReveal(), [])
   const wa: Link = { label: site.ctaLabel, href: waLink(site.whatsapp, site.waMessage), external: true }
   const llamar: Link = { label: `Llamar al ${site.phone}`, href: `tel:+1${site.phone.replace(/\D/g, '')}` }
 

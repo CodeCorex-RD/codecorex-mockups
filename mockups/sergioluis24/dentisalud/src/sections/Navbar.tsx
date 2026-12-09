@@ -56,7 +56,7 @@ export function Navbar({ variant = 'bar', brand, logoSrc, links, cta }: NavbarPr
     <ul className={cn('hidden items-center gap-8 md:flex', variant === 'minimal' && 'md:hidden')}>
       {links.map((l) => (
         <li key={l.href}>
-          <A link={l} className="text-sm font-medium text-muted transition-colors duration-(--dur-fast) hover:text-text" />
+          <A link={l} className="nav-link text-sm font-medium text-muted transition-colors duration-(--dur-fast) hover:text-text" />
         </li>
       ))}
     </ul>
@@ -85,7 +85,7 @@ export function Navbar({ variant = 'bar', brand, logoSrc, links, cta }: NavbarPr
           <>
             {logo}
             {desktopLinks}
-            <A link={cta} className={cn('btn btn-accent hidden', variant === 'minimal' ? 'ml-auto sm:inline-flex' : 'md:inline-flex')} />
+            <A link={cta} className={cn('btn btn-accent btn-lift hidden', variant === 'minimal' ? 'ml-auto sm:inline-flex' : 'md:inline-flex')} />
           </>
         )}
         <button

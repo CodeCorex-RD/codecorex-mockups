@@ -33,18 +33,12 @@
      revela con clip-path de izquierda a derecha. */
   vector-effect: non-scaling-stroke;
 }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .smile > svg {
-      animation: smile-draw linear both;
-      animation-timeline: view();
-      animation-range: entry 30% cover 35%;
-    }
-  }
-}
-@keyframes smile-draw {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0 0 0 0); }
+/* El dibujo va ligado al mismo IntersectionObserver del revelado (una transición por titular).
+   La animación ligada al scroll era no compuesta y cargaba el hilo principal (Lighthouse).
+   El titular del hero no está en un .reveal: aparece ya dibujado (no se anima lo que pinta el LCP). */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal .smile > svg { transition: clip-path var(--dur-draw) var(--e-out) 150ms; }
+  .js .reveal:not(.is-visible) .smile > svg { clip-path: inset(0 100% 0 0); }
 }
 
 /* Separador con la misma curva, más ancha y fina */
@@ -78,3 +72,36 @@
   from { opacity: 0; transform: translateY(-12px); }
   to { opacity: 1; transform: none; }
 }
+
+/* ---- Menú: hover y foco con animación (pedido del equipo) ----
+   Subrayado turquesa que crece desde la izquierda; con reduced motion aparece sin animar (dur. 0). */
+.nav-link {
+  position: relative;
+  display: inline-block;
+  padding-block: 0.5rem; /* área táctil/clic cómoda */
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0.25rem;
+  height: 2px;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-base) var(--e-out);
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+/* Botón del menú: leve elevación al pasar el ratón */
+.btn-lift {
+  transition: transform var(--dur-fast) var(--e-out), box-shadow var(--dur-fast) var(--e-out), background-color var(--dur-instant) var(--e-out);
+}
+.btn-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sh-md);
+}
+.btn-lift:active { transform: translateY(0); }

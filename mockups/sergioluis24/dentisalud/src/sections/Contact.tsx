@@ -81,7 +81,7 @@ export function Contact({
             {mapsUrl && (
               <>
                 {' · '}
-                <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="text-primary link-underline">
+                <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="inline-block py-2 text-primary link-underline">
                   Cómo llegar<span className="sr-only"> (se abre en otra pestaña)</span>
                 </a>
               </>

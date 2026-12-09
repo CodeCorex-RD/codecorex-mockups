@@ -3,7 +3,7 @@
 // Vite: import './lib/reveal' en main.tsx (después de montar React).
 
 export function initReveal(root: ParentNode = document): void {
-  if (CSS.supports('animation-timeline: view()')) return
+  // Dentisalud: siempre IntersectionObserver (ver sections.css), también con scroll-driven animations.
   document.documentElement.classList.add('js')
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
     root.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'))

@@ -92,7 +92,7 @@
   }
   body { font-size: var(--fs-base); line-height: var(--lh-normal); }
   h1, h2, h3 { font-family: var(--ff-display); line-height: var(--lh-tight); letter-spacing: var(--track-display); text-wrap: balance; font-variation-settings: var(--fv-display); font-optical-sizing: auto; }
-  p { text-wrap: pretty; }
+  /* Sin text-wrap: pretty en párrafos: en Chrome encarece mucho la maquetación (Lighthouse). */
   :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; border-radius: var(--r-sm); }
   ::selection { background: var(--accent); color: var(--on-accent); }
   img, video, svg { display: block; max-width: 100%; height: auto; }
