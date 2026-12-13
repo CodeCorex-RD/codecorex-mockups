@@ -105,3 +105,6 @@
   box-shadow: var(--sh-md);
 }
 .btn-lift:active { transform: translateY(0); }
+
+/* ---- FAQ: despliegue animado con lib/acordeon.ts; el + vuelve a su sitio en cuanto empieza a cerrarse ---- */
+details[data-estado="cerrando"] .faq-icono-v { scale: 1 !important; }

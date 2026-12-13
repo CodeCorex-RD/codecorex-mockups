@@ -1,0 +1,151 @@
+/* ==========================================================================
+   global.css — Centro Dental Especializado. Orden: theme (Tailwind + tokens) → secciones → marca.
+   ========================================================================== */
+@import "./theme.css";
+@import "./sections.css";
+
+/* ---- Rasgo distintivo: encuadre clínico (brand.md) ----
+   Cuatro esquinas en L, en verde de la marca, como el visor de una cámara intraoral.
+   Solo en las imágenes que "examinamos": hero, equipo, laboratorio, casos y sucursal activa.
+   8 gradientes en un pseudo-elemento: sin SVG ni imágenes extra. Decorativo (no tiene contenido).
+   Se trazan una vez al entrar en pantalla con el .is-visible del revelado; con reduced motion
+   (o sin JS) aparecen ya dibujadas. */
+.frame {
+  position: relative;
+  isolation: isolate;
+}
+.frame::after {
+  --c: var(--accent);
+  --a: var(--frame-arm);
+  --s: var(--frame-stroke);
+  content: "";
+  position: absolute;
+  inset: var(--frame-gap);
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--c) 0 0) left top / var(--a) var(--s),
+    linear-gradient(var(--c) 0 0) left top / var(--s) var(--a),
+    linear-gradient(var(--c) 0 0) right top / var(--a) var(--s),
+    linear-gradient(var(--c) 0 0) right top / var(--s) var(--a),
+    linear-gradient(var(--c) 0 0) left bottom / var(--a) var(--s),
+    linear-gradient(var(--c) 0 0) left bottom / var(--s) var(--a),
+    linear-gradient(var(--c) 0 0) right bottom / var(--a) var(--s),
+    linear-gradient(var(--c) 0 0) right bottom / var(--s) var(--a);
+  background-repeat: no-repeat;
+}
+/* Sobre fotos oscuras o muy claras, una sombra mínima mantiene las esquinas visibles */
+.frame--photo::after {
+  filter: drop-shadow(0 0 1px oklch(20% 0.04 245.6 / 0.55));
+}
+.frame--lg { --frame-arm: 34px; --frame-stroke: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal .frame::after,
+  .js .reveal.frame::after {
+    transition: background-size var(--dur-draw) var(--e-out) 200ms;
+  }
+  .js .reveal:not(.is-visible) .frame::after,
+  .js .reveal.frame:not(.is-visible)::after {
+    background-size:
+      0 var(--s), var(--s) 0, 0 var(--s), var(--s) 0,
+      0 var(--s), var(--s) 0, 0 var(--s), var(--s) 0;
+  }
+}
+
+/* ---- Etiqueta de sección: regla verde corta + texto (sustituye al eyebrow en mayúsculas) ---- */
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--primary-ink);
+}
+.kicker::before {
+  content: "";
+  width: 2rem;
+  height: var(--frame-stroke);
+  background: var(--accent);
+}
+.on-dark .kicker { color: var(--text-inverse); }
+
+/* ---- Menú: subrayado verde desde la izquierda al pasar o enfocar ---- */
+.nav-link {
+  position: relative;
+  display: inline-block;
+  padding-block: 0.5rem;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0.25rem;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-base) var(--e-out);
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after { transform: scaleX(1); }
+
+/* Barra superior: sombra suave solo cuando la página ya se desplazó */
+.navbar[data-scrolled="true"] { box-shadow: var(--sh-md); }
+
+/* Menú móvil: se despliega deslizando hacia abajo */
+.menu-panel:not([hidden]) { animation: menu-in var(--dur-slow) var(--e-out) both; }
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Botones: leve desplazamiento al pasar el ratón */
+.btn-lift { transition: transform var(--dur-fast) var(--e-out), background-color var(--dur-fast) var(--e-out); }
+.btn-lift:hover { transform: translateY(-1px); }
+.btn-lift:active { transform: none; }
+
+/* ---- Comparador antes/después: el control es un input range accesible encima de la imagen ---- */
+.compare { position: relative; overflow: hidden; touch-action: pan-y; }
+.compare__after { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--pos, 50%)); }
+.compare__line {
+  position: absolute;
+  inset-block: 0;
+  left: var(--pos, 50%);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--surface);
+  pointer-events: none;
+}
+.compare__knob {
+  position: absolute;
+  top: 50%;
+  left: var(--pos, 50%);
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.compare input[type="range"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  margin: 0;
+}
+.compare:has(input:focus-visible) .compare__knob { outline: 3px solid var(--ring); outline-offset: 3px; }
+
+/* ---- Barra fija de WhatsApp en móvil: el CTA siempre a mano ---- */
+.sticky-cta { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
+@media (max-width: 767.98px) {
+  body { padding-bottom: 5.25rem; }
+}
+
+/* ---- FAQ: el + vuelve a su sitio en cuanto empieza a cerrarse (lib/acordeon.ts marca data-estado) ---- */
+details[data-estado="cerrando"] .faq-icono { rotate: none !important; }
