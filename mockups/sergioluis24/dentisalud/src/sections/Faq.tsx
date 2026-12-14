@@ -1,26 +1,33 @@
+import { useEffect, useRef } from 'react'
+import { initAcordeon } from '../lib/acordeon'
 import type { FaqProps } from './types'
 import { SectionHead, UnsplashPic, cn } from './ui'
 import type { UnsplashPhoto } from './ui'
 
 /**
  * FAQ accesible con <details>/<summary> nativos: teclado, lector de pantalla y
- * búsqueda en página funcionan sin JS. `name` agrupa para que solo uno quede abierto.
+ * búsqueda en página funcionan sin JS. lib/acordeon.ts añade el despliegue animado y deja
+ * solo uno abierto (sin `name`, que cerraría los demás de golpe y cortaría su animación).
  * - accordion: centrado, ancho de lectura.
  * - twocol: título fijo a la izquierda, preguntas a la derecha.
  */
 export function Faq({ variant = 'accordion', id = 'preguntas', eyebrow, title = 'Preguntas frecuentes', intro, items, photo }: FaqProps & { photo?: UnsplashPhoto }) {
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => (ref.current ? initAcordeon(ref.current) : undefined), [])
   const lista = (
-    <div className="divide-y divide-border border-y border-border">
+    <div ref={ref} className="divide-y divide-border border-y border-border">
       {items.map((f) => (
-        <details key={f.q} name={`faq-${id}`} className="group reveal">
+        <details key={f.q} data-acordeon className="group reveal">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-semibold marker:hidden [&::-webkit-details-marker]:hidden">
             {f.q}
             <span className="relative size-4 shrink-0" aria-hidden="true">
               <span className="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 bg-current" />
-              <span className="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-current transition-transform duration-(--dur-base) group-open:scale-y-0" />
+              <span className="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-current transition-[scale] duration-(--dur-slow) group-open:scale-y-0 faq-icono-v" />
             </span>
           </summary>
-          <p className="pb-6 pr-10 text-muted">{f.a}</p>
+          <div data-acordeon-cuerpo>
+            <p className="pb-6 pr-10 text-muted">{f.a}</p>
+          </div>
         </details>
       ))}
     </div>

@@ -1,0 +1,84 @@
+{
+  "sitio": "https://centrodentalespecializado.do/",
+  "fecha": "2026-12-13",
+  "capturas": [
+    { "archivo": "capturas/escritorio-inicio.png", "vista": "escritorio", "seccion": "inicio completa" },
+    { "archivo": "capturas/escritorio-acerca-de-nosotros.png", "vista": "escritorio", "seccion": "acerca de nosotros" },
+    { "archivo": "capturas/escritorio-nuestros-doctores.png", "vista": "escritorio", "seccion": "nuestros doctores (16)" },
+    { "archivo": "capturas/escritorio-servicios-odontologia-preventiva.png", "vista": "escritorio", "seccion": "servicio: odontología preventiva" },
+    { "archivo": "capturas/escritorio-servicios-ortodoncia.png", "vista": "escritorio", "seccion": "servicio: ortodoncia" },
+    { "archivo": "capturas/escritorio-servicios-endodoncia.png", "vista": "escritorio", "seccion": "servicio: endodoncia" },
+    { "archivo": "capturas/escritorio-servicios-periodoncia.png", "vista": "escritorio", "seccion": "servicio: periodoncia" },
+    { "archivo": "capturas/escritorio-servicios-protesis.png", "vista": "escritorio", "seccion": "servicio: prótesis" },
+    { "archivo": "capturas/escritorio-servicios-implantes-dentales.png", "vista": "escritorio", "seccion": "servicio: implantes" },
+    { "archivo": "capturas/escritorio-servicios-diseno-de-sonrisa.png", "vista": "escritorio", "seccion": "servicio: diseño de sonrisa" },
+    { "archivo": "capturas/escritorio-servicios-carillas-dentales.png", "vista": "escritorio", "seccion": "servicio: carillas" },
+    { "archivo": "capturas/escritorio-servicios-cirugia-oral-y-maxilofacial.png", "vista": "escritorio", "seccion": "servicio: cirugía oral y maxilofacial" },
+    { "archivo": "capturas/escritorio-servicios-odontopediatria.png", "vista": "escritorio", "seccion": "servicio: odontopediatría" },
+    { "archivo": "capturas/escritorio-servicios-bichetomia.png", "vista": "escritorio", "seccion": "servicio: bichectomía" },
+    { "archivo": "capturas/escritorio-servicios-lipopapada.png", "vista": "escritorio", "seccion": "servicio: lipopapada" },
+    { "archivo": "capturas/escritorio-casosclinicos-ortodoncia.png", "vista": "escritorio", "seccion": "casos clínicos: ortodoncia" },
+    { "archivo": "capturas/escritorio-casosclinicos-protesis.png", "vista": "escritorio", "seccion": "casos clínicos: prótesis" },
+    { "archivo": "capturas/escritorio-casosclinicos-endodoncia.png", "vista": "escritorio", "seccion": "casos clínicos: endodoncia" },
+    { "archivo": "capturas/escritorio-casosclinicos-estetica-dental.png", "vista": "escritorio", "seccion": "casos clínicos: estética dental" },
+    { "archivo": "capturas/escritorio-sucursales-e-leon-jimenes.png", "vista": "escritorio", "seccion": "sucursal E. León Jimenes" },
+    { "archivo": "capturas/escritorio-sucursales-centro-ciudad.png", "vista": "escritorio", "seccion": "sucursal Centro Ciudad" },
+    { "archivo": "capturas/movil-inicio-pliegue.png", "vista": "movil", "seccion": "inicio, primer pantallazo (390px, tomada del sitio en vivo)" },
+    { "archivo": "capturas/movil-inicio.png", "vista": "movil", "seccion": "inicio completa (390px, tomada del sitio en vivo)" }
+  ],
+  "categorias": {
+    "jerarquia-cta": {
+      "nota": 2,
+      "evidencia": "En el hero de escritorio-inicio.png y movil-inicio-pliegue.png hay un botón verde 'Agenda tu cita' sobre el pliegue que abre WhatsApp, y se repite como 'HAZLA AHORA' al pie de todas las páginas. Pero el titular del hero es blanco y pequeño sobre una foto clara, compite con un segundo CTA 'Agenda una evaluación virtual' a media página, y en las 14 páginas de servicio el primer pantallazo es solo una foto lavada: el CTA aparece tras el texto largo, al final."
+    },
+    "legibilidad": {
+      "nota": 1,
+      "evidencia": "En las páginas de servicio (escritorio-servicios-*.png) todo el cuerpo va en azul con serifa slab y líneas de ~110 caracteres dentro de la tarjeta; periodoncia y ortodoncia son muros de texto sin subtítulos útiles. El bloque 'Acerca de Nosotros' del pie usa gris claro en peso fino sobre gris. En escritorio-acerca-de-nosotros.png Misión y Visión están justificados con huecos grandes entre palabras. El menú va todo en MAYÚSCULAS."
+    },
+    "contraste": {
+      "nota": 1,
+      "evidencia": "Se mide con los colores reales (CSS del tema y estilos computados en el navegador). Ver colores."
+    },
+    "movil": {
+      "nota": 2,
+      "evidencia": "A 390px (movil-inicio-pliegue.png) no hay scroll horizontal, hay menú hamburguesa y el botón 'Agenda tu cita' queda a mano. Pero el titular blanco sobre la cara de la foto se lee mal, el botón flotante de WhatsApp tapa el texto del bloque azul y la home mide unos 11.900px de alto (movil-inicio.png): el visitante tiene que recorrer mucho para llegar a seguros, sucursales y contacto."
+    },
+    "confianza": {
+      "nota": 2,
+      "evidencia": "Hay pruebas reales y fuertes: 16 doctores con foto, nombre y especialidad (escritorio-nuestros-doctores.png), 11 logos de ARS y seguros (escritorio-inicio.png), fotos reales de las dos sucursales y 4 galerías de casos clínicos antes/después. Pero están dispersas en páginas separadas; en la home solo aparecen 3 especialistas sin nombre y los seguros. La nota de Google (4,7 · 99 en la sucursal E. León Jimenes) solo se ve dentro del mapa incrustado, y no hay testimonios."
+    },
+    "consistencia": {
+      "nota": 1,
+      "evidencia": "Tres familias de letra (Roboto, Roboto Slab y Work Sans en el CSS), tres verdes distintos (#8FC643 en 'Agenda tu cita', #23A455 en 'HAZLA AHORA', #8CC43F en los títulos de servicio) y dos azules (#0079C1, #146AB6). Cuatro estilos de botón: verde rectangular, contorno gris 'CONOCE MÁS', píldora verde y cuadrados verdes de redes. El bloque 'Acerca de Nosotros' se repite al pie de cada página, incluida la propia página Acerca de Nosotros."
+    },
+    "contenido": {
+      "nota": 2,
+      "evidencia": "Se entiende qué es (clínica dental multiespecialidad en Santiago) y hay direcciones y horario por sucursal. Pero la home solo muestra 3 de los 14 servicios; las columnas 'Servicios' y 'Casos Clínicos' del pie están vacías; escritorio-acerca-de-nosotros.png tiene un hueco vacío de ~400px bajo el título; y el dato fuerte ('primer centro dental de Santiago, desde 1982' y laboratorio propio) queda enterrado en el pie y en la página de prótesis."
+    },
+    "modernidad": {
+      "nota": 1,
+      "evidencia": "Plantilla de Elementor de 2019 (las imágenes del tema son de wp-content/uploads/2019). Las cabeceras de servicio son la misma foto descolorida repetida; los botones 'CONOCE MÁS' de la home apuntan a '#'; hay erratas visibles ('Mision', 'Brakets', 'cada cada 6 meses', 'basta experiencia', 'Bichetomía' por bichectomía) y la página Acerca de Nosotros tiene un bloque vacío."
+    }
+  },
+  "colores": [
+    { "texto": "#ffffff", "fondo": "#8fc643", "donde": "botón principal 'Agenda tu cita' del hero (18px, peso 500; color computado en el navegador)", "grande": false, "captura": "capturas/movil-inicio-pliegue.png" },
+    { "texto": "#8cc43f", "fondo": "#ffffff", "donde": "títulos de las páginas de servicio ('Odontopediatría', 'Prótesis'…), texto grande", "grande": true, "captura": "capturas/escritorio-servicios-protesis.png" },
+    { "texto": "#7a7a7a", "fondo": "#f0f0f0", "donde": "párrafo 'Acerca de Nosotros' del pie, en todas las páginas (color de texto y gris globales del tema)", "captura": "capturas/escritorio-servicios-endodoncia.png" },
+    { "texto": "#ffffff", "fondo": "#cdd3d8", "donde": "titular 'Más de 40 años creando sonrisas.' sobre la foto clara del hero de escritorio", "grande": true, "captura": "capturas/escritorio-inicio.png", "estimado": true },
+    { "texto": "#ffffff", "fondo": "#0079c1", "donde": "texto del bloque azul 'Todas las especialidades en una sola clínica'", "captura": "capturas/movil-inicio-pliegue.png" }
+  ],
+  "hallazgos": [
+    { "categoria": "contraste", "texto": "El botón principal 'Agenda tu cita' (blanco sobre verde #8FC643) no llega a AA: el CTA más importante del sitio es el que peor se lee", "captura": "capturas/movil-inicio-pliegue.png" },
+    { "categoria": "contraste", "texto": "Los títulos verdes de las 14 páginas de servicio no llegan ni al 3:1 de texto grande", "captura": "capturas/escritorio-servicios-protesis.png" },
+    { "categoria": "jerarquia-cta", "texto": "En las páginas de servicio no hay CTA en el primer pantallazo: foto lavada + muro de texto, y la cita solo se ofrece al final", "captura": "capturas/escritorio-servicios-periodoncia.png" },
+    { "categoria": "jerarquia-cta", "texto": "Titular del hero blanco y pequeño (20px en móvil) sobre una foto clara, sin capa que lo separe", "captura": "capturas/escritorio-inicio.png" },
+    { "categoria": "legibilidad", "texto": "Cuerpo de servicios en azul slab con líneas de ~110 caracteres; Misión y Visión justificados con huecos entre palabras", "captura": "capturas/escritorio-acerca-de-nosotros.png" },
+    { "categoria": "confianza", "texto": "La nota de Google (4,7 · 99) solo aparece dentro del mapa; no hay testimonios ni doctores con nombre en la home", "captura": "capturas/escritorio-sucursales-e-leon-jimenes.png" },
+    { "categoria": "consistencia", "texto": "Tres verdes, dos azules, tres familias tipográficas y cuatro estilos de botón", "captura": "capturas/escritorio-inicio.png" },
+    { "categoria": "consistencia", "texto": "El bloque 'Acerca de Nosotros' se repite al pie de todas las páginas, también dentro de Acerca de Nosotros", "captura": "capturas/escritorio-acerca-de-nosotros.png" },
+    { "categoria": "contenido", "texto": "La home enseña 3 de 14 servicios; las columnas Servicios y Casos Clínicos del pie están vacías", "captura": "capturas/escritorio-inicio.png" },
+    { "categoria": "contenido", "texto": "'Primer centro dental de Santiago, desde 1982' y el laboratorio propio, los mejores argumentos, están enterrados en el pie y en Prótesis", "captura": "capturas/escritorio-servicios-protesis.png" },
+    { "categoria": "movil", "texto": "La home mide ~11.900px en móvil y el botón flotante de WhatsApp tapa texto", "captura": "capturas/movil-inicio.png" },
+    { "categoria": "modernidad", "texto": "Botones 'CONOCE MÁS' con href='#' y erratas visibles (Mision, Brakets, 'cada cada', 'basta experiencia', Bichetomía)", "captura": "capturas/escritorio-inicio.png" }
+  ]
+}

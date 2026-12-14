@@ -1,6 +1,14 @@
 [
   {
     "socio": "sergioluis24",
+    "empresa": "centro-dental-especializado",
+    "rubro": "Clínica dental",
+    "titulo": "Centro Dental Especializado: especialistas dentales en Santiago desde 1982",
+    "ruta": "sergioluis24/centro-dental-especializado/",
+    "estado": "en progreso"
+  },
+  {
+    "socio": "sergioluis24",
     "empresa": "dentisalud",
     "rubro": "Clínica dental",
     "titulo": "Dentisalud: clínica dental familiar en Santiago",

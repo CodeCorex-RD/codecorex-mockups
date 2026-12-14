@@ -1,0 +1,124 @@
+/* ==========================================================================
+   tokens.css — Centro Dental Especializado · generado por design-tokens desde brand.md
+   Dirección C · Desde 1982, con encuadre clínico (2026-12-13).
+   Fuente de verdad de diseño. Los componentes NO usan valores sueltos: solo
+   estas variables, a través de las utilidades de Tailwind definidas en theme.css.
+   Validar: node ~/.claude/skills/design-tokens/scripts/contrast.mjs tokens.css
+   ========================================================================== */
+
+:root {
+  /* ---- 1. Escalas (primitivas). Generadas con scripts/scale.mjs ---- */
+  /* brand: semilla #0079C1 = oklch(55.8% 0.142 245.6), azul exacto del logo */
+  --c-brand-50: oklch(97.5% 0.027 245.6);
+  --c-brand-100: oklch(94.0% 0.040 245.6);
+  --c-brand-200: oklch(88.0% 0.060 245.6);
+  --c-brand-600: oklch(53.0% 0.133 245.6);
+  --c-brand-700: oklch(45.0% 0.105 245.6);
+  --c-brand-800: oklch(37.0% 0.078 245.6);
+  --c-brand-900: oklch(29.0% 0.050 245.6);
+  --c-brand-original: #0079c1;
+  /* accent: semilla #8FC643 = oklch(76.3% 0.170 129.3), verde exacto del logo.
+     Con texto BLANCO da 2.03:1 (el P0 del sitio actual): los botones verdes llevan texto azul marino. */
+  --c-accent-200: oklch(88.0% 0.102 129.3);
+  --c-accent-700: oklch(45.0% 0.177 129.3);
+  --c-accent-original: #8fc643;
+  /* neutral: grises fríos teñidos del azul de la marca; el texto es el azul marino de los uniformes */
+  --c-neutral-0: oklch(100% 0 0);
+  --c-neutral-50: #f2f6fa;
+  --c-neutral-200: #d8e1e9;
+  --c-neutral-600: #4d5c69;
+  --c-neutral-950: #0f2233;
+
+  /* ---- 2. Roles semánticos (lo único que usan los componentes) ---- */
+  --bg: var(--c-neutral-0);
+  --surface: var(--c-neutral-0);
+  --surface-2: var(--c-neutral-50); /* bandas alternas */
+  --text: var(--c-neutral-950);
+  --muted: var(--c-neutral-600);
+  --primary: var(--c-brand-original); /* azul exacto: botones secundarios, bandas, iconos */
+  --primary-hover: var(--c-brand-700);
+  --on-primary: var(--c-neutral-0);
+  --primary-ink: var(--c-brand-700); /* azul para TEXTO pequeño y enlaces: el exacto da 4.3:1 sobre surface-2 */
+  --accent: var(--c-accent-original); /* verde exacto: CTA de WhatsApp y encuadre clínico */
+  --accent-hover: var(--c-accent-200); /* hover más claro: el texto oscuro gana contraste */
+  --on-accent: var(--c-neutral-950);
+  --accent-ink: var(--c-accent-700); /* verde para texto o iconos sobre fondo claro */
+  --border: var(--c-neutral-200);
+  --ring: var(--c-brand-600);
+  --bg-inverse: var(--c-neutral-950);
+  --text-inverse: var(--c-neutral-50);
+  --success: oklch(50% 0.13 150);
+  --danger: oklch(52% 0.19 27);
+  /* @contrast --danger --surface 4.5 */
+  /* @contrast --success --surface 4.5 */
+  /* @contrast --on-accent --accent-hover 4.5 */
+  /* @contrast --on-primary --primary-hover 4.5 */
+  /* @contrast --primary-ink --bg 4.5 */
+  /* @contrast --primary-ink --surface-2 4.5 */
+  /* @contrast --muted --surface-2 4.5 */
+  /* @contrast --accent-ink --bg 4.5 */
+  /* @contrast --on-accent --surface-2 4.5 */
+  /* @contrast --text-inverse --bg-inverse 4.5 */
+  /* @contrast --accent --bg-inverse 3 */
+
+  /* ---- 3. Tipografía (brand.md: Zilla Slab + Public Sans) ---- */
+  --ff-display: "Zilla Slab", ui-serif, Georgia, serif;
+  --ff-body: "Public Sans Variable", "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  /* Escala fluida 360px → 1440px (ratio ~1.2 en móvil, ~1.333 en escritorio) */
+  --fs-xs: clamp(0.78rem, 0.76rem + 0.08vw, 0.83rem);
+  --fs-sm: clamp(0.875rem, 0.85rem + 0.1vw, 0.94rem);
+  --fs-base: clamp(1rem, 0.96rem + 0.19vw, 1.0625rem); /* 16 → 17px */
+  --fs-lg: clamp(1.2rem, 1.12rem + 0.37vw, 1.5rem);
+  --fs-xl: clamp(1.44rem, 1.3rem + 0.65vw, 2rem);
+  --fs-2xl: clamp(1.73rem, 1.48rem + 1.1vw, 2.66rem);
+  --fs-3xl: clamp(2.07rem, 1.67rem + 1.78vw, 3.55rem);
+  --fs-4xl: clamp(2.49rem, 1.85rem + 2.82vw, 4.74rem);
+  --fs-5xl: clamp(2.99rem, 2.01rem + 4.33vw, 6.31rem);
+  --lh-tight: 1.1;
+  --lh-snug: 1.25;
+  --lh-normal: 1.6;
+  --track-display: -0.01em;
+
+  /* ---- 4. Espaciado ---- */
+  --space-unit: 0.25rem;
+  --space-section: clamp(4rem, 2.5rem + 6.67vw, 8rem);
+  --space-gutter: clamp(1rem, 0.6rem + 2vw, 2.5rem); /* 16px mínimo en móvil */
+  --container: 74rem;
+  --container-narrow: 45rem; /* ~65 caracteres de cuerpo */
+
+  /* ---- 5. Forma (brand.md: 2px botones, 4px tarjetas, 0 fotos) ---- */
+  --r-sm: 2px; /* botones y campos */
+  --r-md: 4px; /* tarjetas */
+  --r-lg: 4px; /* bloques destacados */
+  --r-pill: 999px; /* solo chips de filtro */
+  --border-width: 1px;
+  --frame-gap: 8px; /* separación del encuadre clínico respecto de la imagen */
+  --frame-arm: 22px; /* largo de cada brazo de esquina */
+  --frame-stroke: 2px;
+
+  /* ---- 6. Sombras (solo panel de detalle de servicio y menú móvil) ---- */
+  --sh-sm: 0 1px 2px oklch(22% 0.04 245.6 / 0.08);
+  --sh-md: 0 6px 16px -4px oklch(22% 0.04 245.6 / 0.14);
+  --sh-lg: 0 20px 48px -12px oklch(22% 0.04 245.6 / 0.22);
+
+  /* ---- 7. Motion (brand.md) ---- */
+  --dur-instant: 100ms;
+  --dur-fast: 180ms; /* microinteracciones */
+  --dur-base: 300ms; /* encuadre clínico */
+  --dur-slow: 400ms; /* reveals pausados y menú móvil */
+  --dur-draw: 300ms;
+  --e-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --e-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --e-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --reveal-distance: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+    --dur-draw: 0ms;
+    --reveal-distance: 0px;
+  }
+}

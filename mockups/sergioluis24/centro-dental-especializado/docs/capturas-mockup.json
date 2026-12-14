@@ -1,0 +1,57 @@
+{
+  "sitio": "Maqueta de rediseño · Centro Dental Especializado",
+  "fecha": "2026-12-14",
+  "capturas": [
+    { "archivo": "../audit/screens/escritorio-1440.png", "vista": "escritorio", "seccion": "página completa" },
+    { "archivo": "../audit/screens/tablet-768.png", "vista": "tablet", "seccion": "página completa" },
+    { "archivo": "../audit/screens/movil-390.png", "vista": "movil", "seccion": "página completa" },
+    { "archivo": "../audit/screens/menu-movil.png", "vista": "movil", "seccion": "menú abierto" }
+  ],
+  "categorias": {
+    "jerarquia-cta": {
+      "nota": 3,
+      "evidencia": "Una acción principal evidente: 'Agenda tu cita por WhatsApp' en verde de la marca en el hero, junto a un titular de 48–76px sobre fondo sólido. Se repite en la barra superior, en cada uno de los 14 servicios (con el mensaje ya escrito), en cada sucursal, en el cierre azul y en una barra fija al pie en móvil. Las acciones secundarias ('Ver servicios', 'Cómo llegar') van en botón de contorno, sin competir."
+    },
+    "legibilidad": {
+      "nota": 3,
+      "evidencia": "Cuerpo en Public Sans de 16–17px con interlineado 1.6 y líneas limitadas a ~65 caracteres; titulares en Zilla Slab 600 con escala fluida. Sin mayúsculas sostenidas (las etiquetas de sección van en minúscula con una regla verde), sin texto justificado y sin muros de texto: cada servicio tiene una frase y el detalle va a WhatsApp."
+    },
+    "contraste": {
+      "nota": 3,
+      "evidencia": "Se mide con los colores reales de tokens.css. Ver colores."
+    },
+    "movil": {
+      "nota": 3,
+      "evidencia": "A 390px no hay scroll horizontal; objetivos táctiles de 44px (utilidad btn); menú en pantalla completa con el CTA dentro (menu-movil.png); barra fija de WhatsApp al pie; servicios y filtros del equipo en filas deslizables, y los 16 especialistas en carrusel para no alargar la página. Mide ~10.600px frente a ~11.900 de la home actual, con todo el contenido."
+    },
+    "confianza": {
+      "nota": 2,
+      "evidencia": "Pruebas reales y visibles: nota 4,7 de Google en el hero y en la sucursal, 11 logos de seguros justo después del hero, 16 especialistas con foto, nombre y especialidad, casos antes/después y fotos reales de las sucursales y del laboratorio. No llega a 3 porque no hay testimonios (no se inventan) y quedan marcadores [validar] visibles en casos, equipo y dos respuestas del FAQ."
+    },
+    "consistencia": {
+      "nota": 3,
+      "evidencia": "Un sistema reconocible: dos familias (Zilla Slab y Public Sans), el azul y el verde exactos del logo, un solo estilo de botón primario (verde con texto azul marino, 2px de radio) y uno secundario de contorno, tarjetas de 4px, etiquetas de sección iguales en todas las secciones y el encuadre clínico repetido solo en las imágenes que 'examinamos'."
+    },
+    "contenido": {
+      "nota": 3,
+      "evidencia": "En el primer pantallazo se lee qué es (centro dental con todas las especialidades), dónde (Santiago, dos sucursales), desde cuándo (1982) y cómo pedir cita. Los 14 servicios aparecen en la página, con horario y direcciones completas, y el diferencial del laboratorio propio tiene su sección."
+    },
+    "modernidad": {
+      "nota": 3,
+      "evidencia": "Identidad propia: slab con carácter, encuadre clínico en verde de la marca, comparador antes/después interactivo y fotos reales a sangre, sin plantillas reconocibles, sin enlaces rotos y con un año de copyright automático."
+    }
+  },
+  "colores": [
+    { "texto": "#0f2233", "fondo": "#ffffff", "donde": "cuerpo de texto y titulares (--text sobre --bg)" },
+    { "texto": "#4d5c69", "fondo": "#f2f6fa", "donde": "texto secundario en las bandas alternas (--muted sobre --surface-2)" },
+    { "texto": "#0f2233", "fondo": "#8fc643", "donde": "botón principal 'Agenda tu cita por WhatsApp' (--on-accent sobre --accent)" },
+    { "texto": "#13598b", "fondo": "#f2f6fa", "donde": "enlaces 'Consultar por WhatsApp' y etiquetas de sección (--primary-ink sobre --surface-2)" },
+    { "texto": "#ffffff", "fondo": "#0079c1", "donde": "texto del cierre azul '¿Listo para tu cita?' (--on-primary sobre --primary)" },
+    { "texto": "#f2f6fa", "fondo": "#0f2233", "donde": "texto de la banda del laboratorio y del pie (--text-inverse sobre --bg-inverse)" }
+  ],
+  "hallazgos": [
+    { "categoria": "confianza", "texto": "Faltan testimonios: se añaden cuando el cliente elija y autorice reseñas reales", "captura": "../audit/screens/escritorio-1440.png" },
+    { "categoria": "confianza", "texto": "Marcadores [validar] visibles en casos, equipo y FAQ: se retiran al confirmar los datos con el cliente", "captura": "../audit/screens/escritorio-1440.png" },
+    { "categoria": "contraste", "texto": "El texto blanco del cierre azul cumple AA (4.66:1) pero no AAA; es texto grande o de apoyo", "captura": "../audit/screens/escritorio-1440.png" }
+  ]
+}
