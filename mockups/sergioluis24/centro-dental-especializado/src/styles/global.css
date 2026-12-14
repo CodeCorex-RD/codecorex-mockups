@@ -67,7 +67,8 @@
   height: var(--frame-stroke);
   background: var(--accent);
 }
-.on-dark .kicker { color: var(--text-inverse); }
+/* Sobre fondos de color hereda el texto de la banda: blanco puro sobre el azul (4.66:1); el gris claro daba 4.3 */
+.on-dark .kicker { color: inherit; }
 
 /* ---- Menú: subrayado verde desde la izquierda al pasar o enfocar ---- */
 .nav-link {

@@ -4,7 +4,9 @@ import { idx, waLink } from './ui'
 
 // Logos de las aseguradoras tomados del sitio del cliente: uso nominativo (indican qué seguros acepta),
 // excepción anotada en CREDITS.md. Pendiente de confirmar la lista (propuesta, punto 3).
-const logos = import.meta.glob<string>('../assets/seguro-*.png', { eager: true, import: 'default' })
+type Meta = { src: string; width: number; height: number }
+// WebP a 96px de alto (2× de lo que se muestra) y con medidas: evita saltos de maquetación.
+const logos = import.meta.glob<Meta>('../assets/seguro-*.png', { eager: true, import: 'default', query: { h: '96', format: 'webp', as: 'metadata' } })
 const logo = (key: string) => logos[`../assets/seguro-${key}.png`]
 
 /** Seguros al principio: es la primera pregunta del paciente afiliado. */
@@ -24,7 +26,7 @@ export function Seguros() {
         <ul className="stagger grid grid-cols-2 gap-px overflow-hidden rounded-md border border-border bg-border sm:grid-cols-3 md:grid-cols-4">
           {s.list.map((seg, i) => (
             <li key={seg.key} className="reveal grid h-24 place-items-center bg-surface p-4" style={idx(i)}>
-              <img src={logo(seg.key)} alt={seg.name} loading="lazy" className="max-h-12 w-auto max-w-full object-contain" />
+              <img src={logo(seg.key).src} width={logo(seg.key).width} height={logo(seg.key).height} alt={seg.name} loading="lazy" decoding="async" className="max-h-12 w-auto max-w-full object-contain" />
             </li>
           ))}
           <li className="grid h-24 place-items-center bg-surface-2 p-4 text-center text-sm font-semibold text-muted">y la tuya, pregúntanos</li>

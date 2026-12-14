@@ -39,7 +39,7 @@ export function Equipo() {
           {visibles.length} especialistas
         </p>
         {/* Móvil: carrusel horizontal con snap (16 retratos en columna alargaban la página ~2.000px). sm+: rejilla. */}
-        <ul className="-mx-gutter mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-gutter pb-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-x-4 sm:gap-y-8 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4" aria-label="Especialistas">
+        <ul className="-mx-gutter mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-gutter pb-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-x-4 sm:gap-y-8 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4" aria-label="Especialistas (desliza para ver más)" tabIndex={0}>
           {visibles.map((p) => {
             const r = retrato(p.key)
             return (

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import logo from '../assets/logo-cde.png'
+import logo from '../assets/logo-cde.png?w=360&format=webp'
 import { site } from '../content'
 import { Icon, waLink } from './ui'
 
@@ -34,7 +34,7 @@ export function Navbar() {
 
   return (
     <header className="navbar sticky top-0 z-50 border-b border-border bg-surface transition-shadow" data-scrolled={scrolled}>
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-surface focus:p-3">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-surface focus:p-3 focus:min-h-11">
         Saltar al contenido
       </a>
       <nav aria-label="Principal" className="container-page flex h-18 items-center justify-between gap-6">

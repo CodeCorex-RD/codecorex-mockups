@@ -1,4 +1,4 @@
-import micro from '../assets/endodoncia-microscopio.jpg?w=480;683&as=picture'
+import micro from '../assets/endodoncia-microscopio.jpg?w=360;480;683&as=picture'
 import consultorio from '../assets/consultorio.jpg?w=480;960&as=picture'
 import { site } from '../content'
 import { Head } from './Head'

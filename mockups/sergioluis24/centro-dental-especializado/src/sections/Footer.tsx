@@ -1,4 +1,4 @@
-import logo from '../assets/logo-cde.png'
+import logo from '../assets/logo-cde.png?w=360&format=webp'
 import { site } from '../content'
 import { Icon, waLink } from './ui'
 

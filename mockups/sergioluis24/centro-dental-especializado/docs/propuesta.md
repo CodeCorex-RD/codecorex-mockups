@@ -6,7 +6,7 @@ Vea la propuesta funcionando: https://codecorex-rd.github.io/codecorex-mockups/s
 
 ## 1. En una frase
 <!-- propuesta:frase -->
-Centro Dental Especializado fue el primer centro dental de Santiago y hoy reúne 16 especialistas, laboratorio propio y 11 seguros en dos sucursales. Su sitio reparte esos argumentos en más de veinte páginas. La nueva página los reúne en un solo recorrido que termina en una cita por WhatsApp.
+Centro Dental Especializado fue el primer centro dental de Santiago y hoy reúne 16 especialistas, laboratorio propio y 11 seguros en dos sucursales. Su sitio reparte esos argumentos en más de veinte páginas. La nueva página los reúne en un solo recorrido que termina en una cita por WhatsApp. En nuestra evaluación, la nota pasa de **47 a 92 sobre 100**, con la misma marca y sus propias fotos.
 
 ## 2. Lo que su sitio comunica hoy
 <!-- propuesta:hoy -->
@@ -55,7 +55,25 @@ El detalle propio de la marca es un **encuadre clínico**: unas finas esquinas v
 
 ## 6. Resultados medidos
 <!-- propuesta:resultados -->
-*Se completa al auditar la maqueta.*
+Aplicamos a la nueva página los mismos ocho criterios con los que evaluamos su sitio actual. **La puntuación pasa de 47 a 92 sobre 100.**
+
+| Criterio | Sitio actual | Nueva página |
+|---|---|---|
+| Llamada a la acción | 2 de 3 | 3 de 3 |
+| Lectura cómoda | 1 de 3 | 3 de 3 |
+| Contraste del texto | 0 de 3 | 2 de 3 |
+| Adaptación al móvil | 2 de 3 | 3 de 3 |
+| Confianza | 2 de 3 | 2 de 3 |
+| Coherencia visual | 1 de 3 | 3 de 3 |
+| Claridad de la oferta | 2 de 3 | 3 de 3 |
+| Imagen actual | 1 de 3 | 3 de 3 |
+| **Puntuación total** | **47 / 100** | **92 / 100** |
+
+Todos los textos se leen bien, también al sol en el móvil: los cuatro problemas de contraste de su sitio, empezando por el botón «Agenda tu cita», quedan resueltos con sus mismos colores. El contraste se queda en 2 de 3 solo porque reservamos la nota máxima para el nivel más exigente, que el texto blanco sobre su azul no alcanza; cumple el estándar recomendado con margen.
+
+En las mediciones de Google (Lighthouse), la página obtiene **100 de 100 en accesibilidad** y **100 de 100 en buenas prácticas**. En ordenador carga en **menos de un segundo** (99 de 100 en rendimiento), y en ninguna pantalla se mueve el contenido mientras carga.
+
+La confianza queda en 2 de 3 a propósito: no publicamos testimonios que no podamos respaldar. Sube a 3 en cuanto ustedes elijan las reseñas reales que quieren destacar y confirmen los datos de la sección 7.
 
 ## 7. Puntos a confirmar con ustedes
 <!-- propuesta:confirmar -->
