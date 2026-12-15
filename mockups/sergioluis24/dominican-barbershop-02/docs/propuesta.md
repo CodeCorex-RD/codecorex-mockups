@@ -37,7 +37,7 @@ Hoy su negocio existe solo en Instagram, con 1.244 seguidores y 36 publicaciones
 
 ## 5. Identidad visual
 <!-- propuesta:identidad -->
-*Se completa en la fase de dirección visual.*
+La página continúa lo que su cliente ya ve al entrar: un local negro, luces LED y su letrero encendido. Conservamos el rojo y el azul de su logo, los colores de la bandera, y reservamos el rojo para el botón de WhatsApp, para que sea lo primero que se ve. El rasgo propio es la franja del poste de barbero, con rayas rojas, blancas y azules que separan las secciones y acompañan a cada barbero. Los textos se leen con holgura sobre el fondo oscuro, también en el móvil y a pleno sol. Los titulares van en una letra alta y estrecha, como la rotulación de una barbería clásica.
 
 ## 6. Resultados medidos
 <!-- propuesta:resultados -->
@@ -56,6 +56,8 @@ Hoy su negocio existe solo en Instagram, con 1.244 seguidores y 36 publicaciones
 > **Equipo.** Presentamos a Dr Finest («barbero desde 1996») y a Kola, que publican con ustedes. Confírmennos quiénes forman el equipo, cómo quieren aparecer y si podemos enlazar sus perfiles.
 
 > **Año de apertura.** El logo dice «Since 20…» y no se lee completo. Díganos el año y lo usamos igual en toda la página.
+
+> **Colores de la marca.** Tomamos el rojo y el azul de su logo a partir de la foto de perfil de Instagram. Con el logo en vector los dejamos exactos; el azul se usa un poco más claro en los textos para que se lea sobre el fondo negro.
 
 > **Fotos, vídeos y logo.** La maqueta usa fotos de referencia. Con su permiso usamos las de su Instagram en calidad original, y con el logo en vector queda idéntico al suyo.
 

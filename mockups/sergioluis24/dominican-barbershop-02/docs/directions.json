@@ -1,0 +1,86 @@
+{
+  "empresa": "Dominican Barbershop02",
+  "baseline": {
+    "consulta": "barbershop men grooming local service --design-system",
+    "patron": "Funnel (3-Step Conversion)",
+    "antiPatrones": ["No map", "Hidden reviews"],
+    "descartado": "Paleta verde + naranja, Inter/Inter y estilo Swiss para SaaS: promedio genérico, nada que ver con una barbería nocturna ni con su logo rojo, azul y blanco"
+  },
+  "direcciones": [
+    {
+      "id": "A",
+      "nombre": "Neón de la marginal",
+      "eje": "Enérgico / nocturno",
+      "concepto": "La barbería como se ve de noche desde la autopista: local negro, luces LED y el letrero encendido",
+      "rasgo": "Franja de poste de barbero: rayas diagonales rojo, blanco y azul (repeating-linear-gradient, 0 KB de imagen) de 6px de alto que separa las secciones, enmarca el botón de WhatsApp al pasar el cursor y corona la tarjeta de cada barbero. Gira despacio solo en el hero (desplazamiento del fondo, 8s lineal); con reduced-motion queda quieta",
+      "paleta": {
+        "bg": "#0E0D10",
+        "surface": "#18171C",
+        "text": "#F4F1EC",
+        "muted": "#ABA6A1",
+        "primary": "#5C8FE0",
+        "onPrimary": "#0E0D10",
+        "accent": "#D3182F",
+        "onAccent": "#FFFFFF",
+        "border": "#2C2A31"
+      },
+      "tipografia": { "display": "Antonio", "body": "Instrument Sans", "nota": "Antonio 700 en mayúsculas para titulares (tracking +1 %, interlineado 0.95) y precios; Instrument Sans 400/600 en cuerpo y botones" },
+      "imagen": "Fotos y vídeo del propio local de noche: techo de hexágonos LED, espejos de arco, neón del logo; retratos de barberos con luz dura lateral. Grano leve, sin filtros de color. Pexels/Unsplash de respaldo: 'barbershop neon night', 'barber fade close up', 'barber chair dark'",
+      "forma": { "radio": "2px", "nota": "2px en botones y campos, 0 en fotos y bandas; tarjetas con borde de 1px, sin sombras" },
+      "motion": "Entradas de 250ms ease-out solo en titulares y CTA; la franja del poste gira en el hero; hover de botones con brillo de 150ms",
+      "porque": "El local ya es negro con LED y neón: la página lo continúa en lugar de inventar otra estética. El modo oscuro se justifica por el rubro y por el propio local. Rojo de la marca en el CTA y azul de la bandera en enlaces; el poste une barbería y bandera dominicana. Ningún competidor de Santiago tiene una identidad propia en web.",
+      "muestra": { "titular": "Fades limpios y barba a navaja en la autopista Duarte", "subtitulo": "Barberos con oficio desde 1996, dentro de RR Auto Detailing. Te cortas mientras te dejan el carro brillando.", "cta": "Reserva por WhatsApp" },
+      "insumos": ["style 'neon night bold dark' → dark-mode-oled: glow mínimo y contraste 7:1, sin estética cyberpunk", "google-fonts 'condensed bold urban display' → familia condensada; Antonio (rank 170) en lugar de Oswald/Bebas, demasiado vistas", "typography 'bold urban energetic' → idea condensada + grotesca (Barlow), sustituida por Antonio + Instrument Sans"]
+    },
+    {
+      "id": "B",
+      "nombre": "Barbería de Nueva York",
+      "eje": "Oficio / cercanía",
+      "concepto": "La barbería clásica de barrio de Nueva York que trajo Dr Finest, con su lista de precios en la vitrina",
+      "rasgo": "Tablero de letras: precios, horario y el CTA final compuestos como un letrero de fieltro negro con letras blancas en rejilla (CSS grid con ranuras de 1px, sin imágenes). Es el único bloque oscuro sobre fondo crema",
+      "paleta": {
+        "bg": "#F3ECDF",
+        "surface": "#FFFAF1",
+        "text": "#17130F",
+        "muted": "#5C544A",
+        "primary": "#0B3B78",
+        "onPrimary": "#FFFFFF",
+        "accent": "#C3162B",
+        "onAccent": "#FFFFFF",
+        "border": "#DCCFBA"
+      },
+      "tipografia": { "display": "Alfa Slab One", "body": "Hanken Grotesk", "nota": "Alfa Slab One 400 en titulares (tracking −1 %, interlineado 1.05), eco de los letreros pintados; Hanken Grotesk 400/700, y 700 en mayúsculas espaciadas dentro del tablero" },
+      "imagen": "Retratos de los barberos trabajando y detalles de oficio (navaja, brocha, toalla caliente), luz cálida, encuadres cerrados de manos. Del cliente; respaldo Unsplash: 'barber straight razor', 'barber hands shave', 'vintage barbershop'",
+      "forma": { "radio": "4px", "nota": "4px en botones y tarjetas, 0 en fotos; marcos de 1px en tinta" },
+      "motion": "Las letras del tablero aparecen en cascada al entrar (40ms entre filas, 300ms total); con reduced-motion aparecen todas a la vez",
+      "porque": "Pone delante el oficio y al barbero («Barber since 1996», «New York state of mind»), que es por lo que el cliente elige barbería. Los precios a la vista responden la primera pregunta del cliente. Rojo de la marca en el CTA y azul de la bandera como primario.",
+      "muestra": { "titular": "Fades limpios y barba a navaja en la autopista Duarte", "subtitulo": "Barberos con oficio desde 1996, dentro de RR Auto Detailing. Te cortas mientras te dejan el carro brillando.", "cta": "Reserva por WhatsApp" },
+      "insumos": ["style 'vintage craft signage' → vintage analog: calidez y crema, sin grano ni light leaks", "google-fonts 'slab serif vintage signage display' → slab de letrero; Alfa Slab One por su peso de cartel", "typography 'vintage classic masculine' → Abril Fatface + Merriweather descartada por serif sobre serif; se cambia el cuerpo a una grotesca"]
+    },
+    {
+      "id": "C",
+      "nombre": "El degradado",
+      "eje": "Precisión / editorial",
+      "concepto": "La precisión de un buen fade llevada a la página: líneas que se afinan, mucho aire y tipografía exacta",
+      "rasgo": "Líneas de degradado: un bloque de rayas horizontales que pasan de gruesas a finas (como un skin fade) bajo el hero, como transición entre secciones y como máscara inferior de las fotos. Un SVG de < 1 KB; con reduced-motion no se anima el afinado",
+      "paleta": {
+        "bg": "#ECEBE8",
+        "surface": "#F7F6F4",
+        "text": "#111214",
+        "muted": "#55585E",
+        "primary": "#111214",
+        "onPrimary": "#FFFFFF",
+        "accent": "#C3162B",
+        "onAccent": "#FFFFFF",
+        "border": "#D3D1CC"
+      },
+      "tipografia": { "display": "Mona Sans", "body": "Chivo Mono", "nota": "Mona Sans 800 en anchura condensada (wdth 75) para titulares, 400/600 en cuerpo; Chivo Mono 400 solo para precios, horario y etiquetas" },
+      "imagen": "Fotos en blanco y negro de alto contraste de los cortes (nucas, perfiles, líneas a navaja) y retratos sobre fondo de concreto; el color se reserva al CTA rojo. Respaldo Unsplash: 'skin fade haircut', 'barber line up', 'black and white barber'",
+      "forma": { "radio": "0", "nota": "0 en todo, como la línea de un corte; separadores de 1px" },
+      "motion": "Las líneas del degradado se afinan al entrar (400ms ease-out); hover con subrayado de 120ms; nada más",
+      "porque": "Lleva la conversación al resultado (el corte) y se separa de las barberías de plaza con imagen genérica. Es la más sobria y la que mejor envejece, pero pide fotos del cliente de buena calidad para funcionar. El azul de la marca no aparece: solo el rojo del CTA.",
+      "muestra": { "titular": "Fades limpios y barba a navaja en la autopista Duarte", "subtitulo": "Barberos con oficio desde 1996, dentro de RR Auto Detailing. Te cortas mientras te dejan el carro brillando.", "cta": "Reserva por WhatsApp" },
+      "insumos": ["color 'barbershop dark luxury' → neutros con temperatura en lugar de negro puro + dorado", "google-fonts 'grotesque sharp modern editorial' → resultados serif fuera de tema; se decide sin la herramienta: Mona Sans (rank 456, eje de anchura) para la precisión", "baseline --design-system → anti-patrones 'No map' y 'Hidden reviews' aplican a las tres"]
+    }
+  ]
+}
