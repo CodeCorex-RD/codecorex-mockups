@@ -1,0 +1,53 @@
+{
+  "sitio": "Maqueta de rediseño · Consultorio Dental Dr. Santiago Pichardo",
+  "fecha": "2026-12-15",
+  "capturas": [
+    { "archivo": "../audit/screens/escritorio-1440.png", "vista": "escritorio", "seccion": "página completa" },
+    { "archivo": "../audit/screens/tablet-768.png", "vista": "tablet", "seccion": "página completa" },
+    { "archivo": "../audit/screens/movil-390.png", "vista": "movil", "seccion": "página completa" },
+    { "archivo": "../audit/screens/menu-movil.png", "vista": "movil", "seccion": "menú abierto" }
+  ],
+  "categorias": {
+    "jerarquia-cta": {
+      "nota": 3,
+      "evidencia": "Titular serif en texto real de 52–112px, completo en todas las anchuras, con 'Escribir por WhatsApp' en turquesa y el teléfono como acción secundaria en el primer pantallazo, también en móvil. El CTA se repite en la barra, en cada uno de los 9 servicios ('Preguntar al doctor', con el mensaje escrito), en el cierre azul y en una barra fija al pie en móvil."
+    },
+    "legibilidad": {
+      "nota": 3,
+      "evidencia": "Cuerpo en Manrope de 16–17px con interlineado 1.6 y líneas de ~60 caracteres; la serif estrecha solo en titulares de 28px o más; sin mayúsculas sostenidas ni texto justificado. Los servicios son una frase útil cada uno, en una lista con aire."
+    },
+    "contraste": { "nota": 3, "evidencia": "Se mide con los colores reales de tokens.css. Ver colores." },
+    "movil": {
+      "nota": 3,
+      "evidencia": "A 390px no hay scroll horizontal; objetivos de 44px; el titular es texto que se adapta (no una imagen reducida); menú a pantalla completa con el CTA; barra fija de WhatsApp. Toda la información de las seis páginas del sitio actual cabe en una página de ~9.400px."
+    },
+    "confianza": {
+      "nota": 2,
+      "evidencia": "Pruebas reales: el doctor con su nombre y foto en el hero y en su propia sección, su trabajo con un paciente, un caso real antes/después y el 100 % de recomendación en Facebook con enlace. Se retiró todo el contenido falso de la plantilla. No llega a 3 porque no hay testimonios con cita (no se inventan) y quedan marcadores [validar] visibles."
+    },
+    "consistencia": {
+      "nota": 3,
+      "evidencia": "Dos familias (Instrument Serif y Manrope), dos colores de marca (azul y turquesa) con un solo estilo de botón primario y uno secundario, etiquetas de sección iguales en serif cursiva, radios de 6px y la silueta de diente reservada al retrato del doctor. Toda la interfaz en español."
+    },
+    "contenido": {
+      "nota": 3,
+      "evidencia": "En el primer pantallazo se sabe quién atiende, qué hace (implantes y estética), dónde (Plaza Corominas) y cómo pedir cita. Los 9 servicios están en la página, con dirección completa, horario y un botón 'Cómo llegar' a Google Maps."
+    },
+    "modernidad": {
+      "nota": 3,
+      "evidencia": "Identidad propia y actual: titulares editoriales en serif, retrato en silueta de diente, comparador interactivo, sin recuadros vacíos, plantillas reconocibles ni contenido de demostración."
+    }
+  },
+  "colores": [
+    { "texto": "#0e1a24", "fondo": "#f7f9fb", "donde": "cuerpo y titulares (--text sobre --bg)" },
+    { "texto": "#4a5866", "fondo": "#eef2f6", "donde": "texto secundario sobre superficies grises (--muted sobre --surface-2)" },
+    { "texto": "#0e1a24", "fondo": "#46c1b0", "donde": "botón 'Escribir por WhatsApp' (--on-accent sobre --accent)" },
+    { "texto": "#0b6ea6", "fondo": "#eef2f6", "donde": "enlaces 'Preguntar al doctor' y cursivas azules (--primary-ink sobre --surface-2)" },
+    { "texto": "#ffffff", "fondo": "#0b6ea6", "donde": "texto del cierre azul '¿Hablamos de su sonrisa?' (--on-primary sobre --primary)" },
+    { "texto": "#f7f9fb", "fondo": "#0e1a24", "donde": "texto de la sección de resultados y del pie (--text-inverse sobre --bg-inverse)" }
+  ],
+  "hallazgos": [
+    { "categoria": "confianza", "texto": "Sin testimonios con cita: se añaden cuando el doctor elija y autorice reseñas reales", "captura": "../audit/screens/escritorio-1440.png" },
+    { "categoria": "confianza", "texto": "Marcadores [validar] visibles (formación, horario de viernes a domingo, seguros, permiso del caso): se retiran al confirmar los datos", "captura": "../audit/screens/escritorio-1440.png" }
+  ]
+}
