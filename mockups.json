@@ -14,5 +14,13 @@
     "titulo": "Dentisalud: clínica dental familiar en Santiago",
     "ruta": "sergioluis24/dentisalud/",
     "estado": "en progreso"
+  },
+  {
+    "socio": "sergioluis24",
+    "empresa": "olympic-gym",
+    "rubro": "Gimnasio",
+    "titulo": "Olympic Gym: gimnasio y pilates reformer en Ñuñoa y Las Condes",
+    "ruta": "sergioluis24/olympic-gym/",
+    "estado": "en progreso"
   }
 ]
