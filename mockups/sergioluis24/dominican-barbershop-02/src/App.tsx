@@ -4,7 +4,7 @@ import { NavLink, Route, Routes } from 'react-router'
 function Inicio() {
   return (
     <>
-      <h1>{"Dominican Barbershop02: barbería en la autopista Duarte, Santo Domingo"}</h1>
+      <h1>{"Dominican Barbershop02: barbería en la autopista Duarte, Santiago"}</h1>
       <p>Mockup de {"barbería"}. Reemplaza este contenido por tu propuesta.</p>
     </>
   )
