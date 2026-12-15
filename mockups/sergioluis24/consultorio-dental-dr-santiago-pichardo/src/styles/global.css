@@ -1,0 +1,159 @@
+/* ==========================================================================
+   global.css — Consultorio Dental Dr. Santiago Pichardo (dirección A · Consulta de autor).
+   Orden: theme (Tailwind + tokens) → secciones → marca.
+   ========================================================================== */
+@import "./theme.css";
+@import "./sections.css";
+
+/* ---- Tipografía editorial ----
+   Instrument Serif solo tiene peso 400: sin esto el navegador la engorda en negrita falsa.
+   Los h3 (≤ 28px) van en Manrope: la serif fina no se usa en tamaños pequeños (brand.md). */
+@layer base {
+  h1, h2 { font-weight: 400; }
+  h3 { font-family: var(--ff-body); font-weight: 700; letter-spacing: 0; line-height: var(--lh-snug); }
+  em { font-style: italic; }
+}
+.display-em { font-style: italic; color: var(--primary); }
+.on-dark .display-em { color: var(--primary-inverse); }
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Botones en Manrope 700, sin mayúsculas sostenidas */
+.btn { font-weight: 700; }
+
+/* ---- Etiqueta de sección: texto en azul con un punto turquesa (no eyebrow en mayúsculas) ---- */
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--primary);
+}
+.kicker::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+}
+.on-dark .kicker { color: var(--primary-inverse); }
+
+/* ==========================================================================
+   Rasgo distintivo: el retrato con la silueta del diente del logo (brand.md).
+   - La forma es un <clipPath> SVG en objectBoundingBox definido una vez (ToothDefs, App).
+   - Solo en dos sitios: el retrato del hero y el de la firma. Ningún otro elemento la usa.
+   - Detrás, la misma silueta en contorno de 1px en primary, desplazada: profundidad sin sombra.
+   - Entra con un fundido de opacidad (300ms), sin desplazamiento, con el .is-visible del revelado.
+     Con reduced motion o sin JS se ve desde el principio.
+   ========================================================================== */
+.tooth {
+  position: relative;
+  isolation: isolate;
+}
+.tooth__img {
+  position: relative;
+  z-index: 1;
+  clip-path: url(#silueta-diente);
+}
+.tooth__img picture { display: block; height: 100%; }
+.tooth__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tooth__trace {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  translate: var(--tooth-shift, 14px) var(--tooth-shift, 14px);
+  color: var(--primary);
+  overflow: visible;
+}
+.tooth--sm { --tooth-shift: 6px; }
+/* El retrato no se desplaza al entrar (anula el translate del .reveal): solo opacidad */
+.tooth.reveal { transform: none !important; }
+
+/* ---- Menú: subrayado turquesa desde la izquierda al pasar o enfocar ---- */
+.nav-link {
+  position: relative;
+  display: inline-block;
+  padding-block: 0.5rem;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0.25rem;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-fast) var(--e-out);
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after { transform: scaleX(1); }
+
+/* Barra superior: fondo y sombra suave solo cuando la página ya se desplazó */
+.navbar { transition: background-color var(--dur-base) var(--e-out), box-shadow var(--dur-base) var(--e-out); }
+.navbar[data-scrolled="true"] { background: var(--surface); box-shadow: var(--sh-sm); }
+
+/* Menú móvil: se despliega deslizando hacia abajo */
+@media (prefers-reduced-motion: no-preference) {
+  .menu-panel:not([hidden]) { animation: menu-in var(--dur-slow) var(--e-out) both; }
+}
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---- Filas de servicios: regla fina y número en serif ---- */
+.service-row { border-top: var(--border-width) solid var(--border); }
+.service-row:last-child { border-bottom: var(--border-width) solid var(--border); }
+
+/* ---- Comparador antes/después: el control es un input range accesible encima de la imagen ---- */
+.compare { position: relative; overflow: hidden; touch-action: pan-y; }
+.compare__after { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--pos, 50%)); }
+.compare__line {
+  position: absolute;
+  inset-block: 0;
+  left: var(--pos, 50%);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--surface);
+  pointer-events: none;
+}
+.compare__knob {
+  position: absolute;
+  top: 50%;
+  left: var(--pos, 50%);
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.compare input[type="range"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  margin: 0;
+}
+.compare:has(input:focus-visible) .compare__knob { outline: 3px solid var(--primary-inverse); outline-offset: 3px; }
+
+/* ---- Barra fija de WhatsApp en móvil: el CTA siempre a mano (P1: hoy queda bajo el pliegue) ---- */
+.sticky-cta { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); box-shadow: var(--sh-md); }
+@media (max-width: 767.98px) {
+  body { padding-bottom: 5.25rem; }
+}
+
+/* ---- FAQ: el + vuelve a su sitio en cuanto empieza a cerrarse (lib/acordeon.ts marca data-estado) ---- */
+details[data-estado="cerrando"] .faq-icono { rotate: none !important; }

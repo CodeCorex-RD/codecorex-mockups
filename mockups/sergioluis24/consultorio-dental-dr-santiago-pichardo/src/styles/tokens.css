@@ -1,0 +1,124 @@
+/* ==========================================================================
+   tokens.css — Consultorio Dental Dr. Santiago Pichardo · generado por
+   design-tokens a partir de brand.md (dirección A · Consulta de autor).
+   Fuente de verdad de diseño. Los componentes NO usan valores sueltos: solo
+   estas variables, a través de las utilidades de Tailwind definidas en theme.css.
+   Validar: node ~/.claude/skills/design-tokens/scripts/contrast.mjs tokens.css
+   ========================================================================== */
+
+:root {
+  /* ---- 1. Escalas (primitivas). Generadas con scripts/scale.mjs ---- */
+  /* brand: semilla #0B6EA6 = oklch(51.6% 0.120 242.2) */
+  --c-brand-50: oklch(97.5% 0.026 242.2);
+  --c-brand-100: oklch(94% 0.037 242.2);
+  --c-brand-200: oklch(88% 0.056 242.2);
+  --c-brand-300: oklch(80% 0.082 242.2);
+  --c-brand-400: oklch(71% 0.111 242.2);
+  --c-brand-exact: #0b6ea6; /* azul de la marca, exacto (≈ paso 600) */
+  --c-brand-700: oklch(45% 0.098 242.2);
+  --c-brand-800: oklch(37% 0.072 242.2);
+  --c-brand-900: oklch(29% 0.047 242.2);
+  /* accent: semilla #46C1B0 = oklch(73.8% 0.111 182.4) */
+  --c-accent-100: oklch(94% 0.04 182.4);
+  --c-accent-exact: #46c1b0; /* turquesa de la marca, exacto (≈ paso 400) */
+  --c-accent-300: oklch(80% 0.089 182.4);
+  --c-accent-700: oklch(45% 0.107 182.4);
+  /* neutral: teñido con el tono del azul de la marca */
+  --c-neutral-0: #ffffff;
+  --c-neutral-50: #f7f9fb;
+  --c-neutral-100: oklch(94% 0.012 242.2);
+  --c-neutral-200: #dce3ea;
+  --c-neutral-300: oklch(80% 0.018 242.2);
+  --c-neutral-600: #4a5866;
+  --c-neutral-800: oklch(30% 0.02 242.2);
+  --c-neutral-950: #0e1a24;
+
+  /* ---- 2. Roles semánticos (lo único que usan los componentes) ---- */
+  --bg: var(--c-neutral-50);
+  --surface: var(--c-neutral-0);
+  --surface-2: var(--c-neutral-100);
+  --text: var(--c-neutral-950);
+  --muted: var(--c-neutral-600);
+  --primary: var(--c-brand-exact);
+  --primary-hover: var(--c-brand-700);
+  --on-primary: var(--c-neutral-0);
+  --accent: var(--c-accent-exact);
+  --accent-hover: var(--c-accent-300);
+  --on-accent: var(--c-neutral-950);
+  --accent-soft: var(--c-accent-100); /* fondos de chip/estado con texto --text */
+  --border: var(--c-neutral-200);
+  --ring: var(--c-brand-exact);
+  --bg-inverse: var(--c-neutral-950);
+  --text-inverse: var(--c-neutral-50);
+  --muted-inverse: var(--c-neutral-300);
+  --primary-inverse: var(--c-brand-300); /* enlaces sobre fondo oscuro */
+  --success: oklch(50% 0.12 160);
+  --danger: oklch(52% 0.19 27);
+  /* @contrast --primary --surface 4.5 */
+  /* @contrast --primary-hover --surface 4.5 */
+  /* @contrast --on-accent --accent-hover 4.5 */
+  /* @contrast --text --accent-soft 4.5 */
+  /* @contrast --muted --surface-2 4.5 */
+  /* @contrast --text-inverse --bg-inverse 4.5 */
+  /* @contrast --muted-inverse --bg-inverse 4.5 */
+  /* @contrast --primary-inverse --bg-inverse 4.5 */
+  /* @contrast --danger --surface 4.5 */
+  /* @contrast --success --surface 4.5 */
+
+  /* ---- 3. Tipografía ---- */
+  --ff-display: "Instrument Serif", ui-serif, Georgia, "Times New Roman", serif;
+  --ff-body: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, sans-serif;
+  /* Escala fluida 360px → 1440px. Ratio ~1.2 en móvil y ~1.333 en escritorio;
+     los pasos altos llegan a ~1.414 porque la serif display es fina y pide tamaño. */
+  --fs-xs: clamp(0.8rem, 0.78rem + 0.08vw, 0.85rem);
+  --fs-sm: clamp(0.875rem, 0.85rem + 0.1vw, 0.94rem);
+  --fs-base: clamp(1rem, 0.96rem + 0.19vw, 1.0625rem);
+  --fs-lg: clamp(1.15rem, 1.08rem + 0.3vw, 1.35rem);
+  --fs-xl: clamp(1.5rem, 1.35rem + 0.65vw, 2rem);
+  --fs-2xl: clamp(1.85rem, 1.57rem + 1.25vw, 2.85rem);
+  --fs-3xl: clamp(2.25rem, 1.8rem + 2vw, 3.9rem);
+  --fs-4xl: clamp(2.6rem, 1.95rem + 2.9vw, 5rem);
+  --fs-5xl: clamp(3rem, 2rem + 4.45vw, 6.6rem);
+  --lh-tight: 1.05;
+  --lh-snug: 1.3;
+  --lh-normal: 1.6;
+  --track-display: -0.01em;
+
+  /* ---- 4. Espaciado (landing editorial, con aire) ---- */
+  --space-unit: 0.25rem;
+  --space-section: clamp(4.5rem, 3rem + 6.67vw, 9rem);
+  --space-gutter: clamp(1rem, 0.6rem + 1.8vw, 2.5rem);
+  --container: 72rem;
+  --container-narrow: 42rem;
+
+  /* ---- 5. Forma: 6px en botones, campos, tarjetas y fotos ---- */
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 10px;
+  --r-pill: 999px;
+  --border-width: 1px;
+
+  /* ---- 6. Sombras (solo lo elevado: navbar con scroll, botón flotante) ---- */
+  --sh-sm: 0 1px 2px oklch(20% 0.03 242 / 0.08);
+  --sh-md: 0 6px 16px -4px oklch(20% 0.03 242 / 0.14);
+  --sh-lg: 0 18px 40px -10px oklch(20% 0.03 242 / 0.22);
+
+  /* ---- 7. Motion ---- */
+  --dur-instant: 100ms;
+  --dur-fast: 160ms;
+  --dur-base: 300ms; /* reveals y fundido del retrato (brand.md) */
+  --dur-slow: 420ms;
+  --e-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --e-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --e-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --reveal-distance: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+    --reveal-distance: 0px;
+  }
+}
