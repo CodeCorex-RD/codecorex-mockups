@@ -14,5 +14,13 @@
     "titulo": "Dentisalud: clínica dental familiar en Santiago",
     "ruta": "sergioluis24/dentisalud/",
     "estado": "en progreso"
+  },
+  {
+    "socio": "socio-2",
+    "empresa": "chiel-barber-shop",
+    "rubro": "Barbería",
+    "titulo": "Chiel Barber Shop: cortes, barba y citas en Santiago",
+    "ruta": "socio-2/chiel-barber-shop/",
+    "estado": "en progreso"
   }
 ]
