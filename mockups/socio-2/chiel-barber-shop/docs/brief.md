@@ -19,7 +19,7 @@
 | Nombre | Chiel Barber Shop | ✅ | Lista de prospección y directorios comerciales locales |
 | Ciudad | Santiago de los Caballeros, RD | ✅ | Directorios locales (zona céntrica / referencia cerca de Los Pepines / Ensanche Bolívar) |
 | Dirección exacta | Sin dirección exacta en Google Maps | ✅ falta el dato / ❓ calle y número | Nota de auditoría de prospección («sin dirección exacta en Google») |
-| Teléfono comercial | 829-921-1170 | ✅ listado / ❓ si atiende WhatsApp | Ficha comercial del negocio; confirmar si ese número recibe reservas por WhatsApp |
+| Teléfono comercial | 829-***-1170 (enmascarado; confirmar con el dueño) | ✅ listado / ❓ si atiende WhatsApp | Ficha comercial del negocio; confirmar si ese número recibe reservas por WhatsApp |
 | Sitio web | Ninguno | ✅ | Búsqueda web sin dominio oficial propio |
 | Redes sociales | No indexadas públicamente con claridad | ⚠️ / ❓ | Búsqueda abierta no devuelve cuenta verificada principal; preguntar al dueño su `@` oficial |
 | Horario | — | ❓ | No publicado en ficha visible; se usa horario referencial editable en maqueta |

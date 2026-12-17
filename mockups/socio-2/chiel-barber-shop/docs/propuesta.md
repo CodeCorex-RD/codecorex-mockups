@@ -10,7 +10,7 @@ Quien busca una buena barbería en Santiago hoy revisa Google antes de salir de 
 
 ## 2. Lo que hoy no encuentra quien le busca
 <!-- propuesta:hoy -->
-Cuando un cliente nuevo busca su nombre o busca barberías en la zona, se encuentra con tres frenos inmediatos:
+Cuando un cliente nuevo busca su nombre o busca barberías en la zona, se encuentra con cuatro frenos inmediatos:
 
 - **Sin dirección exacta en Google Maps:** quien no conoce el punto no puede activar «Cómo llegar» y termina yendo a otra barbería cercana.
 - **Sin precios ni servicios a la vista:** obliga a escribir o llamar solo para preguntar cuánto cuesta un fade o un combo con barba.
@@ -42,7 +42,7 @@ Diseñamos una estética sobria de barbería contemporánea: fondo oscuro carbó
 
 ## 6. Resultados medidos
 <!-- propuesta:resultados -->
-*Maqueta verificada en compilación de producción (`tsc` + `vite build`) y revisada en ancho móvil (`375 px`) y escritorio (`1440 px`), con meta `noindex` para demostración privada.*
+*Maqueta verificada en compilación de producción (`tsc` + `vite build`), meta `noindex` y contraste WCAG AA; revisión visual final en móvil (`375 px`) y escritorio (`1440 px`) pendiente de validar en navegador.*
 
 ## 7. Puntos a confirmar con ustedes
 <!-- propuesta:confirmar -->

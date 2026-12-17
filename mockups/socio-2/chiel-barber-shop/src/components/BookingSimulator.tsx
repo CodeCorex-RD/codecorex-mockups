@@ -9,6 +9,7 @@ interface BookingSimulatorProps {
 }
 
 interface ConfirmedBooking {
+  key: string
   clientName: string
   serviceName: string
   priceRd: number
@@ -28,17 +29,21 @@ export function BookingSimulator({
   const [clientName, setClientName] = useState('Carlos Méndez')
   const [errorMsg, setErrorMsg] = useState('')
   const [confirmed, setConfirmed] = useState<ConfirmedBooking | null>(null)
-  const [showWaPreview, setShowWaPreview] = useState(false)
+  const [waPreviewKey, setWaPreviewKey] = useState<string | null>(null)
   const [automationStage, setAutomationStage] = useState<'reminder' | 'review'>('reminder')
 
   const activeService = SERVICES.find((s) => s.id === selectedServiceId) ?? SERVICES[0]
   const activeBarber = BARBERS.find((b) => b.id === selectedBarberId) ?? BARBERS[0]
   const activeDay = BOOKING_DAYS.find((d) => d.id === selectedDayId) ?? BOOKING_DAYS[0]
 
-  const previewClientName = confirmed?.clientName || clientName.trim() || 'Carlos'
-  const previewServiceName = confirmed?.serviceName || activeService.name
-  const previewDayLabel = confirmed?.dayLabel || activeDay.label
-  const previewSlot = confirmed?.slot || selectedSlot
+  const selectionKey = `${activeService.id}|${activeBarber.id}|${activeDay.id}|${selectedSlot}|${clientName.trim()}`
+  const activeConfirmation = confirmed?.key === selectionKey ? confirmed : null
+  const showWaPreview = waPreviewKey === selectionKey
+
+  const previewClientName = activeConfirmation?.clientName || clientName.trim() || 'Carlos'
+  const previewServiceName = activeConfirmation?.serviceName || activeService.name
+  const previewDayLabel = activeConfirmation?.dayLabel || activeDay.label
+  const previewSlot = activeConfirmation?.slot || selectedSlot
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -48,8 +53,9 @@ export function BookingSimulator({
       return
     }
     setErrorMsg('')
-    setShowWaPreview(false)
+    setWaPreviewKey(null)
     setConfirmed({
+      key: selectionKey,
       clientName: cleanName,
       serviceName: activeService.name,
       priceRd: activeService.priceRd,
@@ -84,7 +90,6 @@ export function BookingSimulator({
                   value={activeService.id}
                   onChange={(e) => {
                     onChangeService(e.target.value)
-                    setConfirmed(null)
                   }}
                 >
                   {SERVICES.map((service) => (
@@ -107,7 +112,6 @@ export function BookingSimulator({
                         className={`choice-pill${active ? ' is-selected' : ''}`}
                         onClick={() => {
                           setSelectedBarberId(barber.id)
-                          setConfirmed(null)
                         }}
                       >
                         {barber.name}
@@ -129,7 +133,6 @@ export function BookingSimulator({
                         className={`choice-pill${active ? ' is-selected' : ''}`}
                         onClick={() => {
                           setSelectedDayId(day.id)
-                          setConfirmed(null)
                         }}
                       >
                         {day.label}
@@ -151,7 +154,6 @@ export function BookingSimulator({
                         className={`choice-pill${active ? ' is-selected' : ''}`}
                         onClick={() => {
                           onChangeSlot(slot)
-                          setConfirmed(null)
                         }}
                       >
                         {slot}
@@ -171,7 +173,11 @@ export function BookingSimulator({
                   className="input-control"
                   value={clientName}
                   placeholder="Ej. Carlos Méndez"
-                  onChange={(e) => setClientName(e.target.value)}
+                  onChange={(e) => {
+                    const value = e.target.value
+                    setClientName(value)
+                    if (value.trim()) setErrorMsg('')
+                  }}
                 />
                 {errorMsg && <p className="form-error">{errorMsg}</p>}
               </div>
@@ -181,28 +187,28 @@ export function BookingSimulator({
               </button>
             </form>
 
-            {confirmed && (
+            {activeConfirmation && (
               <div className="confirmation-box" style={{ marginTop: 20 }} role="status" aria-live="polite">
                 <h3>Turno simulado confirmado</h3>
                 <ul className="summary-list">
                   <li>
                     <span>Cliente</span>
-                    <strong>{confirmed.clientName}</strong>
+                    <strong>{activeConfirmation.clientName}</strong>
                   </li>
                   <li>
                     <span>Servicio</span>
                     <strong>
-                      {confirmed.serviceName} (RD$ {confirmed.priceRd})
+                      {activeConfirmation.serviceName} (RD$ {activeConfirmation.priceRd})
                     </strong>
                   </li>
                   <li>
                     <span>Silla</span>
-                    <strong>{confirmed.barberName}</strong>
+                    <strong>{activeConfirmation.barberName}</strong>
                   </li>
                   <li>
                     <span>Cuándo</span>
                     <strong>
-                      {confirmed.dayLabel} · {confirmed.slot}
+                      {activeConfirmation.dayLabel} · {activeConfirmation.slot}
                     </strong>
                   </li>
                 </ul>
@@ -210,7 +216,7 @@ export function BookingSimulator({
                 <button
                   type="button"
                   className="btn btn-whatsapp btn-sm"
-                  onClick={() => setShowWaPreview((prev) => !prev)}
+                  onClick={() => setWaPreviewKey((prev) => (prev === selectionKey ? null : selectionKey))}
                 >
                   {showWaPreview ? 'Ocultar mensaje de WhatsApp' : 'Ver mensaje listo para WhatsApp'}
                 </button>
@@ -219,8 +225,9 @@ export function BookingSimulator({
                   <div className="sim-notice">
                     <strong>Mensaje simulado hacia la barbería (sin envío real en maqueta):</strong>
                     <br />
-                    «Hola Chiel Barber Shop, soy {confirmed.clientName}. Aparté {confirmed.serviceName} para{' '}
-                    {confirmed.dayLabel.toLowerCase()} a las {confirmed.slot} ({confirmed.barberName}).»
+                    «Hola Chiel Barber Shop, soy {activeConfirmation.clientName}. Aparté{' '}
+                    {activeConfirmation.serviceName} para {activeConfirmation.dayLabel.toLowerCase()} a las{' '}
+                    {activeConfirmation.slot} ({activeConfirmation.barberName}).»
                   </div>
                 )}
               </div>
