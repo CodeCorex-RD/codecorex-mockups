@@ -42,7 +42,10 @@ Diseñamos una estética sobria de barbería contemporánea: fondo oscuro carbó
 
 ## 6. Resultados medidos
 <!-- propuesta:resultados -->
-*Maqueta verificada en compilación de producción (`tsc` + `vite build`), meta `noindex` y contraste WCAG AA; revisión visual final en móvil (`375 px`) y escritorio (`1440 px`) pendiente de validar en navegador.*
+- **Compilación de producción:** `tsc -b` y `vite build --base=./` exitosos con rutas relativas (`./assets/...`) y etiqueta `<meta name="robots" content="noindex">` verificada.
+- **Contraste WCAG AA (8 pares medidos):** todos aprueban AA para texto normal (ratio mínimo **7.66:1** en `--muted / --surface` y máximo **17.01:1** en `--text / --bg`).
+- **Diseño adaptable sin desbordamiento:** verificado en navegador Chromium real en **escritorio (`1440 px`)** y **móvil (`375 px`)** con `scrollWidth === innerWidth`, cuadrículas equilibradas de 3×2 en escritorio, insignias en una sola línea y objetivos táctiles de **44 px** en botones compactos y menú móvil.
+- **Flujos interactivos y accesibilidad:** sin errores de página ni de consola de la aplicación; verificados el menú móvil con cierre por `Escape`, filtros de servicios con `role="tabpanel"` (3 / 1 / 1 / 1 / 6), selección de servicio hacia la reserva, validación de nombre vacío, confirmación y limpieza de estado obsoleto en el simulador, cambio de pestañas de automatización por WhatsApp, demo de mapa en Google Maps y acordeón de preguntas frecuentes.
 
 ## 7. Puntos a confirmar con ustedes
 <!-- propuesta:confirmar -->

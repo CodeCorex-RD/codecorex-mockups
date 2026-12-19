@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { BrandMark } from './BrandMark.tsx'
 
 interface NavbarProps {
@@ -15,6 +15,17 @@ const NAV_LINKS = [
 
 export function Navbar({ onNavigate }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false)
+
+  useEffect(() => {
+    if (!menuOpen) return
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') {
+        setMenuOpen(false)
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [menuOpen])
 
   function handleSelect(id: string) {
     setMenuOpen(false)

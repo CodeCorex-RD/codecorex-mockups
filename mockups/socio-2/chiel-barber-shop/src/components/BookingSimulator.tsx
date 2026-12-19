@@ -109,6 +109,7 @@ export function BookingSimulator({
                       <button
                         key={barber.id}
                         type="button"
+                        aria-pressed={active}
                         className={`choice-pill${active ? ' is-selected' : ''}`}
                         onClick={() => {
                           setSelectedBarberId(barber.id)
@@ -130,6 +131,7 @@ export function BookingSimulator({
                       <button
                         key={day.id}
                         type="button"
+                        aria-pressed={active}
                         className={`choice-pill${active ? ' is-selected' : ''}`}
                         onClick={() => {
                           setSelectedDayId(day.id)
@@ -151,6 +153,7 @@ export function BookingSimulator({
                       <button
                         key={slot}
                         type="button"
+                        aria-pressed={active}
                         className={`choice-pill${active ? ' is-selected' : ''}`}
                         onClick={() => {
                           onChangeSlot(slot)
@@ -252,18 +255,22 @@ export function BookingSimulator({
 
             <div className="pill-grid" role="tablist" aria-label="Etapas del flujo automático">
               <button
+                id="tab-wa-reminder"
                 type="button"
                 role="tab"
                 aria-selected={automationStage === 'reminder'}
+                aria-controls="wa-automation-panel"
                 className={`choice-pill${automationStage === 'reminder' ? ' is-selected' : ''}`}
                 onClick={() => setAutomationStage('reminder')}
               >
                 1. Recordatorio 24h / 2h antes
               </button>
               <button
+                id="tab-wa-review"
                 type="button"
                 role="tab"
                 aria-selected={automationStage === 'review'}
+                aria-controls="wa-automation-panel"
                 className={`choice-pill${automationStage === 'review' ? ' is-selected' : ''}`}
                 onClick={() => setAutomationStage('review')}
               >
@@ -271,7 +278,12 @@ export function BookingSimulator({
               </button>
             </div>
 
-            <div className="wa-thread">
+            <div
+              id="wa-automation-panel"
+              role="tabpanel"
+              aria-labelledby={automationStage === 'reminder' ? 'tab-wa-reminder' : 'tab-wa-review'}
+              className="wa-thread"
+            >
               {automationStage === 'reminder' ? (
                 <>
                   <div className="wa-bubble">

@@ -163,7 +163,7 @@ a {
 }
 
 .btn-sm {
-  min-height: 38px;
+  min-height: 44px;
   padding: 8px 14px;
   font-size: 14px;
 }
@@ -250,8 +250,8 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-sm);
   background: var(--surface);
   border: 1px solid var(--border);
@@ -397,6 +397,8 @@ a {
   color: #8df0b0;
   font-size: 12px;
   font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .quick-slots {
@@ -476,7 +478,7 @@ a {
 .services-grid {
   display: grid;
   gap: 16px;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
 }
 
 .service-card {
@@ -695,6 +697,8 @@ a {
   color: #8df0b0;
   font-size: 12px;
   font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .wa-thread {
@@ -737,7 +741,7 @@ a {
 .styles-grid {
   display: grid;
   gap: 16px;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
 }
 
 .style-card {
@@ -817,6 +821,7 @@ a {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 16px;
 }
 
 .pin-card {
@@ -1009,6 +1014,13 @@ a {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+  }
+}
+
+@media (min-width: 960px) {
+  .services-grid,
+  .styles-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

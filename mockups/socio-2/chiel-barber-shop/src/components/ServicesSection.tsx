@@ -31,9 +31,11 @@ export function ServicesSection({ selectedServiceId, onChooseService }: Services
             return (
               <button
                 key={category}
+                id={`tab-cat-${category}`}
                 type="button"
                 role="tab"
                 aria-selected={active}
+                aria-controls="services-panel"
                 className={`filter-tab${active ? ' is-active' : ''}`}
                 onClick={() => setActiveCategory(category)}
               >
@@ -43,7 +45,12 @@ export function ServicesSection({ selectedServiceId, onChooseService }: Services
           })}
         </div>
 
-        <div className="services-grid">
+        <div
+          id="services-panel"
+          role="tabpanel"
+          aria-labelledby={`tab-cat-${activeCategory}`}
+          className="services-grid"
+        >
           {filteredServices.map((service) => {
             const isSelected = service.id === selectedServiceId
             return (
