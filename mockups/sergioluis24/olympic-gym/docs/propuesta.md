@@ -39,7 +39,7 @@ La página no inventa nada. Ordena lo que el gimnasio ya ofrece y lo pone a la v
 
 ## 5. Identidad visual
 <!-- propuesta:identidad -->
-*Se completa en la fase de dirección visual.*
+Olympic Gym no tiene hoy logo ni colores publicados, así que la identidad nace de dos cosas que ya son suyas: la avenida donde está, Las Carreras, y su nombre. La página se presenta como una pista de atletismo: cada sección es un carril numerado, y unas líneas blancas sobre el rojo arcilla de la pista la recorren de arriba abajo. Ese rojo queda reservado para los botones de contacto, así el visitante siempre sabe dónde tocar para escribir. El resto de la página usa un fondo claro y un azul marino, y se lee bien a pleno sol en el móvil. La tipografía es una sola familia, ancha y firme en los titulares y cómoda en el texto. El nombre funciona con fuerza propia y no necesita los anillos olímpicos, que son marca registrada.
 
 ## 6. Resultados medidos
 <!-- propuesta:resultados -->
@@ -58,6 +58,8 @@ La página no inventa nada. Ordena lo que el gimnasio ya ofrece y lo pone a la v
 > **Otra sede.** Un directorio cita un Olympic Gym en la Av. Juan Pablo Duarte, marcado como cerrado. Díganos si fue suyo, para que no se confunda con el actual.
 
 > **Fotos y logo.** La maqueta usa fotos de referencia y un logotipo tipográfico provisional. Con sus fotos del local y su logo, la página muestra el gimnasio real.
+
+> **Logotipo e identidad.** La maqueta usa un logotipo provisional con el nombre en letra ancha y una línea de carril, y una paleta en rojo arcilla y azul marino. Si ya tienen logo o colores propios, la página los adopta.
 
 > **Opiniones de clientes.** Si tienen reseñas en Google, las citamos con iniciales. Si no, dejamos la sección lista para cuando las tengan.
 
