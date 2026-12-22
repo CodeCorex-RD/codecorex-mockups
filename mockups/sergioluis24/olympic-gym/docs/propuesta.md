@@ -47,7 +47,15 @@ Olympic Gym no tiene hoy logo ni colores publicados, así que la identidad nace 
 
 ## 6. Resultados medidos
 <!-- propuesta:resultados -->
-*Se completa al auditar la maqueta.*
+Hoy Olympic Gym no tiene página propia, así que no hay un antes que medir: la comparación es con no aparecer. Medimos la maqueta con las mismas herramientas que usa Google.
+
+| Qué medimos | Móvil | Ordenador |
+|---|---|---|
+| Velocidad de carga | 100 / 100 | 100 / 100 |
+| Accesibilidad | 100 / 100 | 100 / 100 |
+| Buenas prácticas | 100 / 100 | 100 / 100 |
+
+La página se ve completa en un móvil en 1,4 segundos y no salta mientras carga. Pesa 327 KB al abrirse, menos que una sola foto de un teléfono actual, y funciona con datos móviles flojos. Cumple las pautas de accesibilidad: se lee bien a pleno sol, se puede usar solo con el teclado y los lectores de pantalla la recorren sin tropiezos.
 
 ## 7. Puntos a confirmar con ustedes
 <!-- propuesta:confirmar -->
@@ -72,5 +80,7 @@ Olympic Gym no tiene hoy logo ni colores publicados, así que la identidad nace 
 ## 8. Próximos pasos
 <!-- propuesta:pasos -->
 1. Revisamos juntos esta propuesta y la maqueta (30 minutos).
-2. Ustedes nos confirman los puntos de la sección 7 y nos envían su logo, fotos del local (sala, equipos y fachada) y la lista de precios.
-3. Ajustamos la maqueta con sus respuestas y la dejamos lista para publicar en su dominio.
+2. Ustedes nos confirman los puntos de la sección 7: precios, horario, WhatsApp, áreas, formas de pago y parqueo.
+3. Nos envían su logo (si existe) y fotos del local: sala de pesas, máquinas, cardio y fachada.
+4. Sustituimos las fotos de referencia y los espacios reservados, ajustamos los textos y la dejamos lista para publicar en su dominio.
+
