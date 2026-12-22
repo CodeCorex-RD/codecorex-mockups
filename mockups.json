@@ -9,10 +9,26 @@
   },
   {
     "socio": "sergioluis24",
+    "empresa": "consultorio-dental-dr-santiago-pichardo",
+    "rubro": "Clínica dental",
+    "titulo": "Consultorio Dental Dr. Santiago Pichardo: implantes y estética dental en Santiago",
+    "ruta": "sergioluis24/consultorio-dental-dr-santiago-pichardo/",
+    "estado": "en progreso"
+  },
+  {
+    "socio": "sergioluis24",
     "empresa": "dentisalud",
     "rubro": "Clínica dental",
     "titulo": "Dentisalud: clínica dental familiar en Santiago",
     "ruta": "sergioluis24/dentisalud/",
+    "estado": "en progreso"
+  },
+  {
+    "socio": "sergioluis24",
+    "empresa": "dominican-barbershop-02",
+    "rubro": "Barbería",
+    "titulo": "Dominican Barbershop02: barbería en la autopista Duarte, Santiago",
+    "ruta": "sergioluis24/dominican-barbershop-02/",
     "estado": "en progreso"
   },
   {
