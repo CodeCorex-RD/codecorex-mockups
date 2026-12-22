@@ -22,5 +22,13 @@
     "titulo": "Dentisalud: clínica dental familiar en Santiago",
     "ruta": "sergioluis24/dentisalud/",
     "estado": "en progreso"
+  },
+  {
+    "socio": "sergioluis24",
+    "empresa": "dominican-barbershop-02",
+    "rubro": "Barbería",
+    "titulo": "Dominican Barbershop02: barbería en la autopista Duarte, Santiago",
+    "ruta": "sergioluis24/dominican-barbershop-02/",
+    "estado": "en progreso"
   }
 ]
