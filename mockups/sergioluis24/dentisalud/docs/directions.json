@@ -1,0 +1,144 @@
+{
+  "empresa": "Dentisalud",
+  "baseline": {
+    "consulta": "dental clinic family local service --design-system",
+    "patron": "Funnel (3-Step Conversion) + Minimalism & Swiss Style",
+    "antiPatrones": [
+      "No map",
+      "Hidden reviews",
+      "Contacto escondido o solo en formulario",
+      "Precios ocultos en un sector donde el paciente compara"
+    ],
+    "descartado": "Paleta verde #059669 + CTA naranja #EA580C e Inter en todo: promedio del sector, sin rasgo ni relación con el turquesa de la marca",
+    "producto": "product \"dental clinic\" → Dental Practice: Soft UI Evolution + Minimalism & Swiss; landing Social Proof-Focused + Conversion; Fresh Blue + White + Smile Yellow",
+    "landing": "landing \"social proof conversion\" (reintento tras 0 resultados) → hero-testimonials-cta: CTA fijo en hero y tras testimonios; prueba social antes del CTA; carrusel con pausa, teclado y reduced-motion",
+    "ux": [
+      "Form Labels (High): label visible por campo, nunca solo placeholder",
+      "Submit no pre-deshabilitado (Medium): validar al pulsar, deshabilitar solo en vuelo",
+      "Table Handling (Medium): tablas → tarjetas en móvil",
+      "Reduced Motion (High): prefers-reduced-motion en toda animación"
+    ]
+  },
+  "direcciones": [
+    {
+      "id": "A",
+      "nombre": "Consulta de familia",
+      "eje": "Oficio / cercanía",
+      "concepto": "La clínica de toda la vida del barrio, cálida y con nombre propio, donde la doctora le conoce.",
+      "rasgo": "Un subrayado en forma de sonrisa (arco SVG dibujado) bajo la palabra clave de cada titular y como separador entre secciones; se dibuja una vez al entrar (stroke-dashoffset, desactivado con reduced-motion).",
+      "paleta": {
+        "bg": "#FBF7F1",
+        "surface": "#FFFFFF",
+        "text": "#1E2A2B",
+        "muted": "#56605F",
+        "primary": "#0E6E6D",
+        "onPrimary": "#FFFFFF",
+        "accent": "#E8704A",
+        "onAccent": "#1E1410",
+        "border": "#E8DFD2"
+      },
+      "tipografia": {
+        "display": "Fraunces",
+        "body": "Figtree",
+        "nota": "Fraunces 600 con SOFT 100 y opsz alto en titulares, tracking −2 %; Figtree 400/600 para cuerpo a 17px y botones."
+      },
+      "imagen": "Fotos reales de las doctoras y de la recepción, luz cálida, encuadres medios, sin recortes de fondo. Respaldo Unsplash/Pexels: 'dentist smiling patient', 'dental clinic reception warm'.",
+      "forma": {
+        "radio": "12px",
+        "nota": "12px en tarjetas y fotos, botones en píldora; el arco del rasgo repite la curva."
+      },
+      "motion": "Dibujo del subrayado 600ms ease-out una vez; reveals de 250ms solo en titulares; hover de botones 150ms.",
+      "porque": "El logo es un diente caricaturizado con el pulgar arriba: la marca ya es cercana y familiar. El brief habla de odontología familiar, trato cálido y usted. Los competidores se venden con infraestructura; Dentisalud, con personas.",
+      "muestra": {
+        "titular": "Su dentista de confianza en Santiago, para toda la familia",
+        "subtitulo": "Siete especialistas en Calle Sánchez, 17 seguros ARS y también los sábados.",
+        "cta": "Escríbanos por WhatsApp"
+      },
+      "insumos": [
+        "typography \"precise medical trustworthy\" → Medical Clean (Figtree): Figtree como cuerpo",
+        "typography \"warm friendly healthcare\" → Varela Round/Fredoka descartadas por infantiles; Fraunces (google-fonts, OFL, rank 65) como display cálido",
+        "style \"warm organic friendly\" → Nature Distilled (crema #F5F0E1, terracota #C67B5C): respalda la base crema y el acento coral"
+      ]
+    },
+    {
+      "id": "B",
+      "nombre": "Ficha clínica",
+      "eje": "Precisión / autoridad",
+      "concepto": "Una clínica que lo explica todo con la claridad de una ficha: qué le hacen, cuánto cuesta y qué cubre su seguro.",
+      "rasgo": "Etiquetas tipo ficha clínica en monoespaciada (n.º de pieza, precio, horario) con reglas de 1px y numeración 01–05 por sección; los precios se componen como una tabla de odontograma.",
+      "paleta": {
+        "bg": "#F4F8F8",
+        "surface": "#FFFFFF",
+        "text": "#0E1D22",
+        "muted": "#4A5A5F",
+        "primary": "#0A6566",
+        "onPrimary": "#FFFFFF",
+        "accent": "#1FB8B8",
+        "onAccent": "#0E1D22",
+        "border": "#D3E2E2"
+      },
+      "tipografia": {
+        "display": "IBM Plex Sans",
+        "body": "IBM Plex Mono",
+        "nota": "Plex Sans 600/400 para titulares y cuerpo (display 600 con tracking −2 %); Plex Mono 400 solo en etiquetas, precios y horarios."
+      },
+      "imagen": "Fotos nítidas y frías del consultorio y la tecnología (radiografía panorámica, sillón), encuadres limpios con mucho aire. Respaldo: 'dental x-ray panoramic', 'modern dental office'.",
+      "forma": {
+        "radio": "4px",
+        "nota": "4px en botones y tarjetas, 0 en fotos; reglas de 1px en lugar de sombras."
+      },
+      "motion": "Sin reveals de scroll; transiciones de 150ms en hover y en el filtro de tratamientos.",
+      "porque": "El miedo principal del público es el precio sorpresa y lo que cubre el seguro. Publicar precios con la precisión de una ficha es el diferencial frente a competidores que no los muestran.",
+      "muestra": {
+        "titular": "Precios claros y siete especialistas en Santiago",
+        "subtitulo": "Implante desde RD$25,000 con seguro. Aceptamos 17 ARS y le decimos qué le cubren antes de empezar.",
+        "cta": "Escríbanos por WhatsApp"
+      },
+      "insumos": [
+        "typography \"precise medical trustworthy\" → Dashboard Data (Fira Code + Fira Sans) como idea de mono para datos; se usa IBM Plex por coherencia de superfamilia",
+        "color \"dental clinic\" → Medical Clinic teal #0891B2: confirma turquesa oscuro como primario",
+        "style \"swiss minimal clinical grid\" → Minimalism & Swiss Style: rejilla, sin sombras, alto contraste; precios como tabla en escritorio y tarjetas en móvil"
+      ]
+    },
+    {
+      "id": "C",
+      "nombre": "Sonrisa serena",
+      "eje": "Natural / sereno",
+      "concepto": "Ir al dentista sin miedo: un sitio que respira, tranquilo y luminoso, como una sala de espera agradable.",
+      "rasgo": "Fotos y bloques de color recortados en forma de arco (como una arcada dental: border-radius superior completo), repetidos en el hero, el equipo y el CTA final.",
+      "paleta": {
+        "bg": "#F3F7F4",
+        "surface": "#FFFFFF",
+        "text": "#1B2B27",
+        "muted": "#50605B",
+        "primary": "#13706E",
+        "onPrimary": "#FFFFFF",
+        "accent": "#E9C46A",
+        "onAccent": "#2A2112",
+        "border": "#DDE7E1"
+      },
+      "tipografia": {
+        "display": "Newsreader",
+        "body": "Manrope",
+        "nota": "Newsreader 500 en titulares grandes, interlineado 1.1; Manrope 400/600 para cuerpo y botones."
+      },
+      "imagen": "Luz natural, tonos suaves, encuadres amplios de la clínica y retratos tranquilos del equipo. Respaldo: 'calm dental clinic natural light', 'dentist consultation calm'.",
+      "forma": {
+        "radio": "999px arriba",
+        "nota": "Arco en fotos y bloques destacados; 10px en tarjetas; botones en píldora."
+      },
+      "motion": "Transiciones largas y suaves (400ms ease-out) en entradas de titulares; nada de rebotes.",
+      "porque": "Una parte del público llega con dolor o miedo. Un tono sereno reduce la ansiedad, y el arco conecta con el oficio sin caer en iconos de dientes.",
+      "muestra": {
+        "titular": "Cuidamos su sonrisa con calma y sin sorpresas",
+        "subtitulo": "Siete especialistas en Santiago que le explican todo antes de empezar.",
+        "cta": "Escríbanos por WhatsApp"
+      },
+      "insumos": [
+        "typography \"calm wellness serene\" → Wellness Calm (Lora + Raleway): serif orgánica + sans; se usa Newsreader + Manrope (Raleway vetada como display, menos legible en cuerpo)",
+        "color \"dental clinic\" → Dental Practice: fresh blue + smile yellow #FBBF24 → acento amarillo cálido #E9C46A",
+        "style \"soft calm natural organic\" → Nature Distilled (mismo resultado que A): se toma solo la calma y las transiciones ease-out, no la paleta terrosa"
+      ]
+    }
+  ]
+}

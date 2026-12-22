@@ -1,0 +1,103 @@
+/* ==========================================================================
+   theme.css — Dentisalud · puente entre tokens.css y Tailwind v4. Igual en Astro y Vite.
+   Importar UNA vez como hoja global (Astro: en el layout; Vite: en main.tsx).
+   `@theme inline` hace que las utilidades lean la variable en tiempo de
+   ejecución, así el modo oscuro funciona solo con cambiar los roles.
+   ========================================================================== */
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* Modo oscuro por atributo (data-theme="dark") para la variante dark: */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  /* Fuera la paleta por defecto: solo existen los colores de la marca. */
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  /* Turquesa original del cliente: solo decorativo, nunca con texto encima */
+  --color-brand-deco: var(--c-brand-original);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-inverse: var(--bg-inverse);
+  --color-on-inverse: var(--text-inverse);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+
+  --font-*: initial;
+  --font-display: var(--ff-display);
+  --font-body: var(--ff-body);
+
+  --text-*: initial;
+  --text-xs: var(--fs-xs);
+  --text-sm: var(--fs-sm);
+  --text-base: var(--fs-base);
+  --text-lg: var(--fs-lg);
+  --text-xl: var(--fs-xl);
+  --text-2xl: var(--fs-2xl);
+  --text-3xl: var(--fs-3xl);
+  --text-4xl: var(--fs-4xl);
+  --text-5xl: var(--fs-5xl);
+
+  --leading-tight: var(--lh-tight);
+  --leading-snug: var(--lh-snug);
+  --leading-normal: var(--lh-normal);
+  --tracking-display: var(--track-display);
+
+  --spacing: var(--space-unit);
+  --spacing-section: var(--space-section);
+  --spacing-gutter: var(--space-gutter);
+  --container-page: var(--container);
+  --container-narrow: var(--container-narrow);
+
+  --radius-*: initial;
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --radius-full: var(--r-pill);
+
+  --shadow-*: initial;
+  --shadow-sm: var(--sh-sm);
+  --shadow-md: var(--sh-md);
+  --shadow-lg: var(--sh-lg);
+
+  --ease-out: var(--e-out);
+  --ease-in: var(--e-in);
+  --ease-in-out: var(--e-in-out);
+}
+
+/* Base mínima */
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--ff-body);
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem; /* compensa la navbar fija al saltar a #anclas */
+  }
+  body { font-size: var(--fs-base); line-height: var(--lh-normal); }
+  h1, h2, h3 { font-family: var(--ff-display); line-height: var(--lh-tight); letter-spacing: var(--track-display); text-wrap: balance; font-variation-settings: var(--fv-display); font-optical-sizing: auto; }
+  /* Sin text-wrap: pretty en párrafos: en Chrome encarece mucho la maquetación (Lighthouse). */
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; border-radius: var(--r-sm); }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+  img, video, svg { display: block; max-width: 100%; height: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

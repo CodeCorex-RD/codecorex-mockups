@@ -1,0 +1,130 @@
+/* ==========================================================================
+   tokens.css — Dominican Barbershop02 · generado por design-tokens a partir de brand.md
+   Dirección A · Neón de la marginal. Tema ÚNICO oscuro (el local es negro con LED):
+   no hay modo claro ni conmutador, por eso los roles oscuros viven en :root.
+   Fuente de verdad de diseño. Los componentes NO usan valores sueltos: solo
+   estas variables, a través de las utilidades de Tailwind definidas en theme.css.
+   Validar: node ~/.claude/skills/design-tokens/scripts/contrast.mjs tokens.css
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* ---- 1. Escalas (primitivas). Generadas con scripts/scale.mjs ---- */
+  /* brand (azul de la bandera, aclarado para leerse sobre negro): semilla #5C8FE0 */
+  --c-brand-200: oklch(88% 0.058 259.3);
+  --c-brand-300: oklch(80% 0.084 259.3);
+  --c-brand-400: oklch(71% 0.114 259.3);
+  --c-brand-500: oklch(65.1% 0.134 259.3); /* = #5C8FE0 exacto de brand.md */
+  --c-brand-600: oklch(53% 0.127 259.3);
+  --c-brand-900: oklch(29% 0.048 259.3); /* azul oscuro de la bandera: solo decorativo */
+  /* accent (rojo del logo): semilla #D3182F — valor exacto en --c-accent-base */
+  --c-accent-400: oklch(71% 0.18 23.4);
+  --c-accent-base: oklch(55.4% 0.214 23.4); /* = #D3182F exacto de brand.md */
+  --c-accent-700: oklch(45% 0.159 23.4);
+  /* neutral: valores de brand.md (negro con un leve tinte frío, blanco hueso cálido) */
+  --c-neutral-0: oklch(100% 0 0);
+  --c-neutral-50: oklch(95.9% 0.007 81);   /* #F4F1EC texto */
+  --c-neutral-300: oklch(80% 0.008 75);
+  --c-neutral-400: oklch(72.8% 0.009 68);  /* #ABA6A1 muted */
+  --c-neutral-700: oklch(38% 0.012 299);
+  --c-neutral-800: oklch(29% 0.013 299);   /* #2C2A31 border */
+  --c-neutral-850: oklch(24.5% 0.011 297);
+  --c-neutral-900: oklch(20.8% 0.01 295);  /* #18171C surface */
+  --c-neutral-950: oklch(16.2% 0.006 301); /* #0E0D10 bg */
+
+  /* ---- 2. Roles semánticos (lo único que usan los componentes) ---- */
+  --bg: var(--c-neutral-950);
+  --surface: var(--c-neutral-900);
+  --surface-2: var(--c-neutral-850);
+  --text: var(--c-neutral-50);
+  --muted: var(--c-neutral-400);
+  --primary: var(--c-brand-500);
+  --primary-hover: var(--c-brand-400);
+  --on-primary: var(--c-neutral-950);
+  --accent: var(--c-accent-base);
+  --accent-hover: var(--c-accent-700);
+  --on-accent: var(--c-neutral-0);
+  --border: var(--c-neutral-800);
+  --ring: var(--c-brand-400);
+  --bg-inverse: var(--c-neutral-50);
+  --text-inverse: var(--c-neutral-950);
+  --success: oklch(74% 0.14 150);
+  --danger: oklch(72% 0.15 23.4);
+  /* Franja del poste de barbero (rasgo): rojo, blanco hueso y azul */
+  --pole-red: var(--c-accent-base);
+  --pole-white: var(--c-neutral-50);
+  --pole-blue: var(--c-brand-500);
+  /* Brillo de neón: solo una palabra del titular del hero */
+  --glow-accent: 0 0 18px oklch(55.4% 0.214 23.4 / 0.55);
+  /* @contrast --on-accent --accent 4.5 */
+  /* @contrast --on-accent --accent-hover 4.5 */
+  /* @contrast --primary --surface 4.5 */
+  /* @contrast --muted --surface 4.5 */
+  /* @contrast --danger --surface 4.5 */
+  /* @contrast --success --surface 4.5 */
+  /* @contrast --text --surface-2 4.5 */
+  /* @contrast --muted --surface-2 4.5 */
+
+  /* ---- 3. Tipografía ---- */
+  --ff-display: "Antonio Variable", "Antonio", "Arial Narrow", ui-sans-serif, sans-serif;
+  --ff-body: "Instrument Sans Variable", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  /* Escala fluida 360px → 1440px. Antonio es muy estrecha: los pasos altos
+     llegan a ratio ~1.414 para que el titular tenga presencia. */
+  --fs-xs: clamp(0.78rem, 0.76rem + 0.08vw, 0.83rem);
+  --fs-sm: clamp(0.875rem, 0.85rem + 0.1vw, 0.94rem);
+  --fs-base: clamp(1rem, 0.96rem + 0.19vw, 1.125rem);
+  --fs-lg: clamp(1.2rem, 1.12rem + 0.37vw, 1.5rem);
+  --fs-xl: clamp(1.5rem, 1.33rem + 0.74vw, 2.125rem);
+  --fs-2xl: clamp(1.875rem, 1.56rem + 1.39vw, 3rem);
+  --fs-3xl: clamp(2.375rem, 1.88rem + 2.2vw, 4.125rem);
+  --fs-4xl: clamp(2.875rem, 2.13rem + 3.33vw, 5.5rem);
+  --fs-5xl: clamp(3.25rem, 2.2rem + 4.63vw, 6.875rem);
+  --lh-tight: 0.95;
+  --lh-snug: 1.2;
+  --lh-normal: 1.6;
+  --track-display: 0.01em; /* mayúsculas condensadas: tracking levemente positivo */
+
+  /* ---- 4. Espaciado ---- */
+  --space-unit: 0.25rem;
+  --space-section: clamp(4rem, 2.67rem + 5.93vw, 7.5rem);
+  --space-gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+  --container: 76rem;
+  --container-narrow: 44rem;
+  --pole-h: 6px;      /* alto de la franja separadora */
+  --pole-w-hero: 10px; /* ancho de la franja vertical del hero */
+
+  /* ---- 5. Forma (brand.md: 2px en botones y campos, 0 en fotos y bandas) ---- */
+  --r-sm: 2px;
+  --r-md: 2px;
+  --r-lg: 2px;
+  --r-pill: 999px;
+  --border-width: 1px;
+
+  /* ---- 6. Sombras: brand.md no usa sombras; lo elevado se marca con superficie y borde.
+         Se dejan mínimas por si el menú móvil necesita separarse del vídeo del hero. ---- */
+  --sh-sm: 0 1px 2px oklch(8% 0.01 300 / 0.5);
+  --sh-md: 0 6px 16px -4px oklch(8% 0.01 300 / 0.6);
+  --sh-lg: 0 18px 44px -10px oklch(8% 0.01 300 / 0.7);
+
+  /* ---- 7. Motion ---- */
+  --dur-instant: 100ms;
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 420ms;
+  --dur-pole: 8s; /* giro de la franja del hero */
+  --e-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --e-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --e-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --reveal-distance: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+    --dur-pole: 0s;
+    --reveal-distance: 0px;
+  }
+}

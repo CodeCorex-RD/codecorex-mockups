@@ -1,0 +1,132 @@
+{
+  "empresa": "Centro Dental Especializado",
+  "baseline": {
+    "consulta": "dental clinic multispecialty local service --design-system",
+    "patron": "Funnel (3-Step Conversion): CTA con el color de la marca en cada paso",
+    "antiPatrones": [
+      "No map",
+      "Hidden reviews"
+    ],
+    "descartado": "Verde #059669 + CTA naranja #EA580C e Inter/Inter: paleta media del sector, ajena a su azul y verde, y una tipografía sin carácter. También la paleta 'Dental Practice' (azul cielo #0EA5E9): es la de cualquier clínica."
+  },
+  "direcciones": [
+    {
+      "id": "A",
+      "nombre": "Mapa de especialistas",
+      "eje": "Precisión / autoridad",
+      "concepto": "Una clínica con un especialista para cada caso, ordenada como un buen historial clínico: todo a la vista y en su sitio.",
+      "rasgo": "Índice clínico: cada sección lleva su número y una etiqueta (01 · Servicios, 02 · Equipo…) sobre una línea verde fina que recuerda el trazo del logo; los servicios y especialistas se presentan como fichas en rejilla con la especialidad como etiqueta.",
+      "paleta": {
+        "bg": "#F5F8FB",
+        "surface": "#FFFFFF",
+        "text": "#0B1F33",
+        "muted": "#4A5B6C",
+        "primary": "#0079C1",
+        "onPrimary": "#FFFFFF",
+        "accent": "#8FC643",
+        "onAccent": "#0B1F33",
+        "border": "#DCE5EE"
+      },
+      "tipografia": {
+        "display": "Funnel Display",
+        "body": "Instrument Sans",
+        "nota": "Funnel Display 600 en titulares y cifras; Instrument Sans 400/600 en cuerpo y botones, sin mayúsculas sostenidas"
+      },
+      "imagen": "Retratos reales del equipo con uniforme azul marino sobre fondo neutro, fotos de las sucursales y del laboratorio; luz clínica limpia. Unsplash de respaldo: 'dentist examining patient', 'dental scanner technology'",
+      "forma": {
+        "radio": "6px",
+        "nota": "6px en botones y fichas, 0 en fotos; bordes de 1px en lugar de sombras"
+      },
+      "motion": "Reveals cortos (250ms, ease-out) y la línea verde del índice se traza una vez al entrar; sin parallax",
+      "porque": "El brief pide ordenar 14 servicios y 16 especialistas que hoy están dispersos. Una rejilla precisa hace que el paciente encuentre su caso en segundos y transmite rigor clínico frente a competidores con mensajes genéricos.",
+      "muestra": {
+        "titular": "Todos tus especialistas dentales, en un solo lugar.",
+        "subtitulo": "16 especialistas, laboratorio propio y dos sucursales en Santiago que aceptan tu seguro.",
+        "cta": "Agenda tu cita por WhatsApp"
+      },
+      "insumos": [
+        "--design-system 'dental clinic multispecialty' → antipatrones (mapa y reseñas visibles), CTA en color de marca",
+        "style 'precise clinical trustworthy grid' → bento grid: fichas modulares, bordes finos, coste bajo",
+        "google-fonts 'geometric grotesque display variable' → Funnel Display (variable 300–800)"
+      ]
+    },
+    {
+      "id": "B",
+      "nombre": "Clínica de familia",
+      "eje": "Natural / sereno",
+      "concepto": "La clínica donde se atienden abuelos, padres e hijos: serena, luminosa y fácil de leer para todas las edades.",
+      "rasgo": "Fotos en forma de cápsula, con las esquinas totalmente redondeadas como un diente o una píldora, y un punto verde a su lado que repite la cabeza de las figuras del logo. Aparece en el hero, el equipo y las sucursales.",
+      "paleta": {
+        "bg": "#FBFAF6",
+        "surface": "#FFFFFF",
+        "text": "#1B2A33",
+        "muted": "#55636B",
+        "primary": "#0079C1",
+        "onPrimary": "#FFFFFF",
+        "accent": "#8FC643",
+        "onAccent": "#15301A",
+        "border": "#E6E2D8"
+      },
+      "tipografia": {
+        "display": "Outfit",
+        "body": "Atkinson Hyperlegible Next",
+        "nota": "Outfit 600 en titulares; Atkinson Hyperlegible Next 400/700, pensada para baja visión: cómoda para pacientes mayores"
+      },
+      "imagen": "Fotos cálidas y luminosas de familias, niños en consulta y del equipo sonriendo; luz natural. Unsplash: 'child dentist visit', 'family smiling dental', 'senior smile'",
+      "forma": {
+        "radio": "20px",
+        "nota": "Cápsula (radio completo) en fotos y botones; 20px en tarjetas"
+      },
+      "motion": "Transiciones suaves (350ms, ease-out), fundidos sin desplazamientos grandes",
+      "porque": "El hero actual promete 'para todas las edades' y hay odontopediatría, ortodoncia interceptiva y prótesis para mayores. Una tipografía de alta legibilidad y un tono sereno hablan a toda la familia.",
+      "muestra": {
+        "titular": "Toda tu familia, con el especialista que necesita.",
+        "subtitulo": "Desde el primer diente de tu bebé hasta los implantes de los abuelos, en dos sucursales en Santiago.",
+        "cta": "Agenda tu cita por WhatsApp"
+      },
+      "insumos": [
+        "style 'calm family healthcare soft' → transiciones calmadas y formas redondeadas (se descartó el resto de Fluent 2, enfocado a software)",
+        "google-fonts 'rounded humanist friendly sans variable' → resultados japoneses descartados; se eligió Outfit por su geometría redondeada y Atkinson Hyperlegible Next por legibilidad"
+      ]
+    },
+    {
+      "id": "C",
+      "nombre": "Desde 1982",
+      "eje": "Editorial / premium",
+      "concepto": "El primer centro dental de Santiago, contado con la seguridad de quien lleva más de cuarenta años haciéndolo bien.",
+      "rasgo": "Encuadre clínico: marcas de esquina finas en verde de la marca (como el visor de una cámara intraoral o el marco de una radiografía) que encuadran las fotos del equipo, del laboratorio y de los casos, y las tarjetas destacadas. Se dibujan una vez al entrar en pantalla. Se eligió en lugar de las cifras grandes para no repetir la fila de datos del hero de Dentisalud.",
+      "paleta": {
+        "bg": "#FFFFFF",
+        "surface": "#F2F6FA",
+        "text": "#0F2233",
+        "muted": "#4D5C69",
+        "primary": "#0079C1",
+        "onPrimary": "#FFFFFF",
+        "accent": "#8FC643",
+        "onAccent": "#0F2233",
+        "border": "#D8E1E9"
+      },
+      "tipografia": {
+        "display": "Zilla Slab",
+        "body": "Public Sans",
+        "nota": "Zilla Slab 600 en titulares y cifras grandes; Public Sans 400/600 en cuerpo; tracking ajustado en cifras"
+      },
+      "imagen": "Fotos reales a sangre: la fachada azul y verde de E. León Jimenes, el equipo, el laboratorio; encuadres amplios y luz natural. Unsplash de respaldo: 'dental laboratory crown', 'modern dental clinic interior'",
+      "forma": {
+        "radio": "2px",
+        "nota": "2px en botones, 0 en fotos y bandas; separadores finos"
+      },
+      "motion": "Reveals pausados (400ms, ease-out); las esquinas del encuadre se trazan una vez al entrar (300ms); sin contadores ni parallax",
+      "porque": "Su mayor diferencial (primer centro dental de Santiago, primer laboratorio propio de la ciudad, tecnología de escaneo) es justo lo que ningún competidor puede decir; el encuadre clínico lo convierte en lenguaje visual. La slab mantiene continuidad con su imagen actual y da autoridad.",
+      "muestra": {
+        "titular": "Desde 1982, el centro dental de Santiago.",
+        "subtitulo": "16 especialistas, laboratorio propio y dos sucursales que aceptan tu seguro.",
+        "cta": "Agenda tu cita por WhatsApp"
+      },
+      "insumos": [
+        "typography 'editorial heritage elegant serif' → Playfair/Inter descartada (moda y lujo, no salud); se tomó la idea de display con contraste + sans limpia",
+        "google-fonts: Zilla Slab elegida por continuidad con la Roboto Slab actual; Public Sans por legibilidad"
+      ]
+    }
+  ]
+}
