@@ -2,7 +2,7 @@
 
 <!-- propuesta:portada -->
 Propuesta preparada por CodeCorex · diciembre de 2026
-Vea la propuesta funcionando: se publica al terminar la maqueta.
+Vea la propuesta funcionando: https://codecorex-rd.github.io/codecorex-mockups/sergioluis24/olympic-gym/
 
 ## 1. En una frase
 <!-- propuesta:frase -->
@@ -28,14 +28,18 @@ La página no inventa nada. Ordena lo que el gimnasio ya ofrece y lo pone a la v
 
 ## 4. La nueva página
 <!-- propuesta:pagina -->
-- **Portada:** qué es, dónde está y si está abierto ahora mismo, con un botón para escribir por WhatsApp y otro para llamar.
-- **Por qué entrenar aquí:** la cercanía, el horario, el equipo y el trato.
-- **Instalaciones:** las áreas del gimnasio, con fotos.
-- **Planes y precios:** mensual, trimestral y anual, con lo que incluye cada uno.
-- **Cómo empezar:** tres pasos para quien entrena por primera vez.
-- **Horario:** la semana completa, con el día de hoy resaltado.
-- **Preguntas frecuentes:** inscripción, pase de día, parqueo y formas de pago.
-- **Ubicación y contacto:** mapa, dirección y los dos botones de contacto, siempre a mano.
+La nueva página está numerada como una pista: cada sección es un carril, del 01 al 07, y el visitante siempre sabe en qué punto del recorrido está.
+
+- **Barra superior:** responde antes de nada si el gimnasio está abierto en ese momento, con la hora de Santiago, junto a la dirección y el teléfono. Hoy los directorios se contradicen justo en eso.
+- **Portada:** dice qué es Olympic Gym y dónde está, y ofrece dos caminos, escribir por WhatsApp o llamar. Abajo, una foto de la sala cruzada por las líneas de carril.
+- **01 Por qué entrenar aquí:** la cercanía, el horario, el equipo y el trato, en cuatro frases.
+- **02 El gimnasio por dentro:** pesas, máquinas y cardio, con foto. En el móvil se desliza con el dedo.
+- **03 Planes:** el visitante elige mensual, trimestral o anual y ve qué incluye. El botón abre WhatsApp con el plan ya escrito en el mensaje.
+- **04 Tu primera semana:** tres pasos para quien nunca ha entrenado, que es el miedo más común en un gimnasio.
+- **05 Horario:** la semana completa, con el día de hoy resaltado.
+- **06 Preguntas:** inscripción, pase de día, orientación, domingos, parqueo y formas de pago.
+- **07 Visítanos:** mapa, dirección con enlace a «Cómo llegar», teléfono y los botones de contacto.
+- **Móvil:** una barra fija abajo con WhatsApp, Llamar y Cómo llegar, siempre a un toque.
 
 ## 5. Identidad visual
 <!-- propuesta:identidad -->
@@ -47,7 +51,7 @@ Olympic Gym no tiene hoy logo ni colores publicados, así que la identidad nace 
 
 ## 7. Puntos a confirmar con ustedes
 <!-- propuesta:confirmar -->
-> **Precios de los planes.** La maqueta muestra los planes mensual, trimestral y anual con el precio pendiente. Es lo primero que compara quien busca gimnasio. Envíenos sus tarifas, y si cobran inscripción o pase de día.
+> **Precios de los planes.** La maqueta muestra los planes mensual, trimestral y anual con el precio pendiente ([RD$ …]) y una ventaja extra por definir en el trimestral y el anual. Es lo primero que compara quien busca gimnasio. Envíenos sus tarifas, y si cobran inscripción o pase de día.
 
 > **Horario.** La página muestra de lunes a viernes de 6:00 a 22:00 y los sábados de 8:00 a 12:00, como figura en un directorio. Otro directorio lo da como no publicado. Confírmenos el horario y lo dejamos idéntico en toda la página, incluido el aviso de «abierto ahora».
 
@@ -57,7 +61,9 @@ Olympic Gym no tiene hoy logo ni colores publicados, así que la identidad nace 
 
 > **Otra sede.** Un directorio cita un Olympic Gym en la Av. Juan Pablo Duarte, marcado como cerrado. Díganos si fue suyo, para que no se confunda con el actual.
 
-> **Fotos y logo.** La maqueta usa fotos de referencia y un logotipo tipográfico provisional. Con sus fotos del local y su logo, la página muestra el gimnasio real.
+> **Formas de pago y parqueo.** Las preguntas frecuentes dejan pendientes las formas de pago (efectivo, tarjeta o transferencia) y dónde estacionarse. Indíquenos ambas cosas y una referencia para llegar.
+
+> **Fotos y logo.** La maqueta usa tres fotos de referencia generadas para la propuesta, dos espacios reservados (zona de cardio y fachada) y un logotipo tipográfico provisional. Con sus fotos del local y su logo, la página muestra el gimnasio real.
 
 > **Logotipo e identidad.** La maqueta usa un logotipo provisional con el nombre en letra ancha y una línea de carril, y una paleta en rojo arcilla y azul marino. Si ya tienen logo o colores propios, la página los adopta.
 

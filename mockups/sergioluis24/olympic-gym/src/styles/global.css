@@ -1,0 +1,86 @@
+/* Hoja global: theme (Tailwind + tokens) + utilidades de las secciones + rasgo distintivo. */
+@import "./theme.css";
+@import "./sections.css";
+
+/* ---- Tipografía de la marca: Archivo ancha en display (brand.md) ---- */
+@layer base {
+  h1, h2 { font-weight: var(--fw-display); font-stretch: var(--stretch-display); }
+  h3 { font-weight: 700; font-stretch: 112%; letter-spacing: -0.01em; }
+}
+
+@utility display {
+  font-family: var(--ff-display);
+  font-weight: var(--fw-display);
+  font-stretch: var(--stretch-display);
+  letter-spacing: var(--track-display);
+  line-height: var(--lh-tight);
+}
+
+/* ==========================================================================
+   Rasgo distintivo · líneas de carril (brand.md)
+   Banda del color del tartán con dos líneas blancas. 0 KB de imagen.
+   Se traza de izquierda a derecha al entrar (.reveal → .is-visible, IntersectionObserver).
+   Con reduced motion aparece ya dibujada (sections.css solo oculta con no-preference).
+   ========================================================================== */
+@utility lane {
+  display: block;
+  height: var(--lane-band);
+  background:
+    linear-gradient(
+      to bottom,
+      transparent 0 calc(50% - var(--lane-width) - 2px),
+      var(--lane-line) calc(50% - var(--lane-width) - 2px) calc(50% - 2px),
+      transparent calc(50% - 2px) calc(50% + 2px),
+      var(--lane-line) calc(50% + 2px) calc(50% + var(--lane-width) + 2px),
+      transparent calc(50% + var(--lane-width) + 2px)
+    ),
+    var(--accent);
+  transform-origin: left center;
+}
+/* Variante alta (hero): tres líneas como una pista vista de lado */
+@utility lane-wide {
+  height: calc(var(--lane-band) * 2.5);
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      var(--accent) 0 calc(var(--lane-gap) - var(--lane-width)),
+      var(--lane-line) calc(var(--lane-gap) - var(--lane-width)) var(--lane-gap)
+    );
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .lane.reveal:not(.is-visible) { opacity: 1; transform: scaleX(0); }
+}
+.js .lane.reveal { transition: transform var(--dur-slow) var(--e-out); }
+
+/* Número de carril de cada sección (texto grande en tartán: ≥ 24px, 5.09:1 sobre bg) */
+@utility lane-num {
+  font-family: var(--ff-display);
+  font-weight: var(--fw-display);
+  font-stretch: var(--stretch-display);
+  font-size: var(--fs-4xl);
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+/* Línea de salida del CTA principal: barra blanca a la izquierda; al pasar, el texto «sale» 2px */
+@utility btn-start {
+  &::before {
+    content: "";
+    width: 3px;
+    align-self: stretch;
+    margin-block: -0.25rem;
+    background: var(--lane-line);
+  }
+  & > .btn-txt { transition: translate var(--dur-fast) var(--e-out); }
+  &:hover > .btn-txt { translate: 2px 0; }
+}
+
+/* Punto de «Abierto ahora» */
+@utility dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--r-pill);
+  background: currentColor;
+}

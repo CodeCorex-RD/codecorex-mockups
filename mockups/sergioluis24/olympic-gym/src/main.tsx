@@ -1,18 +1,15 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { HashRouter } from 'react-router'
-import { App } from './App.tsx'
-import './styles.css'
+// Archivo variable con los ejes wght + wdth (brand.md: display a font-stretch 125%)
+import '@fontsource-variable/archivo/wdth.css'
+import './styles/global.css'
+import { App } from './App'
 
 const root = document.getElementById('root')
 if (!root) throw new Error('No se encontró #root en index.html')
 
-// HashRouter (no BrowserRouter): GitHub Pages no reescribe rutas, así que
-// /#/contacto funciona al recargar o al compartir el enlace.
 createRoot(root).render(
   <StrictMode>
-    <HashRouter>
-      <App />
-    </HashRouter>
+    <App />
   </StrictMode>,
 )
