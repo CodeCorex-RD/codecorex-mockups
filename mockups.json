@@ -30,5 +30,13 @@
     "titulo": "Dominican Barbershop02: barbería en la autopista Duarte, Santiago",
     "ruta": "sergioluis24/dominican-barbershop-02/",
     "estado": "en progreso"
+  },
+  {
+    "socio": "sergioluis24",
+    "empresa": "olympic-gym",
+    "rubro": "Gimnasio",
+    "titulo": "Olympic Gym: gimnasio en la Av. Las Carreras, Santiago",
+    "ruta": "sergioluis24/olympic-gym/",
+    "estado": "listo"
   }
 ]
