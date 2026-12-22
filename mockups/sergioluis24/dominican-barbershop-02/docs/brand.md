@@ -39,6 +39,17 @@ Identidad existente respetada: el rojo y el azul del logo (bandera dominicana) y
 - Fuentes permitidas: fotos y vídeos del cliente (preferentes, con permiso; hoy solo en su Instagram), Unsplash y Pexels de respaldo. Todo se anota en `CREDITS.md`.
 - Términos de búsqueda: "barbershop neon night", "barber fade close up", "barber chair dark interior", "barber straight razor beard".
 
+## Estructura
+Fijada al maquetar (2026-12-22). Se eligió así para no repetir ninguna pieza de los mockups hermanos:
+- **Menú: a pantalla completa** (`nav/NavOverlay`, del catálogo). Barra mínima transparente sobre el hero oscuro, y un botón «Menú» que abre una capa con los enlaces grandes en Antonio y el contacto al lado. Son 6 secciones, lo que encaja con el arquetipo.
+- **Hero:** el local de noche a sangre, con el titular en mayúsculas condensadas y la franja de poste vertical junto al titular.
+- **Servicios:** carta de precios (`Services` `menu`) y, encima, una marquesina de especialidades (`extras/Marquesina`, del catálogo).
+- **Cierre:** formulario corto que arma el mensaje de reserva (nombre, servicio, barbero, día), y pie oscuro.
+- **Diferencia con los hermanos:**
+  - Los dentales usan barra clásica, hero partido y cierre en banda `primary`.
+  - Olympic Gym usa barra doble, titular a todo el ancho con foto debajo, tarjetas con scroll-snap y cierre con mapa.
+  - Aquí cambian las cuatro piezas.
+
 ## Forma
 - Radio base: 2px en botones y campos · 0 en fotos y bandas · tarjetas con borde de 1px.
 - Bordes y sombras: separadores de 1px en `border`; sin sombras. Lo elevado (menú móvil, botón flotante de WhatsApp) se distingue con `surface` y borde, no con sombra.
