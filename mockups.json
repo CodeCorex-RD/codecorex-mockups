@@ -33,6 +33,14 @@
   },
   {
     "socio": "sergioluis24",
+    "empresa": "elite-gym",
+    "rubro": "Gimnasio",
+    "titulo": "Elite Gym: gimnasio de dos niveles en el centro de Santiago",
+    "ruta": "sergioluis24/elite-gym/",
+    "estado": "listo"
+  },
+  {
+    "socio": "sergioluis24",
     "empresa": "olympic-gym",
     "rubro": "Gimnasio",
     "titulo": "Olympic Gym: gimnasio en la Av. Las Carreras, Santiago",
