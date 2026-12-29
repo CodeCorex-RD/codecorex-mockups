@@ -1,0 +1,89 @@
+{
+  "empresa": "Body Revolution RD",
+  "baseline": {
+    "consulta": "neighborhood gym fitness coaching local --design-system",
+    "patron": "Feature-Rich Showcase: hero con propuesta, rejilla de 4-6 tarjetas, beneficios, prueba social y CTA repetido",
+    "antiPatrones": ["Static design", "No gamification"],
+    "descartado": "Barlow Condensed + Barlow y paleta morada de «membresías» (#7C3AED): el promedio del sector. Rejilla de tarjetas idénticas: ya la tienen media docena de gimnasios"
+  },
+  "direcciones": [
+    {
+      "id": "A",
+      "nombre": "La ficha de rutina",
+      "eje": "Oficio / cercanía",
+      "concepto": "La página como la hoja de rutina que te da el entrenador el primer día: alguien la escribió para ti.",
+      "rasgo": "Casillas de seguimiento: filas de casillas cuadradas, como las series de una rutina (3 × 12). Las del primer día se marcan con un trazo al entrar en pantalla. Aparecen en el hero, junto a cada punto de partida y en los pasos de la primera visita",
+      "estructura": { "menu": "Isla flotante", "hero": "Collage asimétrico de 3 fotos con la ficha de rutina encima", "servicios": "Selector «Elige tu punto de partida» + bento de áreas", "cierre": "Formulario corto (nombre, objetivo, hora) que arma la llamada o el WhatsApp" },
+      "paleta": {
+        "bg": "#F3EFE6",
+        "surface": "#FFFDF8",
+        "text": "#1C211E",
+        "muted": "#555C56",
+        "primary": "#1F5140",
+        "onPrimary": "#FFFFFF",
+        "accent": "#F08A3C",
+        "onAccent": "#1C211E",
+        "border": "#DCD5C6"
+      },
+      "tipografia": { "display": "Young Serif", "body": "Familjen Grotesk", "nota": "Young Serif 400 en titulares (serif robusta y cálida, sin cursivas); Familjen Grotesk 400/600 en texto y botones" },
+      "imagen": "Fotos cercanas y reales: manos en la barra, un entrenador corrigiendo una postura, la sala con luz de mañana. Fotos del cliente; mientras, Unsplash/Pixabay: 'personal trainer spotting', 'gym dumbbells hands'",
+      "forma": { "radio": "6px", "nota": "6px en botones y tarjetas, 2px en las casillas, fotos sin radio en el collage" },
+      "motion": "Las casillas se marcan una a una (trazo de 180ms, escalonado 60ms) una sola vez; el resto, aparición corta de 250ms. Con reduced motion, ya marcadas",
+      "porque": "«Algo más que un gimnasio» y el miedo del principiante: la ficha dice «alguien te arma la rutina». Pino y mandarina no los usa ningún gimnasio del centro (Olympic: marino y tartán; Elite: coral y amarillo)",
+      "muestra": { "titular": "Empieza a entrenar en el centro, con alguien a tu lado", "subtitulo": "El gimnasio de la calle General Cabrera. Te enseñamos cada máquina y armamos contigo tu primera semana.", "cta": "Llama al (809) 581-1051" },
+      "insumos": ["typography 'warm friendly approachable' → Fredoka/Nunito descartadas (infantiles); Young Serif por calidez adulta", "google-fonts 'grotesk humanist friendly' → Familjen Grotesk"]
+    },
+    {
+      "id": "B",
+      "nombre": "La vuelta",
+      "eje": "Enérgico / popular",
+      "concepto": "Revolución es dar la vuelta: la página empuja a empezar hoy, con la energía de un cartel de barrio.",
+      "rasgo": "El sello giratorio: un círculo con el texto «BODY REVOLUTION RD · GENERAL CABRERA 37 · SANTIAGO ·» que da una vuelta lenta (SVG textPath, < 1 KB). Va grande en el hero y pequeño junto al teléfono del cierre. Con reduced motion queda quieto",
+      "estructura": { "menu": "Menú a pantalla completa", "hero": "Statement sin foto: titular enorme en condensada y el teléfono como protagonista, con el sello", "servicios": "Bento con una celda grande con foto + tarjetas apiladas para la primera visita", "cierre": "Banda con foto y capa oscura, con el formulario corto encima" },
+      "paleta": {
+        "bg": "#F1EFE9",
+        "surface": "#FFFFFF",
+        "text": "#141414",
+        "muted": "#4F4F4F",
+        "primary": "#2431B8",
+        "onPrimary": "#FFFFFF",
+        "accent": "#C8F03C",
+        "onAccent": "#141414",
+        "border": "#D9D6CE"
+      },
+      "tipografia": { "display": "Sofia Sans Extra Condensed", "body": "Schibsted Grotesk", "nota": "Sofia Sans Extra Condensed 900 en mayúsculas para titulares y el teléfono; Schibsted Grotesk 400/700 en texto (sin mayúsculas sostenidas fuera de titulares)" },
+      "imagen": "Una sola foto fuerte por sección, en blanco y negro con contraste alto, nunca de modelos posando. Del cliente; mientras, Pixabay/Unsplash: 'gym training black and white', 'weightlifting gritty'",
+      "forma": { "radio": "0px", "nota": "Esquinas rectas en todo; el único círculo es el sello" },
+      "motion": "El sello gira (1 vuelta cada 24s, lineal); los titulares entran palabra a palabra una vez (TituloRevelado, solo en h2). Hover de botones: desplazamiento de 2px",
+      "porque": "El nombre «Revolution» pide energía y la competencia del centro es sobria. Ultramar y lima no los tiene nadie en el repo, y el hero sin foto evita depender de fotos que el cliente aún no tiene",
+      "muestra": { "titular": "Hoy das la vuelta. Empieza a entrenar.", "subtitulo": "Body Revolution RD, en la calle General Cabrera. Llamas, vienes y entrenas con alguien que te enseña.", "cta": "Llama al (809) 581-1051" },
+      "insumos": ["typography 'bold energetic condensed sports' → Barlow Condensed (promedio del sector) sustituida por Sofia Sans Extra Condensed", "color 'sports energetic poster' → ámbar de coworking descartado; ultramar plano + lima"]
+    },
+    {
+      "id": "C",
+      "nombre": "Tu primera semana",
+      "eje": "Natural / sereno",
+      "concepto": "Un gimnasio sin miedo: la página enseña qué pasa cada día de tu primera semana y te recibe con calma.",
+      "rasgo": "La tira de la semana: siete píldoras L M X J V S D con el día de hoy resaltado. En el hero dice si hoy está abierto; en «Tu primera semana» cada día muestra qué haces, y en el cierre es el horario",
+      "estructura": { "menu": "Logo centrado (enlaces · logo · Llamar)", "hero": "Vídeo corto del gimnasio detrás de un bloque ciruela, con la tira de la semana", "servicios": "Pestañas tipo píldora por día de la primera semana + filtro animado de áreas", "cierre": "Horario como tira semanal grande y formulario corto al lado" },
+      "paleta": {
+        "bg": "#F6F1EC",
+        "surface": "#FFFFFF",
+        "text": "#231A21",
+        "muted": "#5C5059",
+        "primary": "#5B2A4E",
+        "onPrimary": "#FFFFFF",
+        "accent": "#F2B391",
+        "onAccent": "#231A21",
+        "border": "#E4D9D2"
+      },
+      "tipografia": { "display": "Gloock", "body": "Host Grotesk", "nota": "Gloock 400 en titulares (serif de contraste alto, serena); Host Grotesk 400/600 en texto, tira de días y botones" },
+      "imagen": "Luz natural, gente de edades distintas entrenando tranquila, planos medios. Vídeo de 6-8 s del local (cliente) o de Pixabay, comprimido < 1 MB y fuera del LCP",
+      "forma": { "radio": "999px / 12px", "nota": "Píldoras para los días y los botones; 12px en tarjetas y fotos" },
+      "motion": "Transiciones largas y suaves (350ms ease-out); cambio de día con View Transitions. Sin giros ni rebotes. El vídeo no se reproduce con reduced motion",
+      "porque": "Para quien nunca ha entrenado o vuelve tras una pausa, la duda es «qué hago el primer día». Ciruela y melocotón son cálidos y adultos, sin el morado genérico de las apps de membresía",
+      "muestra": { "titular": "Tu primera semana, día por día", "subtitulo": "En Body Revolution RD sabes qué vas a hacer antes de llegar. Calle General Cabrera, centro de Santiago.", "cta": "Llama al (809) 581-1051" },
+      "insumos": ["typography 'calm beginner wellness soft' → Varela Round descartada (infantil); Gloock + Host Grotesk", "color 'gym community' → #7C3AED (morado de membresías) descartado; ciruela plana"]
+    }
+  ]
+}
