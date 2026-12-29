@@ -1,0 +1,128 @@
+{
+  "empresa": "Olympic Gym",
+  "baseline": {
+    "consulta": "gym fitness local neighborhood --design-system",
+    "patron": "Feature-Rich Showcase: hero con propuesta de valor, 4–6 beneficios, prueba social y CTA repetido (hero fijo en móvil, tras beneficios y al final)",
+    "antiPatrones": ["Diseño estático sin respuesta a la interacción", "Contacto y precio escondidos (añadido del brief: es lo que hoy falla en los directorios)"],
+    "descartado": "Paleta naranja energía + verde éxito sobre gris oscuro y pareja Barlow Condensed/Barlow: es el promedio del sector. También se descarta el negro + rojo + condensada en mayúsculas: lo usan elitegym247 y nuestro propio mockup de Dominican Barbershop02 (Antonio, modo oscuro, rojo)"
+  },
+  "direcciones": [
+    {
+      "id": "A",
+      "nombre": "Carril 94",
+      "eje": "Enérgico / popular",
+      "recomendada": true,
+      "concepto": "Un gimnasio en la Av. Las Carreras que se presenta como una pista de atletismo: carriles, números de carril y el rojo arcilla del tartán, a plena luz del día",
+      "rasgo": "Líneas de carril: dos o tres líneas blancas paralelas sobre una banda color tartán, con el número de carril en display grande. Cada sección es un carril numerado (01 Por qué, 02 Áreas, 03 Planes…). Las líneas cruzan el hero bajo el titular y separan las secciones; el CTA principal lleva la línea de salida a la izquierda. CSS con repeating-linear-gradient, 0 KB",
+      "estructura": {
+        "menu": "Barra doble: franja con «Abierto hoy 6:00–22:00 · Av. Las Carreras 94 · (809) 612-4615» y barra principal fija. Más barra de acciones en móvil (WhatsApp, Llamar, Cómo llegar)",
+        "hero": "Titular a todo el ancho + foto en banda horizontal debajo, cruzada por las líneas de carril",
+        "servicios": "Tarjetas horizontales con scroll-snap en móvil (áreas del gym), numeradas como carriles",
+        "cierre": "Cierre con mapa y horario como bloque final (sin banda de color) + pie claro"
+      },
+      "paleta": {
+        "bg": "#F5F1EA",
+        "surface": "#FFFFFF",
+        "text": "#1A1D24",
+        "muted": "#555A63",
+        "primary": "#1D3557",
+        "onPrimary": "#FFFFFF",
+        "accent": "#B3401D",
+        "onAccent": "#FFFFFF",
+        "border": "#DDD3C3"
+      },
+      "tipografia": {
+        "display": "Archivo",
+        "body": "Archivo",
+        "nota": "Una sola familia variable jugando con el ancho: Archivo 800 en anchura expandida (wdth 125) para titulares y números de carril, tracking −2 %, interlineado 1.0; Archivo 400/600 a anchura normal para el cuerpo. Sin mayúsculas sostenidas salvo los números"
+      },
+      "imagen": "Fotos de día, luz natural de ventana, encuadres horizontales anchos de la sala de pesas y de gente entrenando en movimiento; sin filtros oscuros. Banco o IA como provisional: 'gym weights daylight', 'athlete training sprint', 'barbell rack bright gym'. Fotos del local cuando las envíe el cliente",
+      "forma": { "radio": "2px", "nota": "2px en botones y campos, 0 en fotos y bandas de carril, tarjetas con borde de 1px. Esquinas rectas como una pista" },
+      "motion": "La línea de salida del CTA y las líneas del hero se trazan de izquierda a derecha al entrar (350ms, ease-out); microinteracciones de 150ms. Sin parallax. Con reduced motion, todo aparece ya dibujado",
+      "porque": "Une los dos datos que sí tiene el negocio, la avenida (Las Carreras) y el nombre (Olympic), sin usar los anillos olímpicos. El modo claro y el tartán lo separan de los competidores en negro y rojo y de nuestra barbería. La barra doble pone a la vista el horario y la dirección, que es justo lo que hoy se contradice en los directorios",
+      "muestra": { "titular": "Entrena en serio en el corazón de Santiago", "subtitulo": "Pesas, máquinas y cardio en la Av. Las Carreras, abierto de lunes a viernes de 6 de la mañana a 10 de la noche.", "cta": "Escríbenos por WhatsApp" },
+      "insumos": [
+        "--design-system 'gym fitness local neighborhood' → patrón Feature-Rich Showcase y CTA repetido; paleta y Barlow descartadas",
+        "style 'brutalist bold sports poster' → bloques de color planos y esquinas rectas, sin sombras duras",
+        "google-fonts 'grotesque wide extended display' → resultados decorativos (Audiowide, Chango) descartados; se elige Archivo por su eje de anchura",
+        "color 'sports bright daylight' → idea de fondo claro deportivo; el rojo de equipo se cambia por el tartán arcilla"
+      ]
+    },
+    {
+      "id": "B",
+      "nombre": "Marcador",
+      "eje": "Precisión / autoridad",
+      "concepto": "El gimnasio contado como un tablero de marcador: horarios, precios y series con la exactitud de un cronómetro",
+      "rasgo": "Cifras de marcador: horario, precios, series y el «abierto ahora» en Chivo Mono dentro de celdas con borde fino, como un tablero de resultados. En el hero, el horario 06:00 → 22:00 es el elemento gráfico principal, con un contador que muestra cuánto falta para cerrar",
+      "estructura": {
+        "menu": "Mínima: marca + CTA + botón «Menú» que abre un panel a pantalla completa; barra de acciones en móvil",
+        "hero": "Statement sin foto: titular grande y el horario de marcador como protagonista",
+        "servicios": "Tabla de áreas y equipo (área, qué hay, para qué sirve)",
+        "cierre": "Formulario corto que arma el mensaje de WhatsApp (nombre, plan, día para conocer el gym)"
+      },
+      "paleta": {
+        "bg": "#EDEDE8",
+        "surface": "#FFFFFF",
+        "text": "#121212",
+        "muted": "#4A4A47",
+        "primary": "#121212",
+        "onPrimary": "#FFFFFF",
+        "accent": "#F2C40F",
+        "onAccent": "#121212",
+        "border": "#C8C7C0"
+      },
+      "tipografia": {
+        "display": "Chivo",
+        "body": "Chivo",
+        "nota": "Chivo 800 en titulares (tracking −2 %, interlineado 1.05) y Chivo 400/600 en el cuerpo; Chivo Mono 500 solo para cifras, horarios, precios y etiquetas. Las dos son de la misma familia, así que encajan sin esfuerzo"
+      },
+      "imagen": "Pocas fotos y técnicas: detalle de discos, mancuernas numeradas, manos con magnesio, en blanco y negro o color desaturado. Banco o IA: 'weight plates close up', 'dumbbell numbers rack', 'chalk hands barbell'",
+      "forma": { "radio": "0", "nota": "0 en todo; celdas con borde de 1px como una rejilla. El botón de CTA amarillo es el único bloque lleno" },
+      "motion": "Las cifras de marcador giran una vez al entrar, como un tablero de paletas (300ms, steps). Microinteracciones de 120ms, sin desplazamientos. Con reduced motion, cifras estáticas",
+      "porque": "Para quien compara gimnasios por precio y horario, B pone esos datos por delante como si fueran el resultado de un partido. Es la dirección más sobria y la que mejor responde a «¿está abierto?, ¿cuánto cuesta?». Riesgo: es la más fría, y el brief pide un tono de barrio",
+      "muestra": { "titular": "Abierto de 06:00 a 22:00, a una cuadra de tu trabajo", "subtitulo": "Pesas, máquinas y cardio en la Av. Las Carreras 94. Precio claro, sin complicaciones.", "cta": "Escríbenos por WhatsApp" },
+      "insumos": [
+        "style 'swiss grid technical precise' → Minimalism & Swiss: rejilla, sin sombras, un solo acento",
+        "google-fonts 'monospace technical data tabular' → Share Tech Mono y Lekton descartadas por estrechas; se usa Chivo Mono para emparejar con Chivo"
+      ]
+    },
+    {
+      "id": "C",
+      "nombre": "Pizarra de barrio",
+      "eje": "Oficio / cercanía",
+      "concepto": "El gimnasio de la cuadra donde te saludan por tu nombre y la rutina del día está escrita en la pizarra",
+      "rasgo": "Palotes de conteo: marcas de tiza (cuatro palos y uno cruzado) junto a cada título de sección, como quien cuenta repeticiones. Los pasos de «Cómo empezar» se cuentan con palotes (I, II, III). SVG de un solo path, menos de 1 KB, que se traza una vez",
+      "estructura": {
+        "menu": "Isla flotante: píldora centrada que se compacta al bajar; tarjeta bajo la isla en móvil",
+        "hero": "Collage de 3 fotos reales en rejilla asimétrica (sala, persona entrenando, fachada o pizarra)",
+        "servicios": "Acordeón por objetivo: «Quiero bajar de peso», «Quiero ganar fuerza», «Nunca he entrenado»",
+        "cierre": "Pie claro con la marca en grande como cierre tipográfico"
+      },
+      "paleta": {
+        "bg": "#F7F1E3",
+        "surface": "#FFFDF7",
+        "text": "#1E2A22",
+        "muted": "#525E53",
+        "primary": "#1F5135",
+        "onPrimary": "#FFFFFF",
+        "accent": "#E2A72E",
+        "onAccent": "#1E2A22",
+        "border": "#E2D7BF"
+      },
+      "tipografia": {
+        "display": "Bricolage Grotesque",
+        "body": "Hanken Grotesk",
+        "nota": "Bricolage Grotesque 700 con opsz alto en titulares (tracking −2 %), con su toque irregular y humano; Hanken Grotesk 400/600 en el cuerpo"
+      },
+      "imagen": "Fotos cálidas y cercanas: gente real del barrio entrenando, trato entre entrenador y principiante, pizarra con la rutina. Banco o IA: 'neighborhood gym friendly trainer', 'gym chalkboard workout', 'people lifting weights candid'",
+      "forma": { "radio": "14px", "nota": "14px en tarjetas y fotos, botones en píldora; encaja con la isla flotante" },
+      "motion": "Los palotes se trazan una vez al entrar (400ms, ease-out); el acordeón abre en 220ms. Con reduced motion, palotes ya dibujados",
+      "porque": "Ataca el miedo principal del brief, sentirse perdido el primer día, con un tono de barrio y un acordeón por objetivo en lugar de por máquina. El verde es raro en gimnasios y lo separa de todos. Riesgo: la isla y los radios grandes se acercan a la calidez de Dentisalud",
+      "muestra": { "titular": "Aquí empiezas aunque nunca hayas entrenado", "subtitulo": "El gimnasio de la Av. Las Carreras donde te conocen por tu nombre. Abierto de 6 de la mañana a 10 de la noche.", "cta": "Escríbenos por WhatsApp" },
+      "insumos": [
+        "--design-system → CTA tras beneficios; se mantiene el CTA repetido",
+        "Consulta de dirección cercana: sin consulta propia útil, se decide sin la herramienta (Bricolage por su opsz, Hanken como cuerpo neutro)"
+      ]
+    }
+  ]
+}

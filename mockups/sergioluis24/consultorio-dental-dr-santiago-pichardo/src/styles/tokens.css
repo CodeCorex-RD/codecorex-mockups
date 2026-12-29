@@ -1,0 +1,117 @@
+/* ==========================================================================
+   tokens.css — Consultorio Dental Dr. Santiago Pichardo · generado por design-tokens desde brand.md
+   Dirección A · Consulta de autor (2026-12-14).
+   Los componentes solo usan estas variables a través de las utilidades de theme.css.
+   Validar: node ~/.claude/skills/design-tokens/scripts/contrast.mjs tokens.css
+   ========================================================================== */
+
+:root {
+  /* ---- 1. Escalas (primitivas). scripts/scale.mjs ---- */
+  /* brand: semilla #0B6EA6 = azul de su web (#1187C5) oscurecido para AA */
+  --c-brand-50: oklch(97.5% 0.026 242.2);
+  --c-brand-600: oklch(53.0% 0.124 242.2);
+  --c-brand-700: oklch(45.0% 0.098 242.2);
+  --c-brand-800: oklch(37.0% 0.072 242.2);
+  --c-brand-900: oklch(29.0% 0.047 242.2);
+  --c-brand-original: #0b6ea6;
+  /* accent: semilla #46C1B0 = turquesa del banner y del logo del uniforme. Con texto blanco no pasa:
+     los botones turquesa llevan texto oscuro. */
+  --c-accent-original: #46c1b0;
+  --c-accent-200: oklch(88.0% 0.061 182.4);
+  --c-accent-700: oklch(45.0% 0.107 182.4);
+  /* neutral: blancos y grises fríos */
+  --c-neutral-0: oklch(100% 0 0);
+  --c-neutral-50: #f7f9fb;
+  --c-neutral-100: #eef2f6;
+  --c-neutral-200: #dce3ea;
+  --c-neutral-600: #4a5866;
+  --c-neutral-950: #0e1a24;
+
+  /* ---- 2. Roles semánticos ---- */
+  --bg: var(--c-neutral-50);
+  --surface: var(--c-neutral-0);
+  --surface-2: var(--c-neutral-100);
+  --text: var(--c-neutral-950);
+  --muted: var(--c-neutral-600);
+  --primary: var(--c-brand-original);
+  --primary-hover: var(--c-brand-800);
+  --on-primary: var(--c-neutral-0);
+  --primary-ink: var(--c-brand-original); /* enlaces y texto azul pequeño: ya pasa AA en todos los fondos */
+  --accent: var(--c-accent-original);
+  --accent-hover: var(--c-accent-200);
+  --on-accent: var(--c-neutral-950);
+  --accent-ink: var(--c-accent-700); /* turquesa para texto o iconos sobre fondo claro */
+  --border: var(--c-neutral-200);
+  --ring: var(--c-brand-600);
+  --bg-inverse: var(--c-neutral-950);
+  --text-inverse: var(--c-neutral-50);
+  --success: oklch(50% 0.13 150);
+  --danger: oklch(52% 0.19 27);
+  /* @contrast --danger --surface 4.5 */
+  /* @contrast --success --surface 4.5 */
+  /* @contrast --on-accent --accent-hover 4.5 */
+  /* @contrast --on-primary --primary-hover 4.5 */
+  /* @contrast --primary-ink --surface-2 4.5 */
+  /* @contrast --muted --surface-2 4.5 */
+  /* @contrast --accent-ink --bg 4.5 */
+  /* @contrast --accent --bg-inverse 3 */
+  /* @contrast --text-inverse --bg-inverse 4.5 */
+
+  /* ---- 3. Tipografía (brand.md: Instrument Serif + Manrope) ---- */
+  --ff-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --ff-body: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, sans-serif;
+  /* Escala fluida 360px → 1440px. Instrument Serif es estrecha: titulares un paso más grandes */
+  --fs-xs: clamp(0.78rem, 0.76rem + 0.08vw, 0.83rem);
+  --fs-sm: clamp(0.875rem, 0.85rem + 0.1vw, 0.94rem);
+  --fs-base: clamp(1rem, 0.96rem + 0.19vw, 1.0625rem);
+  --fs-lg: clamp(1.2rem, 1.12rem + 0.37vw, 1.5rem);
+  --fs-xl: clamp(1.5rem, 1.35rem + 0.7vw, 2.1rem);
+  --fs-2xl: clamp(1.9rem, 1.6rem + 1.3vw, 2.9rem);
+  --fs-3xl: clamp(2.3rem, 1.85rem + 2vw, 4rem);
+  --fs-4xl: clamp(2.8rem, 2.1rem + 3.1vw, 5.4rem);
+  --fs-5xl: clamp(3.2rem, 2.2rem + 4.6vw, 7rem);
+  --lh-tight: 1.05;
+  --lh-snug: 1.25;
+  --lh-normal: 1.6;
+  --track-display: -0.01em;
+
+  /* ---- 4. Espaciado ---- */
+  --space-unit: 0.25rem;
+  --space-section: clamp(4rem, 2.5rem + 6.67vw, 8rem);
+  --space-gutter: clamp(1rem, 0.6rem + 2vw, 2.5rem);
+  --container: 72rem;
+  --container-narrow: 42rem;
+
+  /* ---- 5. Forma (brand.md: 6px; silueta de diente solo en el retrato) ---- */
+  --r-sm: 6px;
+  --r-md: 6px;
+  --r-lg: 10px;
+  --r-pill: 999px;
+  --border-width: 1px;
+
+  /* ---- 6. Sombras (solo la tarjeta del doctor y el menú móvil) ---- */
+  --sh-sm: 0 1px 2px oklch(20% 0.03 242 / 0.08);
+  --sh-md: 0 8px 24px -8px oklch(20% 0.03 242 / 0.18);
+  --sh-lg: 0 24px 56px -16px oklch(20% 0.03 242 / 0.24);
+
+  /* ---- 7. Motion ---- */
+  --dur-instant: 100ms;
+  --dur-fast: 160ms;
+  --dur-base: 300ms;
+  --dur-slow: 360ms;
+  --dur-draw: 300ms;
+  --e-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --e-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --e-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --reveal-distance: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+    --dur-draw: 0ms;
+    --reveal-distance: 0px;
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "empresa": "Consultorio Dental Dr. Santiago Pichardo",
+  "baseline": {
+    "consulta": "dental implant cosmetic dentist personal brand --design-system",
+    "patron": "Hero + Testimonials + CTA: prueba social verificada antes del CTA",
+    "antiPatrones": ["Poor imagery", "No testimonials"],
+    "descartado": "Paleta y tipografías de la salida en bruto (Inter, CTA 'vibrant' genérico). Se toma solo el patrón: el sitio actual falla justo en imágenes reales y testimonios verificables."
+  },
+  "hermanos": "Dentisalud: subrayado-sonrisa, Fraunces + Figtree, fila de datos en el hero. Centro Dental Especializado: encuadre clínico, Zilla Slab + Public Sans, foto del equipo a sangre. Ninguna dirección repite rasgo, tipografías ni estructura de hero.",
+  "direcciones": [
+    {
+      "id": "A",
+      "nombre": "Consulta de autor",
+      "eje": "Editorial / premium",
+      "concepto": "Un consultorio con nombre y apellido: la página se lee como el perfil de un buen profesional, sereno y seguro.",
+      "rasgo": "El retrato del doctor recortado con la silueta del diente de su logo (clip-path con la misma curva). Aparece en el hero y, más pequeño, junto a la firma de la sección 'Le atiende el Dr. Pichardo'. Es el único sitio de la página con esa forma.",
+      "paleta": {
+        "bg": "#F7F9FB",
+        "surface": "#FFFFFF",
+        "text": "#0E1A24",
+        "muted": "#4A5866",
+        "primary": "#0B6EA6",
+        "onPrimary": "#FFFFFF",
+        "accent": "#46C1B0",
+        "onAccent": "#0E1A24",
+        "border": "#DCE3EA"
+      },
+      "tipografia": { "display": "Instrument Serif", "body": "Manrope", "nota": "Instrument Serif 400 en titulares grandes y en el nombre del doctor; Manrope 400/700 en cuerpo y botones" },
+      "imagen": "Retratos reales del doctor con luz suave y fondo limpio, el doctor atendiendo, la recepción blanca. Nada de stock en lugar de pacientes. Unsplash solo para detalles clínicos: 'dental implant model', 'calm dental clinic'",
+      "forma": { "radio": "6px", "nota": "6px en botones y tarjetas; la silueta del diente solo en los retratos" },
+      "motion": "Reveals suaves (300ms, ease-out); el retrato aparece con un fundido, sin desplazamientos",
+      "porque": "En implantes y estética el paciente elige a una persona. El brief muestra que el gran activo es el doctor y su trayectoria, y que el sitio actual lo diluye con un equipo falso. La silueta del logo lo convierte en marca.",
+      "muestra": { "titular": "Su sonrisa, en manos del mismo doctor de principio a fin.", "subtitulo": "El Dr. Santiago Pichardo lleva dos décadas dedicado a implantes y odontología estética en Santiago.", "cta": "Escribir por WhatsApp" },
+      "insumos": [
+        "--design-system 'dental implant cosmetic dentist personal brand' → patrón hero + testimonios verificados + CTA; anti-patrones 'Poor imagery' y 'No testimonials'",
+        "style 'personal doctor portrait editorial elegant' → editorial: tipografía grande, mucho aire, imagen protagonista",
+        "typography 'luxury refined serif modern sans' → idea de serif display + sans limpia (Cormorant/Montserrat descartada por moda); se eligió Instrument Serif + Manrope"
+      ]
+    },
+    {
+      "id": "B",
+      "nombre": "Precisión de implante",
+      "eje": "Precisión / autoridad",
+      "concepto": "La exactitud de un implante bien colocado, convertida en un sitio ordenado, técnico y sin adornos.",
+      "rasgo": "La rosca del implante: una línea vertical fina con marcas horizontales cortas, como el tornillo del logo, que guía el recorrido de 'Su primera visita' y separa las secciones. Cada paso se marca sobre ella.",
+      "paleta": {
+        "bg": "#FFFFFF",
+        "surface": "#F1F5F8",
+        "text": "#0B1620",
+        "muted": "#4B5A67",
+        "primary": "#0B6EA6",
+        "onPrimary": "#FFFFFF",
+        "accent": "#2FB5A3",
+        "onAccent": "#0B1620",
+        "border": "#D7E0E7"
+      },
+      "tipografia": { "display": "Bricolage Grotesque", "body": "Albert Sans", "nota": "Bricolage Grotesque 600 en titulares; Albert Sans 400/600 en cuerpo; cifras tabulares en horario y pasos" },
+      "imagen": "Fotos reales del doctor trabajando y detalles clínicos nítidos (instrumental, modelos de implante); luz fría y limpia. Unsplash: 'dental implant model', 'dentist instruments close up'",
+      "forma": { "radio": "2px", "nota": "Ángulos casi rectos; líneas de 1px en lugar de sombras" },
+      "motion": "Las marcas de la rosca se dibujan una vez al entrar (250ms); el resto, fundidos cortos",
+      "porque": "Su foco declarado son implantes y cirugía: un lenguaje técnico y preciso transmite competencia quirúrgica frente a competidores con mensajes genéricos.",
+      "muestra": { "titular": "Implantes y estética dental, con la precisión de veinte años de práctica.", "subtitulo": "Le atiende el Dr. Santiago Pichardo, de la primera evaluación al último control. Plaza Corominas, suite 104.", "cta": "Escribir por WhatsApp" },
+      "insumos": [
+        "typography 'precise technical modern grotesk' → Space Grotesk/DM Sans y monos descartadas por vistas o frías; se eligió Bricolage Grotesque + Albert Sans",
+        "Rasgo tomado del propio logo (el implante con rosca), no de la herramienta"
+      ]
+    },
+    {
+      "id": "C",
+      "nombre": "Sonrisa en calma",
+      "eje": "Natural / sereno",
+      "concepto": "Una visita al dentista sin tensión: aire, luz y la misma calma que transmite el turquesa de su marca.",
+      "rasgo": "Un halo con el degradado turquesa-verde de su banner actual, difuminado y circular, detrás del retrato del hero y de los iconos de cada servicio. El degradado deja de ser un fondo plano y se vuelve una luz suave.",
+      "paleta": {
+        "bg": "#F4FAF9",
+        "surface": "#FFFFFF",
+        "text": "#10302C",
+        "muted": "#4A615D",
+        "primary": "#0B6EA6",
+        "onPrimary": "#FFFFFF",
+        "accent": "#46C1B0",
+        "onAccent": "#10302C",
+        "border": "#D6E6E3"
+      },
+      "tipografia": { "display": "Red Hat Display", "body": "Red Hat Text", "nota": "Red Hat Display 500/700 en titulares; Red Hat Text 400 en cuerpo, de alta legibilidad" },
+      "imagen": "Retrato del doctor sonriendo y la recepción blanca, con luz natural y tonos fríos. Unsplash para ambiente: 'calm dental clinic', 'relaxed patient smile'",
+      "forma": { "radio": "16px", "nota": "16px en tarjetas, botones redondeados" },
+      "motion": "Transiciones largas (400ms) y el halo con un leve latido una sola vez al entrar",
+      "porque": "El brief señala el miedo al dolor y al resultado 'falso'. Un entorno sereno y su propio degradado de marca bajan la tensión sin perder identidad.",
+      "muestra": { "titular": "Una sonrisa natural, sin prisas ni sorpresas.", "subtitulo": "Implantes y estética dental con el Dr. Santiago Pichardo, en la Plaza Corominas.", "cta": "Escribir por WhatsApp" },
+      "insumos": [
+        "Degradado turquesa-verde tomado del banner actual del cliente",
+        "Red Hat Display/Text: familia coherente con alta legibilidad; no repite tipografías de los mockups hermanos"
+      ]
+    }
+  ]
+}

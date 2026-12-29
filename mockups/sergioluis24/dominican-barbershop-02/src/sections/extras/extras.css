@@ -1,0 +1,29 @@
+/* Reglas de las plantillas de extras/ que no se pueden expresar con utilidades. Importar una vez en global.css:
+   @import "../sections/extras/extras.css";   (o copia solo los bloques que uses) */
+
+/* ---- Marquesina: anima transform en el compositor; pausa con hover/foco; estática con reduced motion ---- */
+.marquesina-fila { animation: marquesina var(--marquesina-dur, 40s) linear infinite; }
+.marquesina:hover .marquesina-fila,
+.marquesina:focus-within .marquesina-fila,
+.marquesina:focus .marquesina-fila { animation-play-state: paused; }
+@keyframes marquesina { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .marquesina { overflow-x: auto; }
+  .marquesina-fila { animation: none; }
+  .marquesina-fila[aria-hidden="true"] { display: none; }
+}
+
+/* ---- Tarjetas apiladas: cada una se fija un poco más abajo que la anterior ---- */
+.pila { display: grid; gap: 2rem; }
+.pila-tarjeta {
+  position: sticky;
+  top: calc(6rem + var(--i, 0) * 1.25rem); /* deja sitio a la navbar fija */
+}
+
+/* ---- Pestañas: transición nativa del panel (View Transitions). Cada grupo tiene su nombre único
+   (pestana-<id>, en línea); la clase agrupa los estilos y evita nombres duplicados con varias pestañas. ---- */
+.pestana-panel { view-transition-class: pestana; }
+::view-transition-old(*.pestana) { animation: var(--dur-fast, 150ms) ease-in both pestana-sale; }
+::view-transition-new(*.pestana) { animation: var(--dur-base, 250ms) ease-out both pestana-entra; }
+@keyframes pestana-sale { to { opacity: 0; transform: translateY(-4px); } }
+@keyframes pestana-entra { from { opacity: 0; transform: translateY(6px); } }

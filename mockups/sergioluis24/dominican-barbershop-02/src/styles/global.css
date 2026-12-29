@@ -1,0 +1,87 @@
+/* Hoja global: theme (Tailwind + tokens) + utilidades de las secciones + rasgo distintivo. */
+@import "./theme.css";
+@import "./sections.css";
+@import "../sections/extras/extras.css";
+
+/* Display: Antonio 700 en mayúsculas (brand.md), solo a partir de ~24px */
+@layer base {
+  h1, h2 { font-weight: 700; text-transform: uppercase; letter-spacing: 0.01em; line-height: 0.98; }
+  h3 { font-family: var(--ff-display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; }
+}
+
+/* ==========================================================================
+   Rasgo distintivo · franja de poste de barbero (brand.md)
+   Rayas diagonales rojo, blanco y azul. 0 KB de imagen. Decorativa (aria-hidden).
+   ========================================================================== */
+@utility poste {
+  display: block;
+  height: var(--pole-h);
+  background: repeating-linear-gradient(
+    135deg,
+    var(--pole-red) 0 10px,
+    var(--pole-white) 10px 20px,
+    var(--pole-blue) 20px 30px,
+    var(--pole-white) 30px 40px
+  );
+  background-size: 56.57px 56.57px; /* 40px en diagonal: el bucle no salta */
+}
+/* Versión vertical del hero: «gira» solo mientras está en pantalla (.is-visible) y sin reduced motion.
+   Se anima transform (compositor) de un pseudo-elemento más alto, no background-position: esa animación
+   no compuesta repintaba en cada fotograma y subió el TBT a ~1,9 s en Lighthouse móvil. */
+@utility poste-v {
+  position: relative;
+  width: var(--pole-w-hero);
+  height: auto;
+  overflow: hidden;
+  background: none;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -56.57px 0 0;
+    background: repeating-linear-gradient(135deg, var(--pole-red) 0 10px, var(--pole-white) 10px 20px, var(--pole-blue) 20px 30px, var(--pole-white) 30px 40px);
+    background-size: 56.57px 56.57px;
+    will-change: transform;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .anim .poste-v.is-visible::before { animation: poste-gira 8s linear infinite; }
+}
+@keyframes poste-gira { to { transform: translateY(56.57px); } }
+
+/* Marco de poste en el CTA de reserva al pasar o con foco */
+@utility btn-poste {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: calc(var(--r-md) + 2px);
+    padding: 3px;
+    background: repeating-linear-gradient(135deg, var(--pole-red) 0 6px, var(--pole-white) 6px 12px, var(--pole-blue) 12px 18px, var(--pole-white) 18px 24px);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0;
+    transition: opacity var(--dur-fast) var(--e-out);
+    pointer-events: none;
+  }
+  &:hover::after, &:focus-visible::after { opacity: 1; }
+}
+
+/* Brillo de neón: como mucho una palabra del titular del hero */
+@utility neon {
+  color: var(--accent);
+  text-shadow: 0 0 18px color-mix(in oklch, var(--accent) 55%, transparent);
+}
+
+/* Fondo PROVISIONAL del hero hasta tener la foto del local de noche: brillo rojo y azul del letrero */
+@utility hero-noche {
+  background:
+    radial-gradient(60% 50% at 75% 30%, color-mix(in oklch, var(--accent) 28%, transparent), transparent),
+    radial-gradient(50% 45% at 20% 15%, color-mix(in oklch, var(--primary) 22%, transparent), transparent),
+    var(--bg);
+}
+
+/* Animaciones en bucle (marquesina y poste) solo tras la primera interacción (lib/arrancar.ts añade .anim a <html>).
+   Arrancadas al cargar, mantenían el hilo principal ocupado y el TBT móvil de Lighthouse subía de 160 ms a ~1,6 s
+   (rendimiento 74 → 98 al aplazarlas). */
+html:not(.anim) .marquesina-fila { animation-play-state: paused; }

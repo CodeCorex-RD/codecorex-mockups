@@ -1,0 +1,140 @@
+/* ==========================================================================
+   tokens.css — Olympic Gym · generado por design-tokens a partir de docs/brand.md
+   Dirección A · Carril 94: pista de atletismo a plena luz (tiza, tartán, azul marino).
+   Fuente de verdad de diseño. Los componentes NO usan valores sueltos: solo
+   estas variables, a través de las utilidades de Tailwind definidas en theme.css.
+   Validar: node ~/.claude/skills/design-tokens/scripts/contrast.mjs src/styles/tokens.css
+   ========================================================================== */
+
+:root {
+  /* ---- 1. Escalas (primitivas). Generadas con scripts/scale.mjs ---- */
+  /* brand (azul marino de pista): semilla #1D3557 = oklch(32.8% 0.068 257.3) */
+  --c-brand-50: oklch(97.5% 0.030 257.3);
+  --c-brand-100: oklch(94.0% 0.043 257.3);
+  --c-brand-200: oklch(88.0% 0.065 257.3);
+  --c-brand-300: oklch(80.0% 0.095 257.3);
+  --c-brand-400: oklch(71.0% 0.128 257.3);
+  --c-brand-500: oklch(62.0% 0.162 257.3);
+  --c-brand-600: oklch(53.0% 0.143 257.3);
+  --c-brand-700: oklch(45.0% 0.113 257.3);
+  --c-brand-800: oklch(37.0% 0.084 257.3);
+  --c-brand-850: #1D3557; /* exacto de brand.md (~oklch 32.8%) */
+  --c-brand-900: oklch(29.0% 0.054 257.3);
+  --c-brand-950: oklch(21.0% 0.025 257.3);
+  /* accent (tartán): semilla #B3401D = oklch(52.8% 0.157 36.7) */
+  --c-accent-100: oklch(94.0% 0.047 36.7);
+  --c-accent-300: oklch(80.0% 0.104 36.7);
+  --c-accent-400: oklch(71.0% 0.141 36.7);
+  --c-accent-600: #B3401D; /* exacto de brand.md */
+  --c-accent-700: oklch(45.0% 0.125 36.7);
+  --c-accent-800: oklch(37.0% 0.092 36.7);
+  /* neutral: tiza cálida (tono 75) para fondos y bordes; tinta fría para texto */
+  --c-neutral-0: oklch(100% 0 0);
+  --c-chalk-50: #F5F1EA; /* bg exacto de brand.md */
+  --c-chalk-100: oklch(93.5% 0.013 75);
+  --c-chalk-200: #DDD3C3; /* border exacto de brand.md */
+  --c-chalk-300: oklch(80% 0.02 75);
+  --c-ink-500: oklch(56% 0.012 257.3);
+  --c-ink-600: #555A63; /* muted exacto de brand.md */
+  --c-ink-800: oklch(30% 0.012 257.3);
+  --c-ink-950: #1A1D24; /* text exacto de brand.md */
+  --c-ink-990: oklch(16% 0.012 257.3); /* fondo oscuro donde el tartán tiene que destacar */
+
+  /* ---- 2. Roles semánticos (lo único que usan los componentes) ---- */
+  --bg: var(--c-chalk-50);
+  --surface: var(--c-neutral-0);
+  --surface-2: var(--c-chalk-100); /* bandas alternas */
+  --text: var(--c-ink-950);
+  --muted: var(--c-ink-600);
+  --primary: var(--c-brand-850);
+  --primary-hover: var(--c-brand-950);
+  --on-primary: var(--c-neutral-0);
+  --primary-ink: var(--c-brand-850); /* el marino ya pasa 4,5:1 sobre tiza y blanco */
+  --accent: var(--c-accent-600);
+  --accent-hover: var(--c-accent-700);
+  --on-accent: var(--c-neutral-0);
+  --accent-ink: var(--c-accent-700); /* tartán para texto pequeño sobre fondo claro */
+  --border: var(--c-chalk-200);
+  --ring: var(--c-brand-600);
+  --bg-inverse: var(--c-ink-990); /* bloques oscuros puntuales; la franja de datos del menú usa --primary */
+  --text-inverse: var(--c-chalk-50);
+  --success: oklch(50% 0.13 150); /* punto «Abierto ahora» y su texto */
+  --danger: oklch(50% 0.19 27);
+  --success-on-dark: oklch(80% 0.15 150); /* punto «Abierto ahora» en la franja marina del menú */
+
+  /* Rasgo: líneas de carril */
+  --lane-line: var(--c-neutral-0); /* líneas blancas sobre el tartán */
+  --lane-width: 2px;
+  --lane-gap: 10px;
+  --lane-band: 12px; /* alto de la banda separadora */
+
+  /* Pares propios de la página:
+     @contrast --lane-line --accent 3
+     @contrast --accent --bg 3
+     @contrast --accent --surface 3
+     @contrast --success --surface 4.5
+     @contrast --success --bg 4.5
+     @contrast --text-inverse --primary 4.5
+     @contrast --success-on-dark --primary 3
+     @contrast --on-accent --accent-hover 4.5 */
+
+  /* ---- 3. Tipografía ----
+     Una sola familia variable (wght + wdth). Display: 800 a font-stretch 125%. */
+  --ff-display: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --ff-body: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --fw-display: 800;
+  --stretch-display: 125%;
+  /* Escala fluida 360px → 1440px (ratio ~1.2 en móvil, ~1.333 en escritorio).
+     La anchura expandida ocupa más: los pasos altos se quedan un punto por debajo. */
+  --fs-xs: clamp(0.78rem, 0.76rem + 0.08vw, 0.83rem);
+  --fs-sm: clamp(0.875rem, 0.85rem + 0.1vw, 0.94rem);
+  --fs-base: clamp(1rem, 0.96rem + 0.19vw, 1.0625rem); /* 16 → 17px */
+  --fs-lg: clamp(1.2rem, 1.12rem + 0.37vw, 1.45rem);
+  --fs-xl: clamp(1.4rem, 1.27rem + 0.56vw, 1.85rem);
+  --fs-2xl: clamp(1.65rem, 1.42rem + 1.02vw, 2.45rem);
+  --fs-3xl: clamp(1.95rem, 1.58rem + 1.67vw, 3.2rem);
+  --fs-4xl: clamp(2.3rem, 1.72rem + 2.59vw, 4.25rem);
+  --fs-5xl: clamp(2.6rem, 1.78rem + 3.7vw, 5.4rem);
+  --lh-tight: 1.02;
+  --lh-snug: 1.25;
+  --lh-normal: 1.6;
+  --track-display: -0.02em;
+
+  /* ---- 4. Espaciado ---- */
+  --space-unit: 0.25rem;
+  --space-section: clamp(4rem, 2.67rem + 5.93vw, 7rem);
+  --space-gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+  --container: 74rem;
+  --container-narrow: 44rem;
+
+  /* ---- 5. Forma: esquinas rectas, como una pista ---- */
+  --r-sm: 2px; /* botones y campos */
+  --r-md: 2px; /* tarjetas */
+  --r-lg: 4px; /* único redondeo mayor: mapa */
+  --r-pill: 999px; /* solo el punto de «Abierto ahora» */
+  --border-width: 1px;
+
+  /* ---- 6. Sombras (solo para lo elevado: menú móvil y barra de acciones) ---- */
+  --sh-sm: 0 1px 2px oklch(25% 0.03 257.3 / 0.08);
+  --sh-md: 0 4px 12px -2px oklch(25% 0.03 257.3 / 0.12);
+  --sh-lg: 0 16px 40px -8px oklch(25% 0.03 257.3 / 0.2);
+
+  /* ---- 7. Motion ---- */
+  --dur-instant: 100ms;
+  --dur-fast: 150ms; /* hover: el texto del botón «sale del carril» 2px */
+  --dur-base: 250ms; /* entradas de titulares */
+  --dur-slow: 350ms; /* trazado de las líneas de carril */
+  --e-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --e-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --e-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --reveal-distance: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+    --reveal-distance: 0px;
+  }
+}

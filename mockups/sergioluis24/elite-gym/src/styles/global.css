@@ -1,0 +1,48 @@
+/* Hoja global: theme (Tailwind + tokens) + utilidades de las secciones + rasgo distintivo. */
+@import "./theme.css";
+@import "./sections.css";
+
+@layer base {
+  h1, h2, h3 { font-weight: 800; }
+}
+
+@utility display {
+  font-family: var(--ff-display);
+  font-weight: 800;
+  letter-spacing: var(--track-display);
+  line-height: var(--lh-tight);
+}
+
+/* ---- Rasgo distintivo · la losa (docs/brand.md) ----
+   Franja coral con canto amarillo entre plantas; a la derecha baja en tres peldaños. */
+@utility losa {
+  display: block;
+  height: 5.5rem;
+  background: linear-gradient(var(--accent) 0 6px, var(--primary) 6px);
+  clip-path: polygon(
+    0 0, 100% 0, 100% 100%,
+    calc(100% - 3.5rem) 100%, calc(100% - 3.5rem) 78%,
+    calc(100% - 7rem) 78%, calc(100% - 7rem) 56%,
+    calc(100% - 10.5rem) 56%, calc(100% - 10.5rem) 34%,
+    0 34%
+  );
+}
+/* La losa recta, para el menú y el selector de niveles */
+@utility losa-fina {
+  display: block;
+  height: 0.75rem;
+  background: linear-gradient(var(--accent) 0 3px, var(--primary) 3px);
+}
+
+/* ---- El arco: se traza una vez. Con reduced motion aparece dibujado ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .arco { stroke-dasharray: 1; animation: trazar 400ms var(--e-out) 300ms both; }
+  .js .reveal:not(.is-visible) .arco { animation: none; stroke-dashoffset: 1; }
+}
+@keyframes trazar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* La losa del selector se desliza al cambiar de nivel */
+@utility desliza {
+  transition: transform 300ms var(--e-out);
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+}

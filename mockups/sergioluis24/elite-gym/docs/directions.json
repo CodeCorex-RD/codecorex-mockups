@@ -1,0 +1,199 @@
+{
+  "empresa": "Elite Gym",
+  "baseline": {
+    "consulta": "gym fitness local service --design-system",
+    "patron": "Feature-Rich Showcase",
+    "antiPatrones": [
+      "Static design",
+      "No gamification"
+    ],
+    "descartado": "Naranja energía + verde sobre gris oscuro y Barlow Condensed: promedio del sector. También lo de Olympic Gym (tartán, azul marino, Archivo ancha, carriles numerados)"
+  },
+  "direcciones": [
+    {
+      "id": "AB",
+      "nombre": "Dos niveles, buena técnica",
+      "eje": "Enérgico + precisión (mezcla de A y B)",
+      "concepto": "El edificio de A, donde cada planta enseña a entrenar bien: técnica primero, peso después",
+      "rasgo": "La losa coral con canto amarillo que separa las plantas (de A). Como detalle de apoyo, el arco de ángulo de B, solo sobre dos fotos: la del hero y la de técnica",
+      "estructura": {
+        "menu": "Índice lateral (NavRail) como indicador de planta; en móvil, barra compacta con WhatsApp",
+        "hero": "Foto a sangre con el titular en una tarjeta coral que la pisa",
+        "servicios": "Selector Nivel 1 / Nivel 2 (pestañas), seguido del acordeón por necesidad de B",
+        "cierre": "Planta de calle: bloque amarillo con «San Luis 62» en grande, mapa y horario"
+      },
+      "paleta": {
+        "bg": "#F6F5F3",
+        "surface": "#FFFFFF",
+        "text": "#2A171B",
+        "muted": "#66545A",
+        "primary": "#BF2C44",
+        "onPrimary": "#FFFFFF",
+        "accent": "#F7BF1E",
+        "onAccent": "#2A171B",
+        "border": "#E2DAD8"
+      },
+      "tipografia": {
+        "display": "Bricolage Grotesque",
+        "body": "Hanken Grotesk",
+        "nota": "Bricolage Grotesque 800 en titulares y números de nivel; Hanken Grotesk 400/600"
+      },
+      "imagen": "Luz de día, una persona de perfil por foto para poder trazar el ángulo; máquinas y muros de bloque. Unsplash/Pixabay: \"squat side view\", \"deadlift form\", \"gym machines daylight\"",
+      "forma": {
+        "radio": "4px",
+        "nota": "4px en botones, 0 en losas y fotos: es un edificio"
+      },
+      "motion": "La losa se desliza 300ms al cambiar de planta; el arco se traza una vez en 400ms; acordeón 200ms. Con reduced-motion, todo en su estado final",
+      "porque": "Une lo que tiene el local (dos niveles, fachada) con lo que dice su Facebook (entrenar correctamente, menos lesiones). La técnica se presenta como enfoque del gimnasio, sin prometer entrenador hasta confirmarlo",
+      "muestra": {
+        "titular": "Primero la técnica, después el peso",
+        "subtitulo": "Dos niveles de máquinas y pesas en la calle San Luis, en el centro de Santiago, con duchas para seguir tu día.",
+        "cta": "Escríbenos por WhatsApp"
+      },
+      "insumos": [
+        "style 'bold color block energetic' → bloques planos de color, sin sus neones",
+        "color 'gym energetic coral yellow' → solo referencia; la paleta sale de la fachada",
+        "google-fonts 'wide bold display' → descartado; Bricolage elegida por criterio propio",
+        "De B: rasgo del arco, mensaje y acordeón por necesidad. El verde de B no entra: serían demasiados colores"
+      ]
+    },
+    {
+      "id": "A",
+      "nombre": "Dos niveles",
+      "eje": "Enérgico / popular",
+      "concepto": "La página es el edificio: se baja del nivel 2 al nivel 1 y se sale a la calle San Luis",
+      "rasgo": "La losa: una franja gruesa coral con canto amarillo, como la fachada, que separa las plantas; el borde de cada bloque se escalona como una escalera. El menú lateral marca en qué planta estás",
+      "estructura": {
+        "menu": "Índice lateral (NavRail) como indicador de planta; en móvil, barra compacta con WhatsApp",
+        "hero": "Foto a sangre con el titular en una tarjeta coral que la pisa",
+        "servicios": "Selector Nivel 1 / Nivel 2 (pestañas)",
+        "cierre": "Planta de calle: bloque amarillo con «San Luis 62» en grande, mapa y horario"
+      },
+      "paleta": {
+        "bg": "#F6F5F3",
+        "surface": "#FFFFFF",
+        "text": "#2A171B",
+        "muted": "#66545A",
+        "primary": "#BF2C44",
+        "onPrimary": "#FFFFFF",
+        "accent": "#F7BF1E",
+        "onAccent": "#2A171B",
+        "border": "#E2DAD8"
+      },
+      "tipografia": {
+        "display": "Bricolage Grotesque",
+        "body": "Hanken Grotesk",
+        "nota": "Bricolage Grotesque 800 en titulares y números de nivel; Hanken Grotesk 400/600"
+      },
+      "imagen": "Luz de día, máquinas blancas y muros de bloque, encuadre desde abajo o desde la escalera. Unsplash: 'gym machines daylight', 'woman cable machine', 'gym stairs concrete'",
+      "forma": {
+        "radio": "4px",
+        "nota": "4px en botones, 0 en losas y fotos: es un edificio"
+      },
+      "motion": "La losa se desliza 300ms ease-out al cambiar de planta; el resto quieto. Con reduced-motion, cambio directo",
+      "porque": "Sale de dos cosas suyas: los dos niveles y la fachada coral con franja amarilla. Ningún gimnasio cercano puede copiarla. Riesgo: confirmar que la fachada de Facebook es la suya",
+      "muestra": {
+        "titular": "Entrena bien en el centro de Santiago",
+        "subtitulo": "Dos niveles de máquinas y pesas en la calle San Luis, con duchas para seguir tu día.",
+        "cta": "Escríbenos por WhatsApp"
+      },
+      "insumos": [
+        "style 'bold color block energetic' → bloques planos de color, sin sus neones",
+        "color 'gym energetic coral yellow' → solo referencia; la paleta sale de la fachada",
+        "google-fonts 'wide bold display' → descartado; Bricolage elegida por criterio propio"
+      ]
+    },
+    {
+      "id": "B",
+      "nombre": "Primero la técnica",
+      "eje": "Precisión / autoridad",
+      "concepto": "Una ficha de ejercicio bien explicada: qué ángulo, qué postura, qué evitar",
+      "rasgo": "El arco: un trazo fino con su ángulo en grados sobre las fotos (rodilla, codo, espalda), que reaparece junto a los titulares",
+      "estructura": {
+        "menu": "Mínima: logo, WhatsApp y botón de menú",
+        "hero": "Statement sin foto: titular enorme y un arco trazado a su lado",
+        "servicios": "Acordeón por necesidad («Nunca he entrenado», «Vuelvo tras una pausa», «Ya tengo rutina»)",
+        "cierre": "Formulario corto que arma el mensaje de WhatsApp"
+      },
+      "paleta": {
+        "bg": "#ECEEEA",
+        "surface": "#FAFBF9",
+        "text": "#17211D",
+        "muted": "#4D5A54",
+        "primary": "#0F5C43",
+        "onPrimary": "#FFFFFF",
+        "accent": "#BC2F45",
+        "onAccent": "#FFFFFF",
+        "border": "#CBD1CB"
+      },
+      "tipografia": {
+        "display": "Red Hat Display",
+        "body": "Red Hat Text",
+        "nota": "Red Hat Display 800 en titulares y grados; Red Hat Text 400/600"
+      },
+      "imagen": "Una persona por foto, de perfil, fondo limpio, para poder dibujar el ángulo. Unsplash: 'squat side view', 'deadlift form', 'dumbbell curl profile'",
+      "forma": {
+        "radio": "2px",
+        "nota": "2px en todo, líneas de 1px"
+      },
+      "motion": "El arco se traza una vez en 400ms; acordeón en 200ms",
+      "porque": "Pone delante su visión de Facebook: entrenamiento correcto y menos lesiones. El verde viene de sus discos y el coral de la fachada queda para el botón. Riesgo: promete orientación, y falta confirmar que hay entrenador",
+      "muestra": {
+        "titular": "Primero la técnica, después el peso",
+        "subtitulo": "Máquinas y pesas en el centro de Santiago, con una idea clara: entrenar correctamente para no lesionarte.",
+        "cta": "Escríbenos por WhatsApp"
+      },
+      "insumos": [
+        "style 'technical grid precision swiss' → rejilla visible, sin sombras",
+        "google-fonts 'engineered technical sans' → familia Red Hat, sin la versión mono",
+        "typography 'technical precise grotesque' → descartado: parejas de panel de datos"
+      ]
+    },
+    {
+      "id": "C",
+      "nombre": "Entrena y sigue tu día",
+      "eje": "Natural / sereno",
+      "concepto": "Entrenas, te duchas y llegas fresco a lo siguiente",
+      "rasgo": "La línea del día: una barra de 6:00 a 22:00 con un marcador en la hora actual, que cruza la página y cambia de tono de la mañana a la noche",
+      "estructura": {
+        "menu": "Isla flotante (NavIsla)",
+        "hero": "Collage asimétrico de tres fotos: entrenar, ducha, calle",
+        "servicios": "Tabla por franja horaria: antes del trabajo, mediodía, al salir, sábado",
+        "cierre": "Banda con foto y la pregunta «¿A qué hora vienes?»"
+      },
+      "paleta": {
+        "bg": "#EFF6F7",
+        "surface": "#FFFFFF",
+        "text": "#12262E",
+        "muted": "#48606A",
+        "primary": "#0D5670",
+        "onPrimary": "#FFFFFF",
+        "accent": "#FFC83D",
+        "onAccent": "#12262E",
+        "border": "#CDDFE3"
+      },
+      "tipografia": {
+        "display": "Gabarito",
+        "body": "Albert Sans",
+        "nota": "Gabarito 700 en titulares y horas; Albert Sans 400/600"
+      },
+      "imagen": "Luz de mañana, agua, toalla, gente saliendo con su bolso. Unsplash: 'gym bag morning', 'shower water close up', 'man towel gym'",
+      "forma": {
+        "radio": "16px",
+        "nota": "16px en fotos y tarjetas, píldora en botones"
+      },
+      "motion": "El marcador se coloca en la hora actual en 400ms ease-out; hover de 150ms",
+      "porque": "Vende duchas, horario corrido y sábado hasta las 3, ventajas prácticas frente a los vecinos. Rompe con la fachada: es la más alejada de su identidad. Riesgo: una reseña critica el flujo de agua de los baños",
+      "muestra": {
+        "titular": "Entrena, dúchate y sigue tu día",
+        "subtitulo": "Un gimnasio de dos niveles en el centro de Santiago, abierto de 6 de la mañana a 10 de la noche.",
+        "cta": "Escríbenos por WhatsApp"
+      },
+      "insumos": [
+        "style 'fresh calm wellness' → solo la jerarquía tranquila",
+        "typography 'fresh rounded calm' → descartado: parejas infantiles o de spa",
+        "color 'fitness clean green' → descartado"
+      ]
+    }
+  ]
+}
