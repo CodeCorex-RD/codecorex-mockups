@@ -1,0 +1,123 @@
+/* ==========================================================================
+   tokens.css — Body Revolution RD · generado por design-tokens a partir de docs/brand.md
+   Dirección A «La ficha de rutina» + sello giratorio de B. Sin modo oscuro.
+   Fuente de verdad de diseño. Los componentes NO usan valores sueltos: solo
+   estas variables, a través de las utilidades de Tailwind definidas en theme.css.
+   Validar: node ~/.claude/skills/design-tokens/scripts/contrast.mjs src/styles/tokens.css
+   ========================================================================== */
+
+:root {
+  /* ---- 1. Escalas (primitivas). Generadas con scripts/scale.mjs ---- */
+  /* brand: semilla #1F5140 (verde pino) = oklch(39.5% 0.062 168) */
+  --c-brand-exact: #1f5140;
+  --c-brand-50: oklch(97.5% 0.020 168.0);
+  --c-brand-100: oklch(94.0% 0.028 168.0);
+  --c-brand-200: oklch(88.0% 0.043 168.0);
+  --c-brand-300: oklch(80.0% 0.063 168.0);
+  --c-brand-400: oklch(71.0% 0.085 168.0);
+  --c-brand-500: oklch(62.0% 0.107 168.0);
+  --c-brand-600: oklch(53.0% 0.095 168.0);
+  --c-brand-700: oklch(45.0% 0.075 168.0);
+  --c-brand-800: oklch(37.0% 0.055 168.0);
+  --c-brand-900: oklch(29.0% 0.036 168.0);
+  --c-brand-950: oklch(21.0% 0.017 168.0);
+  /* accent: semilla #F08A3C (mandarina) = oklch(73% 0.153 54.5) */
+  --c-accent-exact: #f08a3c;
+  --c-accent-200: oklch(88.0% 0.082 54.5);
+  --c-accent-300: oklch(80.0% 0.120 54.5);
+  --c-accent-500: oklch(66.0% 0.180 54.5);
+  --c-accent-700: oklch(50.0% 0.150 54.5);
+  /* neutrales: papel crudo cálido (los exactos de brand.md) y un gris verdoso para el texto */
+  --c-paper: #f3efe6;
+  --c-paper-light: #fffdf8;
+  --c-paper-dark: oklch(92.5% 0.014 85);
+  --c-line: #dcd5c6;
+  --c-ink: #1c211e;
+  --c-ink-soft: #555c56;
+  --c-white: #ffffff;
+
+  /* ---- 2. Roles semánticos (lo único que usan los componentes) ---- */
+  --bg: var(--c-paper);
+  --surface: var(--c-paper-light);
+  --surface-2: var(--c-paper-dark);
+  --text: var(--c-ink);
+  --muted: var(--c-ink-soft);
+  --primary: var(--c-brand-exact);
+  --primary-hover: var(--c-brand-900);
+  --on-primary: var(--c-white);
+  --primary-ink: var(--c-brand-exact); /* el pino exacto ya pasa AA como texto pequeño en todos los fondos */
+  --accent: var(--c-accent-exact);
+  --accent-hover: var(--c-accent-500);
+  --on-accent: var(--c-ink);
+  --accent-ink: var(--c-accent-700); /* mandarina para texto o iconos sobre fondo claro */
+  --border: var(--c-line);
+  --ring: var(--c-brand-600);
+  --bg-inverse: var(--c-brand-950);
+  --text-inverse: var(--c-paper);
+  --success: oklch(48% 0.12 150);
+  --danger: oklch(50% 0.19 27);
+  /* Pares propios de esta página: */
+  /* @contrast --accent --primary 3 */        /* trazo mandarina de las casillas sobre el bloque pino */
+  /* @contrast --primary --surface 3 */        /* borde de las casillas y texto del sello sobre la ficha */
+  /* @contrast --text-inverse --primary 4.5 */ /* texto claro sobre bloques pino */
+
+  /* ---- 3. Tipografía ---- */
+  --ff-display: "Young Serif", ui-serif, Georgia, serif; /* solo peso 400 */
+  --ff-body: "Familjen Grotesk Variable", "Familjen Grotesk", ui-sans-serif, system-ui, sans-serif;
+  /* Escala fluida 360px → 1440px (ratio ~1.2 en móvil, ~1.333 en escritorio) */
+  --fs-xs: clamp(0.78rem, 0.76rem + 0.08vw, 0.83rem);
+  --fs-sm: clamp(0.875rem, 0.85rem + 0.1vw, 0.94rem);
+  --fs-base: clamp(1rem, 0.96rem + 0.19vw, 1.0625rem);
+  --fs-lg: clamp(1.2rem, 1.12rem + 0.37vw, 1.5rem);
+  --fs-xl: clamp(1.44rem, 1.3rem + 0.65vw, 2rem);
+  --fs-2xl: clamp(1.73rem, 1.48rem + 1.1vw, 2.66rem);
+  --fs-3xl: clamp(2.07rem, 1.67rem + 1.78vw, 3.55rem);
+  --fs-4xl: clamp(2.3rem, 1.75rem + 2.5vw, 4.25rem);
+  --fs-5xl: clamp(2.7rem, 1.9rem + 3.6vw, 5.5rem);
+  --lh-tight: 1.08; /* Young Serif es ancha y alta: 1.0 apelmaza los titulares */
+  --lh-snug: 1.25;
+  --lh-normal: 1.6;
+  --track-display: -0.01em;
+
+  /* ---- 4. Espaciado ---- */
+  --space-unit: 0.25rem;
+  --space-section: clamp(4rem, 2.5rem + 6.67vw, 7.5rem);
+  --space-gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+  --container: 72rem;
+  --container-narrow: 46rem;
+
+  /* ---- 5. Forma ---- */
+  --r-sm: 2px; /* casillas */
+  --r-md: 6px; /* botones, tarjetas, ficha */
+  --r-lg: 10px;
+  --r-pill: 999px; /* isla del menú, sello */
+  --border-width: 1px;
+  --casilla: 1.125rem; /* 18px: lado de cada casilla del rasgo */
+
+  /* ---- 6. Sombras (solo isla del menú y ficha sobre el collage) ---- */
+  --sh-sm: 0 1px 2px oklch(25% 0.02 85 / 0.1);
+  --sh-md: 0 6px 16px -4px oklch(25% 0.03 85 / 0.16);
+  --sh-lg: 0 18px 40px -10px oklch(25% 0.03 85 / 0.24);
+
+  /* ---- 7. Motion ---- */
+  --dur-instant: 100ms;
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 420ms;
+  --dur-trazo: 180ms; /* trazo de cada casilla */
+  --dur-sello: 24s; /* una vuelta del sello */
+  --e-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --e-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --e-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --reveal-distance: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+    --dur-trazo: 0ms;
+    --reveal-distance: 0px;
+  }
+}

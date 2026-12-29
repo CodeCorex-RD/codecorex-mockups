@@ -1,0 +1,109 @@
+/* ==========================================================================
+   global.css — Body Revolution RD. theme (Tailwind + tokens) → secciones → marca.
+   ========================================================================== */
+@import "./theme.css";
+@import "./sections.css";
+
+/* Todo lo propio va en @layer components: así las utilidades de Tailwind (absolute, hidden…) mandan. */
+@layer components {
+/* ---- Tarjetas apiladas (extras/TarjetasApiladas): cada una se fija un poco más abajo ---- */
+.pila { display: grid; gap: 2rem; }
+.pila-tarjeta { position: sticky; top: calc(6.5rem + var(--i, 0) * 1.25rem); }
+
+/* ==========================================================================
+   Rasgo 1 · Casillas de rutina (docs/brand.md)
+   ========================================================================== */
+.casillas { display: inline-flex; gap: 0.3rem; vertical-align: middle; }
+.casilla {
+  position: relative;
+  display: inline-block;
+  width: var(--casilla);
+  height: var(--casilla);
+  border: 2px solid var(--primary);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  flex: none;
+}
+.casilla-trazo {
+  position: absolute;
+  inset: -0.3rem -0.25rem -0.15rem -0.1rem;
+  overflow: visible;
+}
+.casilla-trazo path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+/* Sin JS o con reduced motion: ya marcadas. Con movimiento: se dibujan al recibir .is-visible. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal:not(.is-visible) .casilla-trazo path,
+  .js .casillas-ctrl:not(.is-on) .casilla-trazo path { stroke-dashoffset: 1; }
+  .js .reveal.is-visible .casilla-trazo path,
+  .js .casillas-ctrl.is-on .casilla-trazo path {
+    transition: stroke-dashoffset var(--dur-trazo) var(--e-out);
+    transition-delay: calc(240ms + var(--n, 0) * 60ms);
+  }
+  .js .casillas-ctrl .casilla-trazo path { transition: stroke-dashoffset var(--dur-trazo) var(--e-out); transition-delay: calc(var(--n, 0) * 60ms); }
+}
+/* El selector: sin elegir, la casilla queda vacía (también sin animación) */
+.casillas-ctrl:not(.is-on) .casilla-trazo path { stroke-dashoffset: 1; }
+/* Sobre bloques pino, la casilla es clara */
+.on-dark .casilla { border-color: var(--text-inverse); background: transparent; }
+
+/* ==========================================================================
+   Rasgo 2 · Sello giratorio (secundario)
+   ========================================================================== */
+.sello { position: relative; display: inline-grid; place-items: center; width: 7.5rem; aspect-ratio: 1; }
+.sello-disco { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sello-fondo { fill: var(--surface); stroke: var(--primary); stroke-width: 1.5; }
+.sello-texto { fill: var(--primary); font-family: var(--ff-body); font-size: 9.2px; font-weight: 600; letter-spacing: 0.06em; }
+.sello-centro { position: relative; }
+.sello-centro .casilla { width: 0.8rem; height: 0.8rem; border-width: 1.5px; }
+@media (prefers-reduced-motion: no-preference) {
+  .sello-disco { animation: sello-giro var(--dur-sello) linear infinite; animation-play-state: paused; }
+  .sello[data-gira] .sello-disco { animation-play-state: running; }
+}
+
+/* ==========================================================================
+   Hero: collage asimétrico + ficha de rutina
+   ========================================================================== */
+.collage {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: repeat(12, minmax(0, 1fr));
+  aspect-ratio: 1 / 1.02;
+}
+.collage-a { grid-column: 1 / 8; grid-row: 1 / 10; }   /* vertical: entrenador explica */
+.collage-b { grid-column: 7 / 13; grid-row: 3 / 8; z-index: 1; } /* cuadrada: acompaña */
+.collage-c { grid-column: 4 / 13; grid-row: 8 / 13; }  /* apaisada: sala */
+.collage figure, .collage img { width: 100%; height: 100%; }
+.collage figure { background: var(--surface-2); } /* hueco visible mientras llega la foto */
+.collage img { object-fit: cover; display: block; }
+.collage-b img { object-position: 50% 18%; }
+.collage-b { outline: 6px solid var(--bg); }
+.ficha {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-lg);
+  /* Renglones de libreta: líneas finas en el color del borde */
+  background-image: repeating-linear-gradient(to bottom, transparent 0 2.25rem, var(--border) 2.25rem calc(2.25rem + 1px));
+  background-position: 0 3.4rem;
+}
+
+/* ---- Isla del menú: el nombre en display ---- */
+.marca-nombre { font-family: var(--ff-display); letter-spacing: var(--track-display); }
+
+/* ---- Enlaces de texto con subrayado fino ---- */
+.enlace { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.enlace:hover { text-decoration-thickness: 2px; }
+
+/* ---- Teléfono grande del cierre ---- */
+.telefono-grande { font-family: var(--ff-display); font-size: var(--fs-4xl); line-height: 1; letter-spacing: var(--track-display); }
+}
+
+@keyframes sello-giro { to { transform: rotate(1turn); } }

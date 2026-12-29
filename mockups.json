@@ -1,6 +1,14 @@
 [
   {
     "socio": "sergioluis24",
+    "empresa": "body-revolution-rd",
+    "rubro": "Gimnasio",
+    "titulo": "Body Revolution RD: gimnasio con acompañamiento en el centro de Santiago",
+    "ruta": "sergioluis24/body-revolution-rd/",
+    "estado": "listo"
+  },
+  {
+    "socio": "sergioluis24",
     "empresa": "centro-dental-especializado",
     "rubro": "Clínica dental",
     "titulo": "Centro Dental Especializado: especialistas dentales en Santiago desde 1982",
