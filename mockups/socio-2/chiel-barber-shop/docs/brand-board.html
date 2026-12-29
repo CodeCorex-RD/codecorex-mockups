@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Tablero de marca — Chiel Barber Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 32px 24px 48px;
+        background: #0d0f12;
+        color: #f4f1ea;
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        line-height: 1.55;
+      }
+      .wrap {
+        max-width: 1040px;
+        margin: 0 auto;
+        display: grid;
+        gap: 24px;
+      }
+      header h1 {
+        font-family: 'Oswald', sans-serif;
+        font-size: 36px;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        margin: 0 0 6px;
+      }
+      header p {
+        margin: 0;
+        color: #a7aab4;
+      }
+      .grid {
+        display: grid;
+        gap: 20px;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      }
+      .panel {
+        background: #15181f;
+        border: 1px solid #282d38;
+        border-radius: 12px;
+        padding: 20px;
+      }
+      .panel h2 {
+        font-family: 'Oswald', sans-serif;
+        font-size: 20px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        margin: 0 0 14px;
+        color: #d4a254;
+      }
+      .swatches {
+        display: grid;
+        gap: 10px;
+      }
+      .swatch {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .chip {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        flex: none;
+      }
+      .swatch code {
+        color: #a7aab4;
+        font-size: 13px;
+      }
+      .btn-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 14px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 18px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 14px;
+        text-decoration: none;
+      }
+      .btn-primary {
+        background: #d4a254;
+        color: #111317;
+      }
+      .btn-ghost {
+        background: #1c2029;
+        color: #f4f1ea;
+        border: 1px solid #282d38;
+      }
+      .display-sample {
+        font-family: 'Oswald', sans-serif;
+        font-size: 34px;
+        line-height: 1.08;
+        text-transform: uppercase;
+        margin: 0 0 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>Chiel Barber Shop — Dirección Visual</h1>
+        <p>Oficio Nocturno en Santiago · Obsidiana, grafito y latón cálido.</p>
+      </header>
+
+      <div class="grid">
+        <section class="panel">
+          <h2>Paleta principal</h2>
+          <div class="swatches">
+            <div class="swatch"><span class="chip" style="background:#0D0F12"></span><div><strong>Fondo · bg</strong><br /><code>#0D0F12</code></div></div>
+            <div class="swatch"><span class="chip" style="background:#15181F"></span><div><strong>Superficie · surface</strong><br /><code>#15181F</code></div></div>
+            <div class="swatch"><span class="chip" style="background:#1C2029"></span><div><strong>Elevado · surface-elevated</strong><br /><code>#1C2029</code></div></div>
+            <div class="swatch"><span class="chip" style="background:#D4A254"></span><div><strong>Acento · accent</strong><br /><code>#D4A254</code></div></div>
+            <div class="swatch"><span class="chip" style="background:#F4F1EA"></span><div><strong>Texto · text</strong><br /><code>#F4F1EA</code></div></div>
+            <div class="swatch"><span class="chip" style="background:#A7AAB4"></span><div><strong>Secundario · muted</strong><br /><code>#A7AAB4</code></div></div>
+            <div class="swatch"><span class="chip" style="background:#C94A3D"></span><div><strong>Detalle · razor</strong><br /><code>#C94A3D</code></div></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Tipografía y acciones</h2>
+          <p class="display-sample">Cortes limpios. Turno sin espera.</p>
+          <p style="color:#a7aab4;margin:0 0 12px">
+            Plus Jakarta Sans para descripciones, precios en RD$ y horarios legibles en el móvil a pleno sol.
+          </p>
+          <div class="btn-row">
+            <span class="btn btn-primary">Reservar mi turno</span>
+            <span class="btn btn-ghost">Ver servicios y precios</span>
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
